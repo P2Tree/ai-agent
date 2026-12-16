@@ -34,6 +34,7 @@ Details: [execution details](references/execution-details.md).
 - For each task: write the failing test, run it and watch it fail, write the minimum implementation, run it and watch it pass.
 - Never write all tests first; that is horizontal slicing.
 - Expected values come from the spec, a known-good literal, or a worked example — never recomputed the way the code computes them (tautological test).
+- Boundary mocks must match what the real dependency does — take their behaviour from a recorded response, docs or types, or a contract test; invented mock behaviour hides bugs (mock drift).
 - After the task, run the full project suite and report pre-existing failures by name.
 - Refactoring belongs to **code-review**, not the red-green loop.
 

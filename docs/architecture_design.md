@@ -267,8 +267,8 @@ skill 内容不变，只是注册路径不同。
 #### mattpocock/skills
 
 - **特点**：工程实践 + 领域语言驱动。grill 对齐、TDD 垂直切片、深模块架构、GLOSSARY.md 共享术语、ADR 决策记录
-- **吸纳部分**：grill 对话模式、TDD 垂直切片方法论、深模块设计理念、领域语言与 GLOSSARY.md 实践、ADR 判断原则
-- **已融合 skill**：grill-me、grill-with-docs、diagnose、improve-architecture、codebase-design、research、retro、to-prd、to-issues、triage、prototype、setup-matt-poc-skills（已废弃）、write-a-skill
+- **吸纳部分**：grill 对话模式、TDD 垂直切片方法论、深模块设计理念、领域语言与 GLOSSARY.md 实践、ADR 判断原则、两轴代码审查与 smell baseline、PR body 结构、人工步骤 wizard、跨会话学习工作区
+- **已融合 skill**：grill-me、grill-with-docs、diagnosing-bugs、improve-codebase-architecture、codebase-design、research、retro、to-spec、to-tickets、triage、prototype、wizard、teach、writing-for-agents、setup-matt-pocock-skills（已废弃）
 
 #### andrej-karpathy-skills
 
@@ -300,17 +300,18 @@ skill 内容不变，只是注册路径不同。
 
 > 统计只计已创建的正式 skill；待迁移项不计入。完整清单以各桶 README 和 `plugin.json` 为准。
 
-### engineering/（5 个）
+### engineering/（6 个）
 
 | Skill | 来源与合并说明 | 状态 |
 |-------|--------------|------|
 | codebase-design | mattpocock | ✅ 已创建 |
-| diagnose | ai-agent + mattpocock/diagnose + superpowers:systematic-debugging | ✅ 已创建 |
-| code-review | ai-agent:code-review-discipline + superpowers:requesting-code-review + superpowers:receiving-code-review | ✅ 已创建 |
-| improve-architecture | ai-agent + mattpocock | ✅ 已创建 |
+| diagnose | ai-agent + mattpocock/diagnosing-bugs + superpowers:systematic-debugging | ✅ 已创建 |
+| code-review | ai-agent:code-review-discipline + superpowers:requesting-code-review + superpowers:receiving-code-review + mattpocock:code-review（两轴审查与 smell baseline） | ✅ 已创建 |
+| improve-architecture | ai-agent + mattpocock:improve-codebase-architecture | ✅ 已创建 |
 | frontend-design | anthropic-agent-skills | ✅ 已创建 |
+| wizard | mattpocock:wizard | ✅ 已创建 |
 
-### productivity/（4 个已创建）
+### productivity/（5 个已创建）
 
 | Skill | 来源与合并说明 | 状态 |
 |-------|--------------|------|
@@ -318,6 +319,7 @@ skill 内容不变，只是注册路径不同。
 | prototype | mattpocock | ✅ 已创建 |
 | grill-me | ai-agent + mattpocock/grill-with-docs | ✅ 已创建 |
 | research | mattpocock | ✅ 已创建 |
+| teach | mattpocock:teach | ✅ 已创建 |
 | token-efficiency-master | 公司 | ⏳ 待迁移 |
 | agentic-harness-patterns | 公司 | ⏳ 待迁移 |
 
@@ -338,14 +340,14 @@ skill 内容不变，只是注册路径不同。
 | writing-plans | superpowers:writing-plans | ✅ 已创建 |
 | executing-plans | superpowers:executing-plans | ✅ 已创建 |
 | dispatching-agents | superpowers:dispatching-parallel-agents + superpowers:subagent-driven-development | ✅ 已创建 |
-| finish-work | superpowers:finishing-a-development-branch（扩展 commit/PR/issue） | ✅ 已创建 |
+| finish-work | superpowers:finishing-a-development-branch（扩展 commit/PR/issue）+ mattpocock:pr（Summary/Evidence/Merge danger） | ✅ 已创建 |
 | retro | mattpocock | ✅ 已创建 |
 | git-commit-mr | 公司，脱敏 | ⏳ 待迁移 |
 | git-guardrails | ai-agent:git-guardrails-claude-code | ✅ 已创建 |
 | bash-to-zsh-converter | ai-agent | ✅ 已创建 |
-| to-prd | ai-agent | ✅ 已创建 |
-| to-issues | ai-agent | ✅ 已创建 |
-| create-skill | ai-agent + mattpocock/write-a-skill | ✅ 已创建（misc 桶） |
+| writing-prd | ai-agent + mattpocock:to-spec | ✅ 已创建 |
+| decomposing-issues | ai-agent + mattpocock:to-tickets | ✅ 已创建 |
+| create-skill | ai-agent + mattpocock:writing-for-agents | ✅ 已创建（misc 桶） |
 | daily-summary | 公司，脱敏 | ⏳ 待迁移 |
 | weekly-summary | ai-agent | ✅ 已创建（internal 桶） |
 | deploy-fullstack | 公司，脱敏 | ⏳ 待迁移 |

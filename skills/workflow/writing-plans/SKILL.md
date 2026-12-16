@@ -40,7 +40,7 @@ Each step is one action with a checkable result: write the failing test; run it 
 
 - Test only at **pre-agreed seams**. Before writing tasks, list the seams with what each catches and misses, and confirm them with the user. Fewer, higher seams are better — ideally one.
 - Each task is a **vertical slice**: one test → minimal implementation → repeat. Never write all tests first; that is horizontal slicing.
-- A test step names the test and its assertions, with expected values from the spec, a known-good literal, or a worked example. Never recompute the expected value the way the code does (tautological test).
+- A test step names the test and its assertions, with expected values from the spec, a known-good literal, or a worked example. Never recompute the expected value the way the code does (tautological test). Boundary mocks must match what the real dependency does — take their behaviour from a recorded response, the dependency's docs or types, or a contract test, never invented responses that let the test pass against behaviour that doesn't exist (mock drift).
 - The plan must make the implementer **watch the test fail, then pass**. Expected output must be real output, not "should pass".
 - Refactoring is not part of the red-green loop. Put refactor work in the task's review/cleanup or in **code-review**.
 

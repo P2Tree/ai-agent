@@ -20,17 +20,17 @@
 
 **触发方式：** 你报告 bug、说"有问题""挂了""报错""性能回退"时，agent 自动识别并激活。
 
-**参考：** mattpocock/diagnose + superpowers:systematic-debugging + mattpocock:tdd + superpowers:test-driven-development（测试质量部分）
+**参考：** mattpocock:diagnosing-bugs + superpowers:systematic-debugging + mattpocock:tdd + superpowers:test-driven-development（测试质量部分）
 
 ## code-review `[自动]`
 
-做 code review 时的行为准则：不确定的地方多问少断，审查的是代码变更而不是作者，置信度和严重度要匹配。包含四阶段审查流程、严重度标签、困难反馈模式、只读审查纪律、规格作为愿景文档的判断方式、以及接收评审反馈的流程。
+做 code review 时的行为准则：不确定的地方多问少断，审查的是代码变更而不是作者，置信度和严重度要匹配。包含四阶段审查流程、Standards（仓库规范 + smell baseline）与 Spec 两轴分离审查、未提交变更（含未跟踪文件）范围界定、严重度标签、困难反馈模式、只读审查纪律、规格作为愿景文档的判断方式、以及接收评审反馈的流程。
 
 **什么时候用：** 审查 PR 或代码变更时。
 
 **触发方式：** 你要求审查代码、review PR、或看 diff 时，agent 自动激活。
 
-**参考：** superpowers:requesting-code-review + superpowers:receiving-code-review + wshobson:code-review-excellence
+**参考：** superpowers:requesting-code-review + superpowers:receiving-code-review + wshobson:code-review-excellence + mattpocock:code-review（两轴审查与 smell baseline）
 
 ## improve-architecture `[自动]`
 
@@ -52,5 +52,14 @@
 
 **参考：** anthropic-agent-skills:frontend-design
 
+## wizard `[自动]`
+
+把只有人类才能执行的步骤（配置第三方服务、申请凭据、设置 CI 值、一次性迁移）变成交互式 bash wizard：逐阶段打开 URL、说明每一步操作、捕获并写入 `.env` / CI，带确认门禁和结束摘要。使用自带的 `template.sh` 库，只编排阶段，不手改库。
+
+**什么时候用：** agent 无法自己完成的配置、迁移或切换步骤；agent 自己能做的不要调用。
+
+**触发方式：** 你说要配置凭据、接入第三方服务、设置 CI、或做一次性迁移时，agent 自动激活。
+
+**参考：** mattpocock:wizard
 
 > `tdd` 已废弃，其测试优先、seam 和测试质量规则已并入 `writing-plans`、`executing-plans`、`diagnose` 和 `code-review`。历史版本见 `skills/deprecated/tdd/`。

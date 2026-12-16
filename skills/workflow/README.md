@@ -24,13 +24,13 @@
 
 ## finish-work `[自动]`
 
-开发完成后的一站式收尾：在干净状态运行项目测试、生成 PR body 风格的摘要、按仓库风格生成 commit message 并等你批准后提交、按需创建 PR（先建 PR 再更新 issue，便于关联）、更新 issue 的评论/标签/关闭状态。普通 repo 跳过 worktree 步骤；每一步都可以由你接手。
+开发完成后的一站式收尾：在干净状态运行项目测试、生成 PR body 风格的摘要（Summary 最小视图、Evidence 前后对比、Merge danger 单向/双向门与影响范围）、按仓库风格生成 commit message 并等你批准后提交、按需创建 PR（先建 PR 再更新 issue，便于关联）、更新 issue 的评论/标签/关闭状态。普通 repo 跳过 worktree 步骤；每一步都可以由你接手。
 
 **什么时候用：** 实现和审查完成，需要提交、开 PR、关闭 issue 时。
 
 **触发方式：** 实现完成、测试通过后，agent 自动激活。
 
-**参考：** superpowers:finishing-a-development-branch（已扩展 commit、PR、issue 更新）
+**参考：** superpowers:finishing-a-development-branch（已扩展 commit、PR、issue 更新）+ mattpocock:pr（PR body 的 Summary / Evidence / Merge danger 结构）
 
 ## writing-prd `[自动]`
 
@@ -40,7 +40,7 @@
 
 **触发方式：** 当你明确说要创建 PRD、或输入 `/writing-prd` 时会激活。
 
-**参考：** mattpocock:to-prd
+**参考：** mattpocock:to-spec
 
 ## decomposing-issues `[自动]`
 
@@ -50,7 +50,7 @@
 
 **触发方式：** 当你明确说要把计划拆成 issue、或输入 `/decomposing-issues` 时会激活。
 
-**参考：** mattpocock:to-issues
+**参考：** mattpocock:to-tickets
 
 ## triage `[自动]`
 

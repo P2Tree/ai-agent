@@ -84,7 +84,7 @@ issue intake（GitHub/GitLab）
 
 - spec 必须在 `grill-me` 的 frontier 清空之后再写；如果写的过程中冒出新的开放问题，停下来继续 grill，不要自己编答案。
 - 涉及接口或 seam 时，在写 plan 的 Interfaces 块之前调用 `codebase-design`；`writing-plans` 和 `executing-plans` 都有对应的自检门禁。
-- `writing-plans` 负责把 tdd 的精华落到计划里：预先确认 seam、红-绿顺序、测试质量规则（测行为、禁止同义反复、垂直切片）、重构留给 review。
+- `writing-plans` 负责把 tdd 的精华落到计划里：预先确认 seam、红-绿顺序、测试质量规则（测行为、禁止同义反复、边界 mock 贴近真实依赖防止 mock drift、垂直切片）、重构留给 review。
 - `executing-plans` 负责执行时强制这些规则：先看测试失败、再实现、再看测试通过；最后跑完整测试套件。
 - `code-review` 必须由一个没有参与实现的 fresh agent 执行；实现者自查不算审查。
 - `finish-work` 先建 PR 再更新 issue，这样 issue 评论可以带 PR 链接。
@@ -156,6 +156,7 @@ improve-architecture（可选：还没有明确目标时）
 - 如果你已经知道要重构哪里，跳过 `improve-architecture`，直接走 `brainstorming`。
 - `improve-architecture` 适合定期做架构健康检查，或接手不熟悉的代码库时找候选；不是每次重构的必经步骤。
 - 深模块的词汇和 seam 判断用 `codebase-design`；命名候选前先调用它，选中候选后用它的 design-it-twice。
+- 进入 grilling loop 前先加载领域模型约定（`GLOSSARY.md` / ADR / `grill-me` 的 domain-model 参考），让术语和决策在讨论中保持一致。
 
 **变体：**
 
@@ -300,6 +301,26 @@ retro
 
 ---
 
+## 11. 人工步骤与学习
+
+**只有人能执行的步骤：**
+
+```
+wizard
+```
+
+当流程需要人打开第三方控制台、申请凭据、设置 CI 值、或做一次性迁移时，`wizard` 生成一个交互式 bash 脚本：逐阶段打开 URL、说明操作、捕获并写入 `.env` / CI 值，带确认门禁和结束摘要。agent 自己能完成的步骤不要用它。脚本默认是一次性的；只有用户确认要作为可复用 setup 路径时才提交。
+
+**跨会话学习一个主题：**
+
+```
+teach
+```
+
+`teach` 把当前目录当作持久化教学工作区，维护 `MISSION.md`、`RESOURCES.md`、`lessons/*.html`、`reference/*.html`、`learning-records/*.md` 和 `assets/`。每个 lesson 短小、有可交互反馈、带引用；学习记录用来判断最近发展区。适合用户明确说“教我”“我想系统学”的场景。
+
+---
+
 ## 团队角色表
 
 | Skill | 角色 | 一句话描述 |
@@ -310,14 +331,16 @@ retro
 | decomposing-issues | 项目经理 | 把 spec/PRD 拆成带依赖的可认领 issue |
 | writing-plans | 技术负责人 | 写红-绿任务、验证命令和提交边界 |
 | executing-plans | 工程师 | 单 agent 执行计划，遵守 test-first 和完成契约 |
-| code-review | 资深审查者 | fresh agent 只读审查，校准置信度和严重度 |
-| finish-work | 发布工程师 | 测试、摘要、commit、PR、更新 issue |
+| code-review | 资深审查者 | fresh agent 只读审查，Standards/Spec 两轴校准置信度和严重度 |
+| finish-work | 发布工程师 | 测试、Summary/Evidence/Merge danger 摘要、commit、PR、更新 issue |
 | diagnose | 调试专家 | 反馈环 → 复现+最小化 → 假设 → 插桩 → 修复 |
 | improve-architecture | 架构师 | 扫描 deepening 候选（可选、周期性） |
 | codebase-design | 架构词汇顾问 | 提供深模块、接口、seam 的共享词汇 |
 | prototype | 预研工程师 | 用 throwaway 原型回答一个具体问题 |
 | research | 调研员 | 后台查一手资料，写带引用的结论 |
 | frontend-design | UI 设计师 | 主题立意、避免 AI 默认套路的实现规范 |
+| wizard | 人工步骤向导 | 把只能由人完成的配置/迁移步骤生成交互式脚本 |
+| teach | 学习教练 | 用持久化工作区跨会话教授一个主题 |
 | arch-doc | 架构文档工程师 | 第一版架构文档或系统性对齐 |
 | triage | 缺陷分流员 | 管理 GitHub/GitLab issue 和外部 PR |
 | retro | 流程改进顾问 | 复盘 agent 环境，减少下次返工 |
@@ -344,6 +367,8 @@ retro
 | 工作报告 | work-report |
 | Issue 管理 | triage → decomposing-issues(可选) |
 | 会话复盘 | retro |
+| 人工配置/迁移步骤 | wizard |
+| 学习新主题 | teach |
 
 ## 条件、可选与已废弃
 
@@ -356,6 +381,8 @@ retro
 - `arch-doc`：第一版或需要系统性对齐时；小改直接更新文档。
 - `retro`：出现重复返工/昂贵调用/流程问题时，不是每次会话都做。
 - `triage`：issue 队列需要整理时；没有 issue 可跳过。
+- `wizard`：agent 无法自己完成的凭据、第三方后台、CI 或迁移步骤时。
+- `teach`：用户想跨会话系统学习一个主题时；一次问答能解决的不需要。
 - `ui-ux-pro-max`：需要设计系统、产品配色/字体/UX 规则或技术栈建议时；不内置。
 - `impeccable`：需要 critique/audit/polish/redesign 时；不内置。
 - `web-design-guidelines`：Web UI 变更的审查增强；不内置，未安装时用本地 checklist。
@@ -385,3 +412,5 @@ retro
 | research | 事实已经在仓库或对话里时 |
 | arch-doc | 日常小文档更新；直接改文档即可 |
 | retro | 每次会话都做；只在出现流程问题时做 |
+| wizard | agent 自己能执行的步骤；或有固定 CLI 一键完成的操作 |
+| teach | 一次问答就能说清的问题；或用户只要一个简短解释 |

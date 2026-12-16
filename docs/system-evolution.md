@@ -92,6 +92,25 @@
 | `domain-modeling` | 并入 `grill-me` 的 `references/domain-model.md` | 一半是文件约定，一半是几个习惯；独立 skill 触发条件太宽 |
 | `handoff` | 不引入 | agent 自带压缩/交接能力；spec/plan/issue 已是持久交接物 |
 | `grilling` | 并入 `grill-me` | 本地只有 grill-me 一个使用者；将来需要复用时再抽出 |
+| `pr` | 并入 `finish-work` | PR body 的 Summary / Evidence / Merge danger 结构并入收尾摘要与 PR 创建流程，避免重复 skill |
+| `code-review`（上游两轴审查） | 吸收进本地 `code-review` | 本地已有审查纪律；吸收 Standards/Spec 两轴分离、smell baseline 和未提交变更（含未跟踪文件）范围界定 |
+
+### 引入 `wizard`、`teach`
+
+- `wizard`：只有人类能执行的配置/凭据/第三方后台/迁移步骤，生成为交互式 bash 脚本；本地没有对应能力，触发条件明确。模板库随 skill 提供，默认一次性使用。
+- `teach`：跨会话的持久化学习工作区（MISSION / resources / lessons / learning records / assets）；补上个人学习场景，状态和格式都放在工作区内。
+
+### 吸收 mattpocock/skills 2026-11 ~ 2026-12 更新
+
+- **mock drift 反模式**：边界 mock 必须符合真实依赖行为（来自录制的响应、文档/类型或契约测试），并入 `writing-plans`、`executing-plans`、`diagnose`、`code-review` 的测试质量规则。
+- **grill-me**：等待子 agent 查证的事实再问依赖问题；完成判据补充“每个事实都已查证”。
+- **domain-model 约定**（`grill-me/references/domain-model.md`）：定义中加粗其他 glossary 术语；ADR 决策变化时写新 ADR、在 Considered Options 列出旧方案并删除旧 ADR；引入 bounded context 术语。
+- **code-review**：吸收 Standards/Spec 两轴分离、Fowler smell baseline（仓库标准优先、smell 仅作判断提示、工具已强制的不报）、未提交变更包含未跟踪文件并与 merge-base 比较。
+- **finish-work**：吸收 PR body 的 Summary（最小视图）/ Evidence（前后证据）/ Merge danger（单向/双向门 + blast radius）结构。
+- **decomposing-issues**：Parent 段改为可选，并包含父 issue 标题 + 引用。
+- **improve-architecture**：进入 grilling loop 前加载领域模型约定。
+- **writing-for-agents 思想下沉**：两轴负载、context pointer、信息层级、完成判据、leading words/正向表述、修剪等原则写入 `create-skill`、`docs/skill-writing-guide.md` 和 `retro`。
+- **名称漂移维护**：桶 README 与架构文档中的旧上游名称同步为 `to-spec`、`to-tickets`、`diagnosing-bugs`、`writing-for-agents`。
 
 ### 引入 `codebase-design`、`research`、`retro`
 

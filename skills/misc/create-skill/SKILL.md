@@ -38,11 +38,12 @@ Fill in: **name**, **description** (when to trigger + what it does; make it a bi
 
 Writing decisions that matter most:
 
+- **Two loads.** Context load is always-loaded material (descriptions, steering lines) spending tokens and attention every turn; cognitive load is what the human must remember. Pay context load only when the agent must reach the skill autonomously or another skill must invoke it; otherwise make it user-invoked and pay no context load.
 - **Description as a context pointer.** Its wording, not its target, decides when the skill fires. Front-load the leading word, give one trigger per genuinely distinct branch, and cut identity the body already carries.
-- **Information hierarchy.** Keep steps in-file; push reference that only some branches need behind a pointer. Inline what every branch needs.
+- **Information hierarchy.** Keep steps in-file; push reference that only some branches need behind a pointer. Inline what every branch needs, and disclose by branch rather than by total length. Keep a concept's definition, rules, and caveats together (co-location); split sprawling documents by branch or sequence.
 - **Completion criteria.** Every step needs a checkable, exhaustive "done" condition. Sharpen the bound before hiding later steps.
-- **Leading words and positive phrasing.** Anchor behaviour with a compact pretrained concept; state the target behaviour instead of prohibitions.
-- **Prune.** One source of truth; don't cache what the environment already answers; delete no-op sentences whole.
+- **Leading words and positive phrasing.** Anchor behaviour with a compact pretrained concept; state the target behaviour instead of prohibitions (negation drags the unwanted behaviour into context). Explain why so the agent can generalize.
+- **Prune.** One source of truth; don't cache what the environment already answers (scripts, config, directory layout); delete no-op sentences whole; remove stale sediment rather than layering more prose.
 
 For the skill writing guide (anatomy, progressive disclosure, writing patterns, style), see [Detailed Workflow](references/detailed-workflow.md#skill-writing-guide).
 

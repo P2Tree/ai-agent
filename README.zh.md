@@ -61,9 +61,10 @@ npx skills@latest add p2tree/ai-agent
 |-------|------|
 | [codebase-design](./skills/engineering/codebase-design/SKILL.md) | 深模块共享 reference — interface/depth/seam/adapter/leverage/locality |
 | [diagnose](./skills/engineering/diagnose/SKILL.md) | 调试循环：可对 bug 变红的反馈环 → 复现+最小化 → 假设 → 插桩 → 修复 → 清理 |
-| [code-review](./skills/engineering/code-review/SKILL.md) | 代码审查纪律 — 校准置信度、只读审查、规格作为愿景、接收反馈流程 |
+| [code-review](./skills/engineering/code-review/SKILL.md) | 代码审查纪律 — 校准置信度、Standards/Spec 两轴审查、smell baseline、只读审查、接收反馈流程 |
 | [improve-architecture](./skills/engineering/improve-architecture/SKILL.md) | 先定范围再扫描架构摩擦，给出带推荐强度的深模块候选 |
 | [frontend-design](./skills/engineering/frontend-design/SKILL.md) | 从主题素材出发，创建避开生成式默认套路的独特前端界面 |
+| [wizard](./skills/engineering/wizard/SKILL.md) | 把只有人能做的配置、凭据、第三方后台或迁移步骤变成交互式 bash wizard |
 
 ### Productivity（效率提升）
 
@@ -73,6 +74,7 @@ npx skills@latest add p2tree/ai-agent
 | [prototype](./skills/productivity/prototype/SKILL.md) | 回答特定问题的抛弃式原型，原型保留在 throwaway branch 作为一手证据 |
 | [grill-me](./skills/productivity/grill-me/SKILL.md) | 按 frontier 分轮提问，压力测试你的计划或设计 |
 | [research](./skills/productivity/research/SKILL.md) | 委托后台 agent 阅读，把带引用的结论写成 Markdown |
+| [teach](./skills/productivity/teach/SKILL.md) | 跨会话的持久化教学工作区 — 课程、使命、资源、学习记录 |
 
 ### Composition（内容生成）
 

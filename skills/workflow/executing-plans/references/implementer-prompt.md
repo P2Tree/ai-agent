@@ -54,7 +54,7 @@ Dispatch a subagent:
     - Completeness: did I implement everything, with no missed requirements?
     - Quality: are names clear and the code clean?
     - Discipline: did I avoid overbuilding?
-    - Testing: do tests verify behavior rather than mocks?
+    - Testing: do tests verify behavior rather than mocks, and do boundary mocks match the real dependency?
 
     Fix issues before reporting.
 

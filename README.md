@@ -61,9 +61,10 @@ Copy these templates to your project root (`CLAUDE.md`) or home directory (`~/.c
 |-------|-------------|
 | [codebase-design](./skills/engineering/codebase-design/SKILL.md) | Shared deep-module reference — interface, depth, seam, adapter, leverage, locality |
 | [diagnose](./skills/engineering/diagnose/SKILL.md) | Debugging cycle: red-capable feedback loop → reproduce + minimise → hypothesize → instrument → fix → clean |
-| [code-review](./skills/engineering/code-review/SKILL.md) | Code review discipline — calibrated confidence, read-only review, spec-as-vision, receiving feedback |
+| [code-review](./skills/engineering/code-review/SKILL.md) | Code review discipline — calibrated confidence, Standards/Spec two-axis review, smell baseline, read-only review, receiving feedback |
 | [improve-architecture](./skills/engineering/improve-architecture/SKILL.md) | Scope-first scan for architectural friction, ranked deep-module candidates |
 | [frontend-design](./skills/engineering/frontend-design/SKILL.md) | Subject-grounded, distinctive frontend design that avoids generated-page defaults |
+| [wizard](./skills/engineering/wizard/SKILL.md) | Interactive bash wizard for human-only setup, credential, dashboard, or migration steps |
 
 ### Productivity
 
@@ -73,6 +74,7 @@ Copy these templates to your project root (`CLAUDE.md`) or home directory (`~/.c
 | [prototype](./skills/productivity/prototype/SKILL.md) | Throwaway prototypes that answer a question, kept on a throwaway branch as primary source |
 | [grill-me](./skills/productivity/grill-me/SKILL.md) | Frontier-based rounds of questions to pressure-test your plan or design |
 | [research](./skills/productivity/research/SKILL.md) | Delegate reading to a background agent; capture cited findings in a Markdown file |
+| [teach](./skills/productivity/teach/SKILL.md) | Stateful multi-session teaching workspace — lessons, mission, resources, learning records |
 
 ### Composition
 

@@ -23,13 +23,12 @@ Run the project's documented test commands. Look for guidance in `README.md`, `C
 
 ## Step 2: Summarize the Work
 
-Write a PR-body-style summary. Do **not** print the diff. Include:
+Write a PR-body-style summary. Do **not** print the diff. Structure it so a reviewer can grasp the change quickly:
 
-- what changed and why;
-- user-visible behavior;
-- verification evidence (commands and results);
-- risks, rollout notes, or rollback points;
-- linked issue/PR references.
+- **Summary** — what changed and why, plus user-visible behavior. When prose is not enough, show the smallest visual that makes the point (pseudocode, call tree, shallow file tree, compact diff sketch, or Mermaid). Keep prose brief and use the project's domain vocabulary.
+- **Evidence** — concrete before/after proof that it works: screenshots for visual changes, exact failing/passing tests or command output for behavior changes.
+- **Merge danger** — one-way or two-way door, plus the blast radius (layout, consumers, data, rollouts). Add risks, rollout notes, or rollback points here.
+- **Links** — linked issue/PR references.
 
 Show this summary to the user and let them edit it.
 
@@ -48,7 +47,7 @@ If the user prefers to commit manually, skip to Step 4.
 Ask whether to create a PR. If yes:
 
 - Detect the base branch from the plan, conversation, or upstream; confirm it if unclear.
-- Use the repo's PR template (`.github/PULL_REQUEST_TEMPLATE.md`, `.gitlab/merge_request_templates/`, or the project's convention).
+- Use the repo's PR template (`.github/PULL_REQUEST_TEMPLATE.md`, `.gitlab/merge_request_templates/`, or the project's convention). If its headings differ, keep its structure and fold the Summary / Evidence / Merge danger content into the matching sections.
 - Match the repo's language: if the source issue/spec is entirely English, write English; otherwise follow the source.
 - Reuse the Step 2 summary as the PR body.
 - Create the PR **before** updating the issue, so the issue comment can link it.

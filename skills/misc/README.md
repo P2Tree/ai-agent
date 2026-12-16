@@ -28,4 +28,4 @@
 
 **触发方式：** 当你说要创建 skill、改进 skill、或输入 `/create-skill` 时激活。
 
-**参考：** mattpocock/write-a-skill + anthropics-agent-skills:skill-creator
+**参考：** mattpocock:writing-for-agents + anthropics-agent-skills:skill-creator

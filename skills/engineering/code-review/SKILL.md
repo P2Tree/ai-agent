@@ -67,10 +67,12 @@ Four-stage review. Details in [review-process](references/review-process.md).
 
 1. **Context** — Read PR description, understand intent, check CI. If the PR is too large to review effectively, say so.
 2. **High-level** — Architecture & design, file organization, test strategy.
-3. **Line-by-line** — Logic & correctness, security, performance, maintainability. For tests: do they assert behavior rather than mocks or tautologies? Do they cover the task's edge cases? If the diff changes a public interface or seam, use **codebase-design** vocabulary to judge depth and seam placement. For web UI changes, run the [Web UI review](references/web-ui-review.md) and, if installed, `web-design-guidelines`.
+3. **Line-by-line** — Logic & correctness, security, performance, maintainability. For tests: do they assert behavior rather than mocks or tautologies, and do boundary mocks match the real dependency (no mock drift)? Do they cover the task's edge cases? If the diff changes a public interface or seam, use **codebase-design** vocabulary to judge depth and seam placement. For web UI changes, run the [Web UI review](references/web-ui-review.md) and, if installed, `web-design-guidelines`.
 4. **Summary & verdict** — Synthesize findings, highlight strengths, give explicit decision: Approve / Comment / Request Changes.
 
-### Reviewing against the spec
+### Two axes: Standards and Spec
+
+Report **Standards** (repo conventions plus the [smell baseline](references/review-process.md#smell-baseline); repo standards override smells, which are always judgement calls) and **Spec** separately so one axis cannot mask the other.
 
 The spec is a vision document, not a contract. Spec silence does not mean permission: judge uncovered behavior by what a reasonable user would expect, and set severity by its impact. List every behavior you deliberately chose not to judge under **Declined to judge**, with the reason, so the implementer decides rather than having it silently dropped.
 

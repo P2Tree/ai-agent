@@ -60,7 +60,7 @@ Do NOT propose interfaces yet. Ask the user: "Which of these would you like to e
 
 ### 3. Grilling loop
 
-Once the user picks a candidate, drop into a grilling conversation. Walk the design tree with them — constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
+Once the user picks a candidate, load the domain-model conventions used by **grill-me** (GLOSSARY.md + ADRs, plus the term and ADR rules in its domain-model reference when installed) before grilling, then walk the design tree with the user — constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
 
 Side effects happen inline as decisions crystallize: challenge conflicting terms, sharpen fuzzy terms, update `GLOSSARY.md` inline, and offer ADRs only when the decision is hard to reverse, surprising without context, and a real trade-off.
 

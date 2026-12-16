@@ -64,9 +64,9 @@ Publish issues in dependency order (blockers first) so you can reference real is
 - Only GitHub/GitLab trackers are supported. If neither is detected, ask the user before falling back to any other mechanism.
 
 <issue-template>
-## Parent
+## Parent (optional)
 
-A reference to the parent issue on the issue tracker (if the source was an existing issue, otherwise omit this section).
+The parent issue's title followed by its reference on the tracker (omit when there is no parent).
 
 ## What to build
 

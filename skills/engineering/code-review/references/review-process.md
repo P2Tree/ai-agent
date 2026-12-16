@@ -2,6 +2,40 @@
 
 Four-stage review process. Each stage has a specific focus — don't skip ahead.
 
+## Scope the diff
+
+Establish what you are reviewing before reading code:
+
+- **Committed work:** compare the fixed point (commit, branch, tag, or default branch) to `HEAD` using the merge base (`git diff <fixed-point>...HEAD`) and list the commits (`git log <fixed-point>..HEAD --oneline`).
+- **Uncommitted work:** include staged and unstaged tracked changes **plus untracked files** (`git ls-files --others --exclude-standard`). Untracked files are invisible to a plain `git diff`.
+- Confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail before deeper review.
+
+## Two axes: Standards and Spec
+
+Review changes on two axes and report them separately:
+
+- **Standards:** does the code follow this repo's documented coding standards? Where the repo documents nothing, use the smell baseline below as labelled judgement calls. A documented repo standard always overrides a smell, smells are always judgement calls, and anything tooling already enforces is skipped.
+- **Spec:** does the code match the originating issue or spec? Report missing or partial requirements, unrequested scope creep, and requirements that look implemented but wrong; quote the spec line for each finding.
+
+The axes are deliberately independent: code can follow every standard while implementing the wrong thing, or do exactly what the spec asked while breaking repo conventions. Report under `## Standards` and `## Spec` without merging or reranking findings across them. End with one line per axis: finding count and worst issue within that axis.
+
+### Smell baseline
+
+A fixed set of Fowler code smells (_Refactoring_, ch. 3) that applies even when a repo documents nothing. Match against the diff:
+
+- **Mysterious Name**: a name that doesn't reveal what it does or holds. → rename it.
+- **Duplicated Code**: the same logic shape appears in more than one hunk or file. → extract one shared shape.
+- **Feature Envy**: a method reaching into another object's data more than its own. → move it to the data it envies.
+- **Data Clumps**: the same few fields or params keep travelling together. → bundle them into one type.
+- **Primitive Obsession**: a primitive standing in for a domain concept. → give the concept its own small type.
+- **Repeated Switches**: the same `switch`/`if` cascade on the same type recurs. → use polymorphism or one shared map.
+- **Shotgun Surgery**: one logical change forces scattered edits across many files. → gather what changes together.
+- **Divergent Change**: one module is edited for several unrelated reasons. → split so each changes for one reason.
+- **Speculative Generality**: abstraction or hooks for needs the spec doesn't have. → delete until a real need shows.
+- **Message Chains**: long `a.b().c().d()` navigation the caller shouldn't depend on. → hide the walk behind one method.
+- **Middle Man**: a class or function that mostly just delegates. → call the real target directly.
+- **Refused Bequest**: a subclass ignoring most of what it inherits. → drop the inheritance, use composition.
+
 ## Phase 1: Context Gathering
 
 Before reading any code:
@@ -20,7 +54,7 @@ Read for design and architecture before details:
 
 - **Architecture & design.** Does the change fit the existing architecture? Does it introduce new coupling? Does it follow established patterns or break them?
 - **File organization.** Are new files in sensible locations? Are responsibilities well-separated?
-- **Test strategy.** Are the right things tested? Do tests cover the stated behavior change, or just the implementation? Are edge cases addressed?
+- **Test strategy.** Are the right things tested? Do tests cover the stated behavior change, or just the implementation? Are edge cases addressed? Do boundary mocks match what the real dependency does (no mock drift), or do they invent responses that make the test pass?
 - **API design.** If the change introduces or modifies a public API, is the interface clean, consistent, and hard to misuse?
 
 **Decision point:** If the design is fundamentally flawed, raise this now. Don't spend time on line-level feedback for a design that needs rethinking.
