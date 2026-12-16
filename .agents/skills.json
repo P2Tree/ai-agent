@@ -21,7 +21,7 @@
     "./skills/workflow/writing-plans",
     "./skills/workflow/executing-plans",
     "./skills/workflow/finish-work",
-    "./skills/workflow/writing-prd",
+    "./skills/workflow/writing-spec",
     "./skills/workflow/decomposing-issues",
     "./skills/workflow/triage",
     "./skills/workflow/retro",

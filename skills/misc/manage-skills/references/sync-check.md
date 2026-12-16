@@ -59,7 +59,7 @@ Source: p2tree/ai-agent (main)
 
 Uninstalled (2):
   arch-doc       — 架构设计说明书
-  writing-prd    — 将对话上下文合成为 PRD
+  writing-spec   — 将已定决策整理成 spec / PRD
 
 Outdated (1):
   coauthoring    — remote version differs (installed 2026/04/01)

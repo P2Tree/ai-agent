@@ -109,4 +109,4 @@ Match the language of the issue's original body when appending content.
 
 - **grill-me** — when the request needs deeper questioning.
 - **decomposing-issues** — when an approved request needs to be split into tickets.
-- **writing-prd** / **writing-plans** — when the request becomes a formal spec or plan.
+- **writing-spec** / **writing-plans** — when the request becomes a formal spec or plan.

@@ -32,15 +32,15 @@
 
 **参考：** superpowers:finishing-a-development-branch（已扩展 commit、PR、issue 更新）+ mattpocock:pr（PR body 的 Summary / Evidence / Merge danger 结构）
 
-## writing-prd `[自动]`
+## writing-spec `[自动]`
 
-把当前对话里讨论的内容整理成正式的 PRD 文档——问题陈述、方案、用户故事、实现决策、测试决策，写好后发布到 issue tracker。写测试决策前先确定测试 seam：优先复用已有 seam，尽量少、尽量高。
+把已收敛的讨论、调研或原型结论整理成 spec/PRD：默认写入本地 `docs/specs/YYYY-MM-DD-<name>.md`；如果用户要求或明确需要外部需求文档，则询问是按统一模板发布新 PRD/issue，还是更新已有 issue。包含判断规模（短 spec / 完整 spec）、确认测试 seam、builder check、self-review，以及批准前不进入实施的 gate；写完后建议 `writing-plans` 或直接开发实施。
 
-**什么时候用：** 需求对齐了，需要输出正式 PRD 时。
+**什么时候用：** 决策已收敛，需要把结论落成 spec、PRD 或更新 issue 时；若仍有关键问题未决，先用 `grill-me`。
 
-**触发方式：** 当你明确说要创建 PRD、或输入 `/writing-prd` 时会激活。
+**触发方式：** 你提到写 spec、整理成 spec、写/更新 PRD 或按需求更新 issue 时，agent 自动激活。
 
-**参考：** mattpocock:to-spec
+**参考：** mattpocock:to-spec/to-prd + superpowers:brainstorming（spec 部分）
 
 ## decomposing-issues `[自动]`
 

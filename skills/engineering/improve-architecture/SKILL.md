@@ -17,7 +17,7 @@ This skill is _informed_ by the project's domain model. The domain language give
 
 - Read `GLOSSARY.md` and relevant `docs/adr/` if they exist; use the project's terms and don't re-litigate settled decisions.
 - If a GitHub/GitLab remote exists and a candidate should be recorded, create an issue with `gh`/`glab`.
-- Use this skill when you don't already know where to refactor. If you have a specific target, go straight to brainstorming/spec/plan.
+- Use this skill when you don't already know where to refactor. If you have a specific target, go straight to brainstorming, writing-spec, or writing-plans.
 
 ## Process
 
@@ -71,6 +71,6 @@ Side effects happen inline as decisions crystallize: challenge conflicting terms
 
 ## Next Steps
 
-- **brainstorming** / **writing-plans** — turn the approved candidate into a spec and an implementation plan.
+- **brainstorming** → **grill-me** → **writing-spec** → **writing-plans** — turn the approved candidate into settled decisions, a spec, and an implementation plan.
 - **executing-plans** — implement the refactor with test-first steps.
 - **arch-doc** — if the architectural changes are significant, update or create architecture documentation.

@@ -36,4 +36,5 @@ Spin up a **background agent** with a fresh context window, so you keep working 
 ## Next
 
 - **brainstorming / grill-me** — turn the findings into a design decision.
+- **writing-spec** — once decisions are settled, write the spec.
 - **writing-plans** — when the research already settles the approach.

@@ -45,7 +45,7 @@ AI 把「写代码」的成本压低了，瓶颈转移到**想清楚、做决策
 
 ### 可选，不等于无用
 
-`GLOSSARY.md`、ADR、`writing-prd`、`decomposing-issues`、`improve-architecture`、`prototype` 都有明确价值，但只在对应条件出现时使用。条件不成立时跳过，不算欠债。
+`GLOSSARY.md`、ADR、`decomposing-issues`、`improve-architecture`、`prototype` 都有明确价值，但只在对应条件出现时使用。条件不成立时跳过，不算欠债。
 
 ---
 
@@ -56,8 +56,7 @@ issue intake（GitHub/GitLab）
   → triage（可选：整理队列）
   → brainstorming（探索：意图、方案、约束）
   → grill-me（压测决策和边界）
-  → brainstorming（写 spec）
-  → writing-prd（可选：需要正式需求文档时）
+  → writing-spec（写 spec/PRD：默认本地 docs/specs，外部需求按需发布或更新 issue）
   → decomposing-issues（可选：跨会话/多人/并行时）
   → writing-plans（写实施计划）
   → grill-me（可选：复杂 plan 再压测一次，fresh agent）
@@ -69,10 +68,9 @@ issue intake（GitHub/GitLab）
 | 阶段 | Skill | 做什么 | 产出 |
 |------|-------|--------|------|
 | 收集 | **triage**（可选） | 整理 GitHub/GitLab issue，分类、验证、写 agent brief | 可执行的 issue |
-| 探索 | **brainstorming** | 理解意图、提 2–3 个方案、确认约束；此时不写 spec | 方向与取舍 |
+| 探索 | **brainstorming** | 理解意图、提 2–3 个方案、确认约束；结束时建议 grill-me 或 writing-spec | 方向与取舍 |
 | 压测 | **grill-me** | 按 frontier 分轮质询，挖边界、依赖、失败模式 | 已解决的决策 |
-| 记录 | **brainstorming** | 把已定决策写成 spec，标 `Status`/`Date` | `docs/specs/` 下的 spec |
-| 对齐 | **writing-prd**（可选） | 有第二读者/正式交接时，把需求整理成 PRD 并发布 | PRD |
+| 记录 | **writing-spec** | 把已定决策写成统一模板 spec/PRD，确认 seam、规模、builder check、self-review，标 `Status`/`Date` | `docs/specs/` 下的 spec 或 tracker PRD/issue |
 | 拆分 | **decomposing-issues**（可选） | 跨会话/多人时，把 spec/PRD 拆成带依赖的 issue | tracker 中的 ticket |
 | 计划 | **writing-plans** | 确认测试 seam，把工作写成红-绿任务、验证命令和提交边界 | `docs/plans/` 下的 plan |
 | 再压测 | **grill-me**（可选） | 复杂 plan 用 fresh agent 再质询一次 | 修正后的 plan |
@@ -92,9 +90,9 @@ issue intake（GitHub/GitLab）
 **变体：**
 
 - 只想讨论，不想产出 spec：`brainstorming（探索）` 后停止，或直接用 `grill-me`。
-- 想法已经比较成形：可以从 `grill-me` 开始，再进入 `brainstorming（写 spec）`。
-- 小改动：`brainstorming` 可以直接给出短设计，跳过 `writing-prd` 和 `decomposing-issues`。
-- 需要正式需求文档：在 spec 之前插入 `writing-prd`；如果 PRD 已包含实现决策，技术 spec 只保留测试和接口细节。
+- 想法已经比较成形：可以从 `grill-me` 开始，再进入 `writing-spec` 写 spec。
+- 小改动：`writing-spec` 可以直接写短 spec；明确很小的改动可跳过 `decomposing-issues`。
+- 需要外部需求文档：在 `writing-spec` 中选择外部需求文档形态，按统一模板发布 PRD/issue，或更新已有 issue。
 - 需要跨会话追踪：在 spec 之后插入 `decomposing-issues`；单 agent 串行时不需要。
 - 计划很长或任务独立：`executing-plans` 考虑 subagent-driven；否则 inline 即可。
 
@@ -135,7 +133,9 @@ triage（可选）
 
 ```
 improve-architecture（可选：还没有明确目标时）
-  → brainstorming（spec）
+  → brainstorming（探索）
+  → grill-me（可选：还有未决问题）
+  → writing-spec
   → writing-plans
   → executing-plans
   → code-review
@@ -145,7 +145,8 @@ improve-architecture（可选：还没有明确目标时）
 | 阶段 | Skill | 做什么 | 产出 |
 |------|-------|--------|------|
 | 发现 | **improve-architecture**（可选） | 扫描代码库，给出带优先级的 deepening 候选 | 重构候选列表 |
-| 定义 | **brainstorming** | 把选中的候选变成 spec，确认边界和测试 seam | spec |
+| 探索 | **brainstorming** | 讨论重构方向、边界和备选方案 | 方向与取舍 |
+| 定义 | **writing-spec** | 把已定候选写成 spec，确认边界和测试 seam | spec |
 | 计划 | **writing-plans** | 拆分红-绿任务，保护现有行为 | plan |
 | 执行 | **executing-plans** | 按计划重构；测试先行 | 重构后的代码 |
 | 审查 | **code-review** | 确认行为未变、结构改善 | Review 结论 |
@@ -153,7 +154,7 @@ improve-architecture（可选：还没有明确目标时）
 
 **配合要点：**
 
-- 如果你已经知道要重构哪里，跳过 `improve-architecture`，直接走 `brainstorming`。
+- 如果你已经知道要重构哪里，跳过 `improve-architecture`，直接走 `brainstorming` 或 `writing-spec`。
 - `improve-architecture` 适合定期做架构健康检查，或接手不熟悉的代码库时找候选；不是每次重构的必经步骤。
 - 深模块的词汇和 seam 判断用 `codebase-design`；命名候选前先调用它，选中候选后用它的 design-it-twice。
 - 进入 grilling loop 前先加载领域模型约定（`GLOSSARY.md` / ADR / `grill-me` 的 domain-model 参考），让术语和决策在讨论中保持一致。
@@ -161,7 +162,7 @@ improve-architecture（可选：还没有明确目标时）
 **变体：**
 
 - 小范围重构：直接 `writing-plans` + `executing-plans`。
-- 跨模块接口变更：先用 `prototype` 验证新接口，再写 spec。
+- 跨模块接口变更：先用 `prototype` 验证新接口，再用 `writing-spec` 写 spec。
 - 重构后文档漂移：用 `arch-doc` 对齐架构文档。
 
 ---
@@ -172,7 +173,7 @@ improve-architecture（可选：还没有明确目标时）
 brainstorming（探索）
   → prototype（当讨论无法收敛时）
   → grill-me
-  → brainstorming（spec）
+  → writing-spec
   → ...
 ```
 
@@ -198,13 +199,14 @@ brainstorming（探索）
 ```
 research
   → brainstorming / grill-me（把结论转成方案）
+  → writing-spec
   → writing-plans
 ```
 
 **什么时候用：** 结论需要留存/引用；阅读量大，适合交给后台 agent；需要并行调研。
 **什么时候不用：** 一次搜索或读一个文件就能回答；事实已经在仓库/对话里；问题其实是产品决策而不是事实调查。
 
-`research` 的产物是一份带引用的 Markdown，优先放仓库已有 notes 目录；没有就用 `docs/research/YYYY-MM-DD-<topic>.md`。不要把它当 spec，决策仍要经过 `grill-me` 和 `brainstorming`。
+`research` 的产物是一份带引用的 Markdown，优先放仓库已有 notes 目录；没有就用 `docs/research/YYYY-MM-DD-<topic>.md`。不要把它当 spec，决策仍要经过 `brainstorming` / `grill-me`；收敛后由 `writing-spec` 落成文档。
 
 ---
 
@@ -217,7 +219,7 @@ brainstorming（探索：产品、受众、目标）
   → impeccable（可选：critique / audit / polish）
   → prototype（可选：视觉方向对比）
   → grill-me（UX、a11y、交互边界）
-  → brainstorming（spec）
+  → writing-spec
   → writing-plans
   → executing-plans
   → code-review（Web UI checklist；可选 web-design-guidelines）
@@ -249,7 +251,7 @@ brainstorming（探索：产品、受众、目标）
 | 架构设计说明 | **arch-doc** | 第一版，或需要系统性对齐文档与代码时 |
 | 技术文章/博客 | **coauthoring** | 需要保留作者声音的 prose |
 | 工作报告 | **work-report** | 日报/周报/月报/年度/述职 |
-| PRD | **writing-prd** | 有第二读者、需要正式需求文档时 |
+| spec / PRD | **writing-spec** | 决策已收敛，需要落成 spec、PRD 或更新 issue 时 |
 | 实施计划 | **writing-plans** | 多步开发之前 |
 | PDF/Office 文档 | 上游 `pdf` / `docx` / `pptx` / `xlsx` | 从 `anthropics/skills` 安装；不内置，见 `docs/external-skills.md` |
 
@@ -325,9 +327,9 @@ teach
 
 | Skill | 角色 | 一句话描述 |
 |-------|------|-----------|
-| brainstorming | 需求分析师 | 探索意图、方案和约束，最后记录 spec |
-| grill-me | 评审委员会 | 按 frontier 分轮质询，挖边界和失败模式 |
-| writing-prd | 产品经理 | 有第二读者时，整理正式需求文档 |
+| brainstorming | 需求分析师 | 探索意图、方案和约束；结束时建议 grill-me 或 writing-spec |
+| grill-me | 评审委员会 | 按 frontier 分轮质询，挖边界和失败模式；结束后可走 writing-spec |
+| writing-spec | 产品经理 | 把已定决策整理成 spec/PRD，默认本地文件，按需发布或更新 issue |
 | decomposing-issues | 项目经理 | 把 spec/PRD 拆成带依赖的可认领 issue |
 | writing-plans | 技术负责人 | 写红-绿任务、验证命令和提交边界 |
 | executing-plans | 工程师 | 单 agent 执行计划，遵守 test-first 和完成契约 |
@@ -353,15 +355,15 @@ teach
 
 | 工作场景 | 推荐流程 |
 |---------|---------|
-| Feature 开发（默认） | brainstorming(探索) → grill-me → brainstorming(spec) → writing-plans → executing-plans → code-review → finish-work |
-| 有第二读者的需求 | 默认流程 + writing-prd（spec 前） |
+| Feature 开发（默认） | brainstorming(探索) → grill-me → writing-spec → writing-plans → executing-plans → code-review → finish-work |
+| 外部需求文档 | writing-spec 阶段选择发布 PRD/issue 或更新已有 issue |
 | 跨会话/多人拆分 | 默认流程 + decomposing-issues（spec 后） |
 | Bug 排查 | triage(可选) → diagnose → code-review → finish-work |
-| 重构（目标未知） | improve-architecture → brainstorming → writing-plans → executing-plans → code-review → finish-work |
-| 重构（目标已知） | brainstorming → writing-plans → executing-plans → code-review → finish-work |
-| 技术不确定性 | brainstorming(探索) → prototype → grill-me → brainstorming(spec) → … |
-| 技术调研 | research → brainstorming/grill-me → writing-plans |
-| 前端开发 | brainstorming → frontend-design → ui-ux-pro-max(可选) → impeccable(可选) → prototype(可选) → grill-me → spec → writing-plans → executing-plans → code-review（含 Web UI checklist）→ finish-work |
+| 重构（目标未知） | improve-architecture → brainstorming → grill-me → writing-spec → writing-plans → executing-plans → code-review → finish-work |
+| 重构（目标已知） | brainstorming → grill-me → writing-spec → writing-plans → executing-plans → code-review → finish-work |
+| 技术不确定性 | brainstorming(探索) → prototype → grill-me → writing-spec → … |
+| 技术调研 | research → brainstorming/grill-me → writing-spec → writing-plans |
+| 前端开发 | brainstorming → frontend-design → ui-ux-pro-max(可选) → impeccable(可选) → prototype(可选) → grill-me → writing-spec → writing-plans → executing-plans → code-review（含 Web UI checklist）→ finish-work |
 | 架构文档 | arch-doc（第一版或对齐） |
 | 技术文章 | coauthoring |
 | 工作报告 | work-report |
@@ -374,7 +376,7 @@ teach
 
 **条件使用：**
 
-- `writing-prd`：有第二读者、正式交接、合规/融资等需要需求文档时。
+- `writing-spec`：决策收敛、需要落成文档时；默认写本地 spec，只有需要外部需求文档时才发布 PRD/issue 或更新已有 issue；仍有关键问题未决时先用 `grill-me`。
 - `decomposing-issues`：跨会话、多人、并行认领时；单 agent 串行不需要。
 - `improve-architecture`：没有明确重构目标，或需要定期架构健康检查时。
 - `prototype`：讨论/读代码无法回答，需要可操作或可看的证据时。
@@ -392,22 +394,23 @@ teach
 - `tdd`：测试优先、seam、测试质量规则并入 `writing-plans`、`executing-plans`、`diagnose`、`code-review`。
 - `init-agent-environment`：删除；issue/label 逻辑并入 `triage`，GLOSSARY/ADR 约定并入 `grill-me`。
 - `finishing-branch`：改名为 `finish-work`，并增加 commit、PR、issue 更新。
+- `writing-prd`：废弃，合并进 `writing-spec`。
 - `caveman`、`zoom-out`：上游删除，本地不再维护。
 
 ## 每个 skill 的“什么时候不用”
 
 | Skill | 不要用它来… |
 |-------|-------------|
-| brainstorming | 处理已经明确的小改动；或在 grill 之前急着写 spec |
+| brainstorming | 处理已经明确的小改动；或代替 writing-spec 写文档 |
 | grill-me | 替代生成方案（想法空白时先 brainstorming 探索） |
-| writing-prd | 个人项目、没有第二读者时 |
+| writing-spec | 决策还没收敛时（先用 grill-me）；或只需要讨论、不需要文档时 |
 | decomposing-issues | 单 agent 串行、工作不需要跨会话时 |
 | writing-plans | 一步就能完成的琐碎改动 |
 | executing-plans | 没有计划、或任务小到不需要完成契约时 |
 | code-review | 审查自己写的代码 |
 | finish-work | 替代人工判断 commit 内容；它只负责流程和检查 |
 | diagnose | feature 开发；原因未知的 bug 才用它 |
-| improve-architecture | 已经知道重构目标时；直接走 brainstorming |
+| improve-architecture | 已经知道重构目标时；直接走 brainstorming → grill-me → writing-spec |
 | prototype | 问题可以通过读代码/查文档/讨论回答时 |
 | research | 事实已经在仓库或对话里时 |
 | arch-doc | 日常小文档更新；直接改文档即可 |

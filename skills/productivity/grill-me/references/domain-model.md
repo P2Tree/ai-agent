@@ -87,5 +87,5 @@ The code says *what* the app does and stays the source of truth for it. An ADR a
 
 - **grill-me** — primary maintainer: challenges conflicting terms, sharpens fuzzy language, updates `GLOSSARY.md`, offers ADRs.
 - **improve-architecture** — may add terms or offer ADRs during refactoring.
-- **brainstorming / writing-prd / writing-plans / diagnose / triage / code-review** — read the glossary and ADRs; `code-review` reports drift instead of silently rewriting.
+- **brainstorming / writing-spec / writing-plans / diagnose / triage / code-review** — read the glossary and ADRs; `code-review` reports drift instead of silently rewriting.
 - **No separate setup skill** — these files are created on demand, not generated up front.

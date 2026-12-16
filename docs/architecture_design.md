@@ -260,7 +260,7 @@ skill 内容不变，只是注册路径不同。
 
 - **特点**：流程纪律体系——brainstorming、writing-plans、executing-plans、systematic-debugging、checklist 纪律、子 agent 分发模式、验证完成、分支收尾
 - **吸纳部分**：流程纪律框架、checklist 模式、agent 分发与并行执行模式、验证与完成门控
-- **已融合 skill**：brainstorming、diagnose、code-review、writing-plans、executing-plans、dispatching-agents、finish-work
+- **已融合 skill**：brainstorming、writing-spec（spec 部分）、diagnose、code-review、writing-plans、executing-plans、dispatching-agents、finish-work
 - **已合并的约定**：tdd 的测试优先/测试质量规则并入 writing-plans、executing-plans、diagnose、code-review
 - **已合并的约定**：using-git-worktrees 简化为普通分支 + 可选隔离工作区；verification-before-completion 并入 `configs/project/CLAUDE.md` 与执行/收尾 skill 的完成契约
 
@@ -315,7 +315,7 @@ skill 内容不变，只是注册路径不同。
 
 | Skill | 来源与合并说明 | 状态 |
 |-------|--------------|------|
-| brainstorming | ai-agent + superpowers:brainstorming | ✅ 已创建 |
+| brainstorming | ai-agent + superpowers:brainstorming（探索与头脑风暴部分） | ✅ 已创建 |
 | prototype | mattpocock | ✅ 已创建 |
 | grill-me | ai-agent + mattpocock/grill-with-docs | ✅ 已创建 |
 | research | mattpocock | ✅ 已创建 |
@@ -345,7 +345,7 @@ skill 内容不变，只是注册路径不同。
 | git-commit-mr | 公司，脱敏 | ⏳ 待迁移 |
 | git-guardrails | ai-agent:git-guardrails-claude-code | ✅ 已创建 |
 | bash-to-zsh-converter | ai-agent | ✅ 已创建 |
-| writing-prd | ai-agent + mattpocock:to-spec | ✅ 已创建 |
+| writing-spec | ai-agent + superpowers:brainstorming（spec 部分）+ mattpocock:to-spec/to-prd | ✅ 已创建 |
 | decomposing-issues | ai-agent + mattpocock:to-tickets | ✅ 已创建 |
 | create-skill | ai-agent + mattpocock:writing-for-agents | ✅ 已创建（misc 桶） |
 | daily-summary | 公司，脱敏 | ⏳ 待迁移 |

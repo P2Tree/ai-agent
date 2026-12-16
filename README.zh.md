@@ -38,7 +38,7 @@ npx skills@latest add p2tree/ai-agent
 
 ## 从 Skill 到编队
 
-单个 skill 已经很有用，但真正的价值在于组合成工作流。一个模糊想法变成上线功能，靠的是 brainstorming 探索、grill-me 压测决策、brainstorming 记录 spec，再由 writing-plans、executing-plans、code-review、finish-work 把代码推进到 reviewed commit 和 PR。一个 bug 由 triage 分流、diagnose 定位、code-review 审查、finish-work 收尾。
+单个 skill 已经很有用，但真正的价值在于组合成工作流。一个模糊想法变成上线功能，靠的是 brainstorming 探索、grill-me 压测决策、writing-spec 记录 spec，再由 writing-plans、executing-plans、code-review、finish-work 把代码推进到 reviewed commit 和 PR。一个 bug 由 triage 分流、diagnose 定位、code-review 审查、finish-work 收尾。
 
 每个 skill 都在你的虚拟开发团队中扮演一个角色——产品经理、架构师、调试专家、审查者。[**Skill 编队手册**](./docs/skill-playbook.md) 为 11 个常见工作场景（想法落地、Bug 排查、项目接手、重构、预研、前端开发、文档编写……）绘制了完整的 skill 编队方案：调哪些 skill、什么顺序、之间怎么衔接。
 
@@ -70,7 +70,7 @@ npx skills@latest add p2tree/ai-agent
 
 | Skill | 说明 |
 |-------|------|
-| [brainstorming](./skills/productivity/brainstorming/SKILL.md) | 先读上下文的设计对话 — 逐段复述、方案对比、按规模写 design doc、builder check |
+| [brainstorming](./skills/productivity/brainstorming/SKILL.md) | 先读上下文的探索与头脑风暴 — 开放提问、方案对比、逐段复述；结束后建议 grill-me 或 writing-spec |
 | [prototype](./skills/productivity/prototype/SKILL.md) | 回答特定问题的抛弃式原型，原型保留在 throwaway branch 作为一手证据 |
 | [grill-me](./skills/productivity/grill-me/SKILL.md) | 按 frontier 分轮提问，压力测试你的计划或设计 |
 | [research](./skills/productivity/research/SKILL.md) | 委托后台 agent 阅读，把带引用的结论写成 Markdown |
@@ -99,7 +99,7 @@ npx skills@latest add p2tree/ai-agent
 | [writing-plans](./skills/workflow/writing-plans/SKILL.md) | 任务规模界定、Global Constraints、Review Focus、Interfaces 与执行交接 |
 | [executing-plans](./skills/workflow/executing-plans/SKILL.md) | ledger 记录进度，ruling 处理歧义，完成契约与最终审查 |
 | [finish-work](./skills/workflow/finish-work/SKILL.md) | 验证测试 → 摘要 → 提交 → 可选 PR → 更新 issue |
-| [writing-prd](./skills/workflow/writing-prd/SKILL.md) | 将对话上下文合成为 PRD，先确定测试 seam |
+| [writing-spec](./skills/workflow/writing-spec/SKILL.md) | 把已收敛的决策整理成 spec/PRD — 默认本地文件，需要时按模板发布或更新 issue |
 | [decomposing-issues](./skills/workflow/decomposing-issues/SKILL.md) | 将 PRD 拆分为垂直切片的独立 issue |
 | [triage](./skills/workflow/triage/SKILL.md) | issue 与外部 PR 分诊 — 冗余检查、验证、agent brief、out-of-scope 知识库 |
 | [retro](./skills/workflow/retro/SKILL.md) | 会话复盘 — 导航、自动检查、编码规范、工具与信息获取 |

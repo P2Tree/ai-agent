@@ -41,5 +41,5 @@ If a decision settles a domain term or an architectural choice, record it: updat
 
 ## Next
 
-- **brainstorming** — when the frontier is empty and you want to turn the decisions into a spec.
+- **writing-spec** — when the frontier is empty and the decisions are ready to become a spec or PRD.
 - **writing-plans** — when a plan already exists and only its complexity needs stress-testing.

@@ -118,11 +118,12 @@
 - `research`：后台查一手资料，补上「事实调查」这一环。
 - `retro`：复盘 agent 环境，补上「流程改进」这一环。
 
-### `writing-prd`、`decomposing-issues`、`triage` 保留但降级为条件使用
+### 重构 `brainstorming` 与 `writing-spec`，废弃 `writing-prd`
 
-- `writing-prd`：有第二读者/正式交接时才需要；
-- `decomposing-issues`：跨会话/多人/并行时才需要，单 agent 串行不需要；
-- `triage`：只管理 GitHub/GitLab issue 和外部 PR，不再支持仓库内私有 issue 文件。
+- `brainstorming`：只保留探索和头脑风暴职责（理解意图、开放提问、方案对比、回放确认、调研、spike）；移除写 spec、builder check、HARD-GATE 和 visual companion；结束时建议用户选择 `grill-me` 或 `writing-spec`，由用户自己串联。
+- 新增 `writing-spec`（workflow 桶）：整合 `brainstorming` 的 spec 部分、`writing-prd` 和上游 `to-spec/to-prd`。默认写本地 `docs/specs/YYYY-MM-DD-<name>.md`；用户要求或明确需要外部需求文档时，询问是按统一模板发布 PRD/issue 还是更新已有 issue。包含 size the work、测试 seam 确认、builder check、self-review、批准前不进入实施的 gate；写完后建议 `writing-plans` 或直接开发实施。
+- `writing-prd`：废弃并移入 `skills/deprecated/writing-prd/`，能力由 `writing-spec` 承接。
+- `decomposing-issues` / `triage`：保留条件使用——`decomposing-issues` 在跨会话/多人/并行时需要；`triage` 只管理 GitHub/GitLab issue 和外部 PR，不再支持仓库内私有 issue 文件。
 
 ### Subagent 使用策略
 
@@ -140,9 +141,9 @@ Subagent 是独立上下文的新同事，不是“更听话的自己”。因�
 ```
 issue intake（GitHub/GitLab/讨论和灵感）
   → triage（可选：issue 整理和更新）
-  → grill-me（前期讨论和探索）
-  → brainstorming（主要问题拟定与写 spec）
-  → writing-prd（可选：交付第二人）
+  → brainstorming（探索和头脑风暴）
+  → grill-me（收敛决策和边界）
+  → writing-spec（写本地 spec，或按需发布/更新 issue）
   → decomposing-issues（可选：大任务拆分和更新 issue）
   → writing-plans（拟定 plan）
   → grill-me（可选：复杂 plan 讨论）

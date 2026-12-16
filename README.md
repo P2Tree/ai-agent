@@ -38,7 +38,7 @@ Configs files need to transfer to your system or project path and maintain manua
 
 ## From Skills to Squad
 
-Individual skills are powerful, but the real value comes from combining them into a workflow. A fuzzy idea becomes a shipped feature when *brainstorming* explores it, *grill-me* stress-tests the decisions, *brainstorming* records the spec, then *writing-plans*, *executing-plans*, *code-review*, and *finish-work* take it to a reviewed commit and PR. A bug is triaged with *triage*, investigated with *diagnose*, reviewed, and finished.
+Individual skills are powerful, but the real value comes from combining them into a workflow. A fuzzy idea becomes a shipped feature when *brainstorming* explores it, *grill-me* stress-tests the decisions, *writing-spec* records the spec, then *writing-plans*, *executing-plans*, *code-review*, and *finish-work* take it to a reviewed commit and PR. A bug is triaged with *triage*, investigated with *diagnose*, reviewed, and finished.
 
 Each skill plays a role in your virtual dev team — product manager, architect, debug specialist, reviewer. The [**Skill Playbook**](./docs/skill-playbook.md) maps out 11 common work scenarios (idea → ship, bug fixing, onboarding, refactoring, pre-research, frontend dev, documentation, …), showing exactly which skills to call, in what order, and how they hand off to each other.
 
@@ -70,7 +70,7 @@ Copy these templates to your project root (`CLAUDE.md`) or home directory (`~/.c
 
 | Skill | Description |
 |-------|-------------|
-| [brainstorming](./skills/productivity/brainstorming/SKILL.md) | Context-first design dialogue — playback, approaches, scaled design doc, builder check |
+| [brainstorming](./skills/productivity/brainstorming/SKILL.md) | Context-first exploration and brainstorming — open questions, approaches, playback; points to grill-me or writing-spec |
 | [prototype](./skills/productivity/prototype/SKILL.md) | Throwaway prototypes that answer a question, kept on a throwaway branch as primary source |
 | [grill-me](./skills/productivity/grill-me/SKILL.md) | Frontier-based rounds of questions to pressure-test your plan or design |
 | [research](./skills/productivity/research/SKILL.md) | Delegate reading to a background agent; capture cited findings in a Markdown file |
@@ -99,7 +99,7 @@ Copy these templates to your project root (`CLAUDE.md`) or home directory (`~/.c
 | [writing-plans](./skills/workflow/writing-plans/SKILL.md) | Right-sized tasks with Global Constraints, Review Focus, Interfaces, and execution handoff |
 | [executing-plans](./skills/workflow/executing-plans/SKILL.md) | Ledger-backed execution with rulings, completion contracts, and a final review pass |
 | [finish-work](./skills/workflow/finish-work/SKILL.md) | Verify tests → summarize → commit → optional PR → update the issue |
-| [writing-prd](./skills/workflow/writing-prd/SKILL.md) | Synthesize conversation context into a PRD, choosing test seams first |
+| [writing-spec](./skills/workflow/writing-spec/SKILL.md) | Turn settled decisions into a spec/PRD — local file by default, or tracker PRD/issue when requested |
 | [decomposing-issues](./skills/workflow/decomposing-issues/SKILL.md) | Split PRDs into vertically-sliced, independently grabbable issues |
 | [triage](./skills/workflow/triage/SKILL.md) | Issue and external-PR triage — redundancy checks, verification, briefs, out-of-scope KB |
 | [retro](./skills/workflow/retro/SKILL.md) | Session retrospective on the agent's environment — navigation, checks, standards, tooling |
