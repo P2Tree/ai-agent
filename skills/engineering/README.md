@@ -4,7 +4,7 @@
 
 ## codebase-design `[自动]`
 
-深模块设计的共享词汇和判断纪律：module / interface / depth / seam / adapter / leverage / locality，删除测试、接口即测试面、一个 adapter 是假 seam。它是**共享 reference，不是独立流程**，供 `writing-plans`、`executing-plans`、`improve-architecture`、`diagnose`、`code-review` 在接口或 seam 决策点调用；单个模块用它，整个代码库扫描用 `improve-architecture`。
+深模块设计的共享词汇和判断纪律：module / interface / depth / seam / adapter / leverage / locality，删除测试、接口即测试面、一个 adapter 是假 seam。它是**共享 reference，不是独立流程**，供 `writing-plans`、`implement`、`improve-architecture`、`diagnose`、`code-review` 在接口或 seam 决策点调用；单个模块用它，整个代码库扫描用 `improve-architecture`。
 
 **什么时候用：** 设计或改进单个模块接口、决定 seam 位置、让模块更可测试、加深过浅的模块、或比较多个接口方案时。
 
@@ -62,4 +62,4 @@
 
 **参考：** mattpocock:wizard
 
-> `tdd` 已废弃，其测试优先、seam 和测试质量规则已并入 `writing-plans`、`executing-plans`、`diagnose` 和 `code-review`。历史版本见 `skills/deprecated/tdd/`。
+> `tdd` 已废弃，其测试优先、seam 和测试质量规则已并入 `writing-plans`、`implement`、`diagnose` 和 `code-review`。历史版本见 `skills/deprecated/tdd/`。

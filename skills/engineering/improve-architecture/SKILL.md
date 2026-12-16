@@ -72,5 +72,5 @@ Side effects happen inline as decisions crystallize: challenge conflicting terms
 ## Next Steps
 
 - **brainstorming** → **grill-me** → **writing-spec** → **writing-plans** — turn the approved candidate into settled decisions, a spec, and an implementation plan.
-- **executing-plans** — implement the refactor with test-first steps.
+- **implement** — implement the refactor with test-first steps.
 - **arch-doc** — if the architectural changes are significant, update or create architecture documentation.

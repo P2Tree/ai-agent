@@ -12,15 +12,15 @@
 
 **参考：** superpowers:writing-plans + mattpocock:tdd + superpowers:test-driven-development
 
-## executing-plans `[自动]`
+## implement `[自动]`
 
-三种模式：内联逐步执行、subagent 驱动（逐任务派发+审查）、并行派发（独立问题同时处理）。用 ledger 跨压缩恢复进度，冲突和歧义自行裁决并记录 ruling；只有不可逆操作、安全敏感操作、当前分支/项目外副作用和计划彻底坏掉时才停。完成契约和最终审查不能跳过。
+执行已确定的工作：输入可以是 plan、spec、PRD、issue 描述，或对话中的需求说明；未指定时从上下文推断并说明来源。默认 inline 或 subagent-driven 串行执行（可选并行仅当用户明确选择），支持 task graph/frontier 排序、ledger 跨压缩恢复、ruling 处理歧义、测试优先、完成契约和最终 review。PR、ticket 操作、分支/worktree 清理交给 `finish-work`。
 
-**什么时候用：** 有实施计划要执行、需要 subagent 逐任务审查、或多个独立问题想并行处理时。
+**什么时候用：** 需要实现一个功能/修复/任务，且已有 plan、spec、PRD、issue 或足够清楚的上下文说明时；需求仍模糊时先走 brainstorming/grill-me/writing-plans。
 
-**触发方式：** 当前会话中存在实施计划，或面临多个独立任务时，agent 自动激活。
+**触发方式：** 你说“实现……”“执行这个计划”“按 spec/PRD/issue 实现”等时，agent 自动激活。
 
-**参考：** superpowers:executing-plans + superpowers:subagent-driven-development + superpowers:dispatching-parallel-agents + mattpocock:tdd + superpowers:test-driven-development
+**参考：** superpowers:executing-plans + superpowers:subagent-driven-development + superpowers:dispatching-parallel-agents + mattpocock:implement + mattpocock:implement-spec（task graph/context pointers 等精华；默认并行编排不引入）+ mattpocock:tdd + superpowers:test-driven-development
 
 ## finish-work `[自动]`
 

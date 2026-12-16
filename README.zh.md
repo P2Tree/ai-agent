@@ -38,7 +38,7 @@ npx skills@latest add p2tree/ai-agent
 
 ## 从 Skill 到编队
 
-单个 skill 已经很有用，但真正的价值在于组合成工作流。一个模糊想法变成上线功能，靠的是 brainstorming 探索、grill-me 压测决策、writing-spec 记录 spec，再由 writing-plans、executing-plans、code-review、finish-work 把代码推进到 reviewed commit 和 PR。一个 bug 由 triage 分流、diagnose 定位、code-review 审查、finish-work 收尾。
+单个 skill 已经很有用，但真正的价值在于组合成工作流。一个模糊想法变成上线功能，靠的是 brainstorming 探索、grill-me 压测决策、writing-spec 记录 spec，再由 writing-plans、implement、code-review、finish-work 把代码推进到 reviewed commit 和 PR。一个 bug 由 triage 分流、diagnose 定位、code-review 审查、finish-work 收尾。
 
 每个 skill 都在你的虚拟开发团队中扮演一个角色——产品经理、架构师、调试专家、审查者。[**Skill 编队手册**](./docs/skill-playbook.md) 为 11 个常见工作场景（想法落地、Bug 排查、项目接手、重构、预研、前端开发、文档编写……）绘制了完整的 skill 编队方案：调哪些 skill、什么顺序、之间怎么衔接。
 
@@ -97,7 +97,7 @@ npx skills@latest add p2tree/ai-agent
 | Skill | 说明 |
 |-------|------|
 | [writing-plans](./skills/workflow/writing-plans/SKILL.md) | 任务规模界定、Global Constraints、Review Focus、Interfaces 与执行交接 |
-| [executing-plans](./skills/workflow/executing-plans/SKILL.md) | ledger 记录进度，ruling 处理歧义，完成契约与最终审查 |
+| [implement](./skills/workflow/implement/SKILL.md) | 按 plan/spec/PRD/issue 或对话需求实现 — 自动推断输入、ledger 记录进度、ruling 处理歧义、完成契约与最终审查 |
 | [finish-work](./skills/workflow/finish-work/SKILL.md) | 验证测试 → 摘要 → 提交 → 可选 PR → 更新 issue |
 | [writing-spec](./skills/workflow/writing-spec/SKILL.md) | 把已收敛的决策整理成 spec/PRD — 默认本地文件，需要时按模板发布或更新 issue |
 | [decomposing-issues](./skills/workflow/decomposing-issues/SKILL.md) | 将 PRD 拆分为垂直切片的独立 issue |
@@ -196,7 +196,7 @@ Claude Code 插件路线：`/plugin marketplace add anthropics/skills`，然后�
 ## 维护约定
 
 - 合并/删除上游 skill 时，在 `skills/deprecated/README.md` 写清原因和融入位置。
-- 在融入位置的桶 README 里补 `参考：`，注明来源（例如 `writing-plans` / `executing-plans` 的 `tdd`）。
+- 在融入位置的桶 README 里补 `参考：`，注明来源（例如 `writing-plans` / `implement` 的 `tdd`）。
 - 每次调整默认流程，同步更新 `docs/skill-playbook.md` 和 `docs/system-evolution.md`。
 - 规范变化（如 `GLOSSARY.md`、`finish-work`）要同时更新根 README、桶 README 和注册表。
 - 用 `update-skills` skill 执行这套流程；它内置决策测试以及合并/废弃/推荐上游的具体做法。

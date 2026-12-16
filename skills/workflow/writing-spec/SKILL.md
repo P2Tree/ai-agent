@@ -121,7 +121,7 @@ Nothing gets built until the user approves the spec. Building includes product c
 ## Next
 
 - **writing-plans** — turn the approved spec into an implementation plan.
-- **Direct implementation** — for a small, well-understood change, implement directly once the user approves the spec.
+- **implement** — for a small, well-understood change, implement directly from the approved spec once the user approves it.
 
 ## Red Flags
 

@@ -62,12 +62,12 @@
 
 一次性生成 `docs/agents/` 配置的成本高于收益；多数仓库不需要这套间接层。issue/label 逻辑并入 `triage`，GLOSSARY/ADR 约定并入 `grill-me` 的 `references/domain-model.md`。
 
-### 合并 `tdd` 到 `writing-plans` / `executing-plans` / `diagnose` / `code-review`
+### 合并 `tdd` 到 `writing-plans` / `implement` / `diagnose` / `code-review`
 
 `tdd` 与 `diagnose` 在 bug 修复阶段重叠；`tdd` 的独立价值主要是 feature 开发的测试优先、seam 确认和测试质量规则。这些规则分别落到：
 
 - `writing-plans`：计划阶段确认 seam、红-绿任务、测试质量；
-- `executing-plans`：执行时强制先看失败、再实现、再看通过；
+- `implement`：执行时强制先看失败、再实现、再看通过；
 - `diagnose`：bug 修复的回归测试和测试质量；
 - `code-review`：审查测试是否验证行为、是否同义反复。
 
@@ -87,7 +87,7 @@
 
 | 上游 skill | 处理 | 原因 |
 |-----------|------|------|
-| `verification-before-completion` | 并入 `configs/project/CLAUDE.md`、`executing-plans`、`finish-work` | 是一条律令/习惯，不是多步流程；放在全局配置更可靠 |
+| `verification-before-completion` | 并入 `configs/project/CLAUDE.md`、`implement`、`finish-work` | 是一条律令/习惯，不是多步流程；放在全局配置更可靠 |
 | `using-git-worktrees` | 不引入 | agent 本身会处理；执行流程改为默认功能分支，已有 worktree 则留在其中 |
 | `domain-modeling` | 并入 `grill-me` 的 `references/domain-model.md` | 一半是文件约定，一半是几个习惯；独立 skill 触发条件太宽 |
 | `handoff` | 不引入 | agent 自带压缩/交接能力；spec/plan/issue 已是持久交接物 |
@@ -102,7 +102,7 @@
 
 ### 吸收 mattpocock/skills 2026-11 ~ 2026-12 更新
 
-- **mock drift 反模式**：边界 mock 必须符合真实依赖行为（来自录制的响应、文档/类型或契约测试），并入 `writing-plans`、`executing-plans`、`diagnose`、`code-review` 的测试质量规则。
+- **mock drift 反模式**：边界 mock 必须符合真实依赖行为（来自录制的响应、文档/类型或契约测试），并入 `writing-plans`、`implement`、`diagnose`、`code-review` 的测试质量规则。
 - **grill-me**：等待子 agent 查证的事实再问依赖问题；完成判据补充“每个事实都已查证”。
 - **domain-model 约定**（`grill-me/references/domain-model.md`）：定义中加粗其他 glossary 术语；ADR 决策变化时写新 ADR、在 Considered Options 列出旧方案并删除旧 ADR；引入 bounded context 术语。
 - **code-review**：吸收 Standards/Spec 两轴分离、Fowler smell baseline（仓库标准优先、smell 仅作判断提示、工具已强制的不报）、未提交变更包含未跟踪文件并与 merge-base 比较。
@@ -124,6 +124,13 @@
 - 新增 `writing-spec`（workflow 桶）：整合 `brainstorming` 的 spec 部分、`writing-prd` 和上游 `to-spec/to-prd`。默认写本地 `docs/specs/YYYY-MM-DD-<name>.md`；用户要求或明确需要外部需求文档时，询问是按统一模板发布 PRD/issue 还是更新已有 issue。包含 size the work、测试 seam 确认、builder check、self-review、批准前不进入实施的 gate；写完后建议 `writing-plans` 或直接开发实施。
 - `writing-prd`：废弃并移入 `skills/deprecated/writing-prd/`，能力由 `writing-spec` 承接。
 - `decomposing-issues` / `triage`：保留条件使用——`decomposing-issues` 在跨会话/多人/并行时需要；`triage` 只管理 GitHub/GitLab issue 和外部 PR，不再支持仓库内私有 issue 文件。
+
+### `executing-plans` 改名 `implement` 并整合上游 `implement` / `implement-spec`
+
+- 输入扩展为 plan 文档、spec 文档、PRD、issue 描述或上下文说明；用户未指定时从上下文推断并声明，遵循权威顺序；小任务可直接从 spec/上下文推导任务清单，需求模糊时建议先走前序流程。
+- 吸收上游 `implement`：ticket 与关联 spec 获取、类型检查/单测/全量测试节奏、完成后先 commit 再对本次 session 全部 commit 做 code-review、修复叠加提交。
+- 吸收 `implement-spec` 精华：task graph / blocking edges / frontier 任务排序、context pointers、fresh context subagent、exploration subagent 外部笔记等。
+- 默认保持串行，并行仅作为用户明确选择的模式；不引入默认并行 worktree/merger 编排。PR、ticket 操作、分支/worktree 清理归属 `finish-work`。
 
 ### Subagent 使用策略
 
@@ -147,7 +154,7 @@ issue intake（GitHub/GitLab/讨论和灵感）
   → decomposing-issues（可选：大任务拆分和更新 issue）
   → writing-plans（拟定 plan）
   → grill-me（可选：复杂 plan 讨论）
-  → executing-plans（执行 plan）
+  → implement（识别输入并执行：plan/spec/PRD/issue/上下文）
   → code-review（审查 code）
   → finish-work（收尾）
 ```

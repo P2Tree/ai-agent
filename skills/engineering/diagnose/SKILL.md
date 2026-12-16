@@ -129,7 +129,7 @@ If a correct seam exists:
 4. Watch it pass.
 5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
 
-**Test quality:** assert behavior through the public interface, not internals. Expected values come from the spec or a known-good literal, never recomputed the way the code computes them (tautological test). Boundary mocks must match the real dependency's behaviour, sourced from a recorded response, docs or types, or a contract test; an invented mock lets the regression test pass against behaviour that doesn't exist (mock drift). If the fix needs multiple new behaviors or seams, switch to the test-first flow in **writing-plans** / **executing-plans**.
+**Test quality:** assert behavior through the public interface, not internals. Expected values come from the spec or a known-good literal, never recomputed the way the code computes them (tautological test). Boundary mocks must match the real dependency's behaviour, sourced from a recorded response, docs or types, or a contract test; an invented mock lets the regression test pass against behaviour that doesn't exist (mock drift). If the fix needs multiple new behaviors or seams, switch to the test-first flow in **writing-plans** / **implement**.
 
 ## Phase 6 — Cleanup + post-mortem
 

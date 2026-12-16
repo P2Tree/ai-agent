@@ -93,4 +93,4 @@ Do NOT close or modify any parent issue.
 ## Next Steps
 
 - **writing-plans** — for parallel/multi-person work, one plan per issue; for a single agent working sequentially, one plan for the whole spec with tasks mapped to issue IDs.
-- **executing-plans** — once plans are written, execute them with verification gates.
+- **implement** — once plans are written, execute them with verification gates.

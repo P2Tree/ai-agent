@@ -51,7 +51,7 @@ Every plan MUST start with this header:
 ```markdown
 # [Feature Name] Implementation Plan
 
-> Use executing-plans to implement this plan task-by-task.
+> Use implement to implement this plan task-by-task.
 
 **Spec:** `docs/specs/YYYY-MM-DD-<spec_name>.md`
 **Goal:** [One sentence]
@@ -146,4 +146,4 @@ After saving and self-reviewing, link the plan for the user and ask them to revi
 - **Subagent-driven** — a fresh subagent implements each task and a fresh reviewer checks it before the next, then a whole-branch review. Most thorough; costs a fresh context per task and review.
 - **Inline** — you implement every task in this session, then one fresh reviewer checks the whole branch. Cheapest and fastest, but no independent review until the end.
 
-Recommend one with a one-sentence reason (task independence, task count/context pressure, cost of a shipped mistake), then use **executing-plans**.
+Recommend one with a one-sentence reason (task independence, task count/context pressure, cost of a shipped mistake), then use **implement**.

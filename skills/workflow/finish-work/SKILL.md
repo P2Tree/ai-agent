@@ -1,6 +1,6 @@
 ---
 name: finish-work
-description: Finish a completed task — verify tests, summarize the change, commit, optionally create a PR, and update the originating issue. Use when implementation and review are complete and you want to commit, open a PR, close an issue, or hand the work off.
+description: Finish a completed task — verify tests, summarize the change, commit, optionally create/update a PR, resolve originating issues/tickets, and clean up branches or worktrees. Use when implementation and review are complete and you want to commit, open or finalize a PR, close an issue, or hand the work off.
 ---
 
 # Finish Work
@@ -50,6 +50,8 @@ Ask whether to create a PR. If yes:
 - Use the repo's PR template (`.github/PULL_REQUEST_TEMPLATE.md`, `.gitlab/merge_request_templates/`, or the project's convention). If its headings differ, keep its structure and fold the Summary / Evidence / Merge danger content into the matching sections.
 - Match the repo's language: if the source issue/spec is entirely English, write English; otherwise follow the source.
 - Reuse the Step 2 summary as the PR body.
+- If a draft PR already exists, keep its closing references, update its body to the final summary, and mark it ready for review when the user agrees.
+- If code-review produced reports, attach a short summary or link as a PR comment rather than pasting raw logs.
 - Create the PR **before** updating the issue, so the issue comment can link it.
 - If another PR guidance skill applies, invoke it. Report the PR URL.
 
@@ -59,6 +61,7 @@ Use the forge CLI:
 
 - Comment with the commit and/or PR link.
 - Apply or update the triage label if the repo uses them.
+- If the work spans multiple issues/tickets (for example a spec and its tickets), resolve each ticket the way the tracker closes work; leave the parent/spec issue open unless asked to close it.
 - Close the issue if the work is done; leave it open if follow-ups remain.
 
 If there is no issue, skip this step and say so.
@@ -67,6 +70,7 @@ If there is no issue, skip this step and say so.
 
 - Normal repo: nothing to clean up.
 - Linked worktree: remove and prune **only** if this workflow created it or the user asks. Otherwise leave it to the host.
+- Temporary branches created for implementation: delete only with explicit confirmation.
 - Never delete branches or worktrees without explicit confirmation.
 
 ## Manual Overrides

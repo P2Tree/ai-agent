@@ -260,15 +260,15 @@ skill 内容不变，只是注册路径不同。
 
 - **特点**：流程纪律体系——brainstorming、writing-plans、executing-plans、systematic-debugging、checklist 纪律、子 agent 分发模式、验证完成、分支收尾
 - **吸纳部分**：流程纪律框架、checklist 模式、agent 分发与并行执行模式、验证与完成门控
-- **已融合 skill**：brainstorming、writing-spec（spec 部分）、diagnose、code-review、writing-plans、executing-plans、dispatching-agents、finish-work
-- **已合并的约定**：tdd 的测试优先/测试质量规则并入 writing-plans、executing-plans、diagnose、code-review
+- **已融合 skill**：brainstorming、writing-spec（spec 部分）、diagnose、code-review、writing-plans、implement（原 executing-plans）、dispatching-agents、finish-work
+- **已合并的约定**：tdd 的测试优先/测试质量规则并入 writing-plans、implement、diagnose、code-review
 - **已合并的约定**：using-git-worktrees 简化为普通分支 + 可选隔离工作区；verification-before-completion 并入 `configs/project/CLAUDE.md` 与执行/收尾 skill 的完成契约
 
 #### mattpocock/skills
 
 - **特点**：工程实践 + 领域语言驱动。grill 对齐、TDD 垂直切片、深模块架构、GLOSSARY.md 共享术语、ADR 决策记录
-- **吸纳部分**：grill 对话模式、TDD 垂直切片方法论、深模块设计理念、领域语言与 GLOSSARY.md 实践、ADR 判断原则、两轴代码审查与 smell baseline、PR body 结构、人工步骤 wizard、跨会话学习工作区
-- **已融合 skill**：grill-me、grill-with-docs、diagnosing-bugs、improve-codebase-architecture、codebase-design、research、retro、to-spec、to-tickets、triage、prototype、wizard、teach、writing-for-agents、setup-matt-pocock-skills（已废弃）
+- **吸纳部分**：grill 对话模式、TDD 垂直切片方法论、深模块设计理念、领域语言与 GLOSSARY.md 实践、ADR 判断原则、两轴代码审查与 smell baseline、PR body 结构、人工步骤 wizard、跨会话学习工作区、implement/implement-spec 的输入识别与 task graph/context pointers 精华
+- **已融合 skill**：grill-me、grill-with-docs、diagnosing-bugs、improve-codebase-architecture、codebase-design、research、retro、to-spec、to-tickets、implement、implement-spec、triage、prototype、wizard、teach、writing-for-agents、setup-matt-pocock-skills（已废弃）
 
 #### andrej-karpathy-skills
 
@@ -338,7 +338,7 @@ skill 内容不变，只是注册路径不同。
 | Skill | 来源与合并说明 | 状态 |
 |-------|--------------|------|
 | writing-plans | superpowers:writing-plans | ✅ 已创建 |
-| executing-plans | superpowers:executing-plans | ✅ 已创建 |
+| implement | superpowers:executing-plans + superpowers:subagent-driven-development + superpowers:dispatching-parallel-agents + mattpocock:implement + mattpocock:implement-spec + mattpocock:tdd + superpowers:test-driven-development | ✅ 已创建 |
 | dispatching-agents | superpowers:dispatching-parallel-agents + superpowers:subagent-driven-development | ✅ 已创建 |
 | finish-work | superpowers:finishing-a-development-branch（扩展 commit/PR/issue）+ mattpocock:pr（Summary/Evidence/Merge danger） | ✅ 已创建 |
 | retro | mattpocock | ✅ 已创建 |

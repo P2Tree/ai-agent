@@ -32,7 +32,7 @@ AI 把「写代码」的成本压低了，瓶颈转移到**想清楚、做决策
 
 ### 单 agent 负责任务，人负责跨任务并行
 
-同一任务通常由一个 agent 串行负责；不同任务可以由你并行开多个会话。`executing-plans` 的 subagent 模式用于任务内部需要 fresh context 或逐任务 review 的情况，不是默认编排方式。
+同一任务通常由一个 agent 串行负责；不同任务可以由你并行开多个会话。`implement` 的 subagent 模式用于任务内部需要 fresh context 或逐任务 review 的情况，不是默认编排方式。
 
 ### Subagent 使用
 
@@ -60,7 +60,7 @@ issue intake（GitHub/GitLab）
   → decomposing-issues（可选：跨会话/多人/并行时）
   → writing-plans（写实施计划）
   → grill-me（可选：复杂 plan 再压测一次，fresh agent）
-  → executing-plans（单 agent 串行实现）
+  → implement（识别 plan/spec/PRD/issue/上下文输入并实现）
   → code-review（fresh agent 审查）
   → finish-work（测试、commit、PR、更新 issue）
 ```
@@ -74,18 +74,18 @@ issue intake（GitHub/GitLab）
 | 拆分 | **decomposing-issues**（可选） | 跨会话/多人时，把 spec/PRD 拆成带依赖的 issue | tracker 中的 ticket |
 | 计划 | **writing-plans** | 确认测试 seam，把工作写成红-绿任务、验证命令和提交边界 | `docs/plans/` 下的 plan |
 | 再压测 | **grill-me**（可选） | 复杂 plan 用 fresh agent 再质询一次 | 修正后的 plan |
-| 实现 | **executing-plans** | 单 agent 串行执行，先看测试失败再实现，ledger 记录进度 | 代码提交 |
+| 实现 | **implement** | 自动识别/推断输入（plan/spec/PRD/issue/上下文），串行执行、task graph 排序、先看测试失败再实现，ledger 记录进度 | 代码提交 |
 | 审查 | **code-review** | fresh agent 只读审查 diff、spec、约束 | Review 结论 |
 | 收尾 | **finish-work** | 跑测试、写摘要、commit、可选 PR、更新 issue | 已提交的变更 + PR/issue 更新 |
 
 **配合要点：**
 
 - spec 必须在 `grill-me` 的 frontier 清空之后再写；如果写的过程中冒出新的开放问题，停下来继续 grill，不要自己编答案。
-- 涉及接口或 seam 时，在写 plan 的 Interfaces 块之前调用 `codebase-design`；`writing-plans` 和 `executing-plans` 都有对应的自检门禁。
+- 涉及接口或 seam 时，在写 plan 的 Interfaces 块之前调用 `codebase-design`；`writing-plans` 和 `implement` 都有对应的自检门禁。
 - `writing-plans` 负责把 tdd 的精华落到计划里：预先确认 seam、红-绿顺序、测试质量规则（测行为、禁止同义反复、边界 mock 贴近真实依赖防止 mock drift、垂直切片）、重构留给 review。
-- `executing-plans` 负责执行时强制这些规则：先看测试失败、再实现、再看测试通过；最后跑完整测试套件。
-- `code-review` 必须由一个没有参与实现的 fresh agent 执行；实现者自查不算审查。
-- `finish-work` 先建 PR 再更新 issue，这样 issue 评论可以带 PR 链接。
+- `implement` 负责执行时强制这些规则：先看测试失败、再实现、再看测试通过；最后跑完整测试套件。输入未指定时从上下文推断并说明来源；小任务可凭 spec/上下文推导任务，需求模糊时转回前序流程。
+- `code-review` 必须由一个没有参与实现的 fresh agent 执行；实现者自查不算审查；`implement` 在最终 review 前先提交，并审查本次 session 的全部 commit。
+- `finish-work` 先建 PR 再更新 issue，这样 issue 评论可以带 PR 链接；PR、ticket 操作、分支/worktree 清理都由 `finish-work` 负责。
 
 **变体：**
 
@@ -94,7 +94,7 @@ issue intake（GitHub/GitLab）
 - 小改动：`writing-spec` 可以直接写短 spec；明确很小的改动可跳过 `decomposing-issues`。
 - 需要外部需求文档：在 `writing-spec` 中选择外部需求文档形态，按统一模板发布 PRD/issue，或更新已有 issue。
 - 需要跨会话追踪：在 spec 之后插入 `decomposing-issues`；单 agent 串行时不需要。
-- 计划很长或任务独立：`executing-plans` 考虑 subagent-driven；否则 inline 即可。
+- 计划很长或任务独立：`implement` 考虑 subagent-driven；否则 inline 即可。并行模式仅在用户明确选择时使用。
 
 ---
 
@@ -119,7 +119,7 @@ triage（可选）
 - 即使原因看起来明显，也先复现、确认假设；`diagnose` 的价值就在这里。
 - 修复阶段就在 `diagnose` 内完成：先写回归测试、看它失败、再修、再看它通过。不需要再调用独立的 tdd skill。
 - agent 不能直接跑命令时，用 HITL 模式：agent 准备命令和预期输出，你执行并贴回结果。
-- 复杂修复涉及多个新行为/多个 seam 时，转用 `writing-plans` / `executing-plans` 的测试优先流程。
+- 复杂修复涉及多个新行为/多个 seam 时，转用 `writing-plans` / `implement` 的测试优先流程。
 
 **变体：**
 
@@ -137,7 +137,7 @@ improve-architecture（可选：还没有明确目标时）
   → grill-me（可选：还有未决问题）
   → writing-spec
   → writing-plans
-  → executing-plans
+  → implement
   → code-review
   → finish-work
 ```
@@ -148,7 +148,7 @@ improve-architecture（可选：还没有明确目标时）
 | 探索 | **brainstorming** | 讨论重构方向、边界和备选方案 | 方向与取舍 |
 | 定义 | **writing-spec** | 把已定候选写成 spec，确认边界和测试 seam | spec |
 | 计划 | **writing-plans** | 拆分红-绿任务，保护现有行为 | plan |
-| 执行 | **executing-plans** | 按计划重构；测试先行 | 重构后的代码 |
+| 执行 | **implement** | 按计划重构；测试先行 | 重构后的代码 |
 | 审查 | **code-review** | 确认行为未变、结构改善 | Review 结论 |
 | 收尾 | **finish-work** | 测试、commit、PR、更新 issue | 已提交的重构 |
 
@@ -161,7 +161,7 @@ improve-architecture（可选：还没有明确目标时）
 
 **变体：**
 
-- 小范围重构：直接 `writing-plans` + `executing-plans`。
+- 小范围重构：直接 `writing-plans` + `implement`。
 - 跨模块接口变更：先用 `prototype` 验证新接口，再用 `writing-spec` 写 spec。
 - 重构后文档漂移：用 `arch-doc` 对齐架构文档。
 
@@ -221,7 +221,7 @@ brainstorming（探索：产品、受众、目标）
   → grill-me（UX、a11y、交互边界）
   → writing-spec
   → writing-plans
-  → executing-plans
+  → implement
   → code-review（Web UI checklist；可选 web-design-guidelines）
   → finish-work
 ```
@@ -332,7 +332,7 @@ teach
 | writing-spec | 产品经理 | 把已定决策整理成 spec/PRD，默认本地文件，按需发布或更新 issue |
 | decomposing-issues | 项目经理 | 把 spec/PRD 拆成带依赖的可认领 issue |
 | writing-plans | 技术负责人 | 写红-绿任务、验证命令和提交边界 |
-| executing-plans | 工程师 | 单 agent 执行计划，遵守 test-first 和完成契约 |
+| implement | 工程师 | 识别输入并执行实现，遵守 test-first、完成契约和 session 级 review |
 | code-review | 资深审查者 | fresh agent 只读审查，Standards/Spec 两轴校准置信度和严重度 |
 | finish-work | 发布工程师 | 测试、Summary/Evidence/Merge danger 摘要、commit、PR、更新 issue |
 | diagnose | 调试专家 | 反馈环 → 复现+最小化 → 假设 → 插桩 → 修复 |
@@ -355,15 +355,15 @@ teach
 
 | 工作场景 | 推荐流程 |
 |---------|---------|
-| Feature 开发（默认） | brainstorming(探索) → grill-me → writing-spec → writing-plans → executing-plans → code-review → finish-work |
+| Feature 开发（默认） | brainstorming(探索) → grill-me → writing-spec → writing-plans → implement → code-review → finish-work |
 | 外部需求文档 | writing-spec 阶段选择发布 PRD/issue 或更新已有 issue |
 | 跨会话/多人拆分 | 默认流程 + decomposing-issues（spec 后） |
 | Bug 排查 | triage(可选) → diagnose → code-review → finish-work |
-| 重构（目标未知） | improve-architecture → brainstorming → grill-me → writing-spec → writing-plans → executing-plans → code-review → finish-work |
-| 重构（目标已知） | brainstorming → grill-me → writing-spec → writing-plans → executing-plans → code-review → finish-work |
+| 重构（目标未知） | improve-architecture → brainstorming → grill-me → writing-spec → writing-plans → implement → code-review → finish-work |
+| 重构（目标已知） | brainstorming → grill-me → writing-spec → writing-plans → implement → code-review → finish-work |
 | 技术不确定性 | brainstorming(探索) → prototype → grill-me → writing-spec → … |
 | 技术调研 | research → brainstorming/grill-me → writing-spec → writing-plans |
-| 前端开发 | brainstorming → frontend-design → ui-ux-pro-max(可选) → impeccable(可选) → prototype(可选) → grill-me → writing-spec → writing-plans → executing-plans → code-review（含 Web UI checklist）→ finish-work |
+| 前端开发 | brainstorming → frontend-design → ui-ux-pro-max(可选) → impeccable(可选) → prototype(可选) → grill-me → writing-spec → writing-plans → implement → code-review（含 Web UI checklist）→ finish-work |
 | 架构文档 | arch-doc（第一版或对齐） |
 | 技术文章 | coauthoring |
 | 工作报告 | work-report |
@@ -391,7 +391,7 @@ teach
 
 **已废弃/已合并：**
 
-- `tdd`：测试优先、seam、测试质量规则并入 `writing-plans`、`executing-plans`、`diagnose`、`code-review`。
+- `tdd`：测试优先、seam、测试质量规则并入 `writing-plans`、`implement`、`diagnose`、`code-review`。
 - `init-agent-environment`：删除；issue/label 逻辑并入 `triage`，GLOSSARY/ADR 约定并入 `grill-me`。
 - `finishing-branch`：改名为 `finish-work`，并增加 commit、PR、issue 更新。
 - `writing-prd`：废弃，合并进 `writing-spec`。
@@ -406,7 +406,7 @@ teach
 | writing-spec | 决策还没收敛时（先用 grill-me）；或只需要讨论、不需要文档时 |
 | decomposing-issues | 单 agent 串行、工作不需要跨会话时 |
 | writing-plans | 一步就能完成的琐碎改动 |
-| executing-plans | 没有计划、或任务小到不需要完成契约时 |
+| implement | 需求仍模糊、缺少可执行输入时（先用 brainstorming/grill-me/writing-plans）；或小到不需要执行契约时 |
 | code-review | 审查自己写的代码 |
 | finish-work | 替代人工判断 commit 内容；它只负责流程和检查 |
 | diagnose | feature 开发；原因未知的 bug 才用它 |
