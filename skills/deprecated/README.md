@@ -6,7 +6,7 @@
 |-------|------|----------|-----------------|
 | `caveman` | 删除 | 上游 mattpocock 已移除；重复的压缩通信能力不再维护 | 无 |
 | `zoom-out` | 删除 | 上游 mattpocock 已移除；使用率低，导航需求可由直接读代码和 `improve-architecture` 覆盖 | 无 |
-| `init-agent-environment` | 删除 | 按需初始化成本高于收益；多数仓库不需要生成 `docs/agents/` 配置文件。issue 操作改为由 `triage` 直接识别 GitHub/GitLab | `triage`（issue/label 逻辑）、`grill-me`（GLOSSARY/ADR 约定，见 `references/domain-model.md`） |
+| `init-agent-environment` | 删除 | 按需初始化成本高于收益；多数仓库不需要生成 `docs/agents/` 配置文件。issue 操作改为由 `triage` 直接识别 GitHub/GitLab | `triage`（issue/label 逻辑）、`grill-me`（GLOSSARY/ADR 约定，见 `references/domain-model.md`）、`health-check`（吸收配置架构检查思想，不初始化） |
 | `tdd` | 合并 | 与 `diagnose` 在 bug 修复阶段重叠；其测试驱动、seam、测试质量规则已拆入 feature 主流程和 bug 流程，不再单独维护 | `writing-plans`、`implement`（feature 的测试优先与完成契约）、`diagnose`（回归测试与测试质量）、`code-review`（测试质量审查） |
 | `finishing-branch` | 改名 | 原流程不包含 commit 和 issue 更新，不能覆盖真实收尾工作；改名为 `finish-work` 并扩展职责 | `skills/workflow/finish-work` |
 | `executing-plans` | 改名 | 扩展输入范围（plan/spec/PRD/issue/上下文说明）并整合上游 implement/implement-spec 精华；改名并扩展为 `implement` | `skills/workflow/implement` |

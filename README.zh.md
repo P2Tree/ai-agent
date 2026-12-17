@@ -40,7 +40,7 @@ npx skills@latest add p2tree/ai-agent
 
 单个 skill 已经很有用，但真正的价值在于组合成工作流。一个模糊想法变成上线功能，靠的是 brainstorming 探索、grill-me 压测决策、writing-spec 记录 spec，再由 writing-plans、implement、code-review、finish-work 把代码推进到 reviewed commit 和 PR。一个 bug 由 triage 分流、diagnose 定位、code-review 审查、finish-work 收尾。
 
-每个 skill 都在你的虚拟开发团队中扮演一个角色——产品经理、架构师、调试专家、审查者。[**Skill 编队手册**](./docs/skill-playbook.md) 为 11 个常见工作场景（想法落地、Bug 排查、项目接手、重构、预研、前端开发、文档编写……）绘制了完整的 skill 编队方案：调哪些 skill、什么顺序、之间怎么衔接。
+每个 skill 都在你的虚拟开发团队中扮演一个角色——产品经理、架构师、调试专家、审查者。[**Skill 编队手册**](./docs/skill-playbook.md) 为 12 个常见工作场景（想法落地、Bug 排查、项目接手、重构、预研、前端开发、文档编写……）绘制了完整的 skill 编队方案：调哪些 skill、什么顺序、之间怎么衔接。
 
 **阅读 [Skill 编队手册](./docs/skill-playbook.md) →**
 
@@ -103,6 +103,7 @@ npx skills@latest add p2tree/ai-agent
 | [decomposing-issues](./skills/workflow/decomposing-issues/SKILL.md) | 将 PRD 拆分为垂直切片的独立 issue |
 | [triage](./skills/workflow/triage/SKILL.md) | issue 与外部 PR 分诊 — 冗余检查、验证、agent brief、out-of-scope 知识库 |
 | [retro](./skills/workflow/retro/SKILL.md) | 会话复盘 — 导航、自动检查、编码规范、工具与信息获取 |
+| [health-check](./skills/workflow/health-check/SKILL.md) | 检查并整改 agent 环境 — 文档/配置冲突、陈旧路径、上下文膨胀、幻觉风险 |
 
 ### Misc（杂项）
 

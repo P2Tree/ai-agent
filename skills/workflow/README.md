@@ -72,3 +72,13 @@
 
 **参考：** mattpocock:retro
 
+## health-check `[手动]`
+
+对当前项目的 agent 环境做系统性体检与整改：只读盘点文档、配置、脚本和遗留约定，检查路径/命名、内容冲突（如 `GLOSSARY.md` 与 `domain.md` 不一致）、脚本配置可用性、上下文膨胀和幻觉风险；在对话中输出按严重度排序的问题清单，用户确认后做最小化整改并复检。不是初始化 skill，不因缺少可选文档而创建文件。
+
+**什么时候用：** 接入 ai-agent skills、文档约定迁移后、怀疑文档互相矛盾或陈旧、需要定期保持 agent 文档精简时；不是每次 session 复盘（用 `retro`），也不是代码架构审查（用 `improve-architecture`）。
+
+**触发方式：** 需要你明确要求做 agent 环境健康检查、文档一致性检查或 agent 文档整理时（如 `/health-check`）才会激活。
+
+**参考：** ai-agent:init-agent-environment + mattpocock:setup-matt-pocock-skills（吸收其配置架构与 domain/tracker 模型思想，抛弃初始化语义）
+

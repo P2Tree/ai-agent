@@ -49,6 +49,8 @@ AI 把「写代码」的成本压低了，瓶颈转移到**想清楚、做决策
 | `docs/agents/glossary-map.md`、`docs/agents/contexts/<context>/glossary.md` | `grill-me` | 读取 glossary 的 skill（按 context） | 多 context 时懒创建 |
 | `docs/agents/` 其他文档 | `retro` / agent（按需） | 相关 skill（通过 steering file pointer） | 从过长 `CLAUDE.md`/`AGENTS.md` 拆出的模块说明等 |
 
+`health-check` 是文档体系的守卫：按本表审计所有已存在文档/配置/脚本的一致性、路径、上下文占用与幻觉风险；只读探索后在对话中输出问题清单，用户确认后再做最小化整改。
+
 ### 文档读取与上下文复用
 
 - 每个 skill 只读取当前阶段直接相关的文档和章节；不要一次性加载整个 `docs/`。
@@ -326,7 +328,7 @@ retro
 
 当一次会话出现重复摸索、返工、昂贵工具调用、审查漏网时，用 `retro` 复盘 **agent 环境**：导航、自动检查、编码规范、CLAUDE.md/AGENTS.md 体量、工具经济性、无效指令、信息获取。不是每次会话都要做；适合在一次不顺利的会话之后，或每月一次。
 
-产出后按类型落地：能自动化的加 lint/typecheck/test/CI；导航问题加 pointer；判断类规范写进 reviewer checklist；无效指令从 CLAUDE.md/AGENTS.md 删除；信息不足就补日志或只读访问。
+产出后按类型落地：能自动化的加 lint/typecheck/test/CI；导航问题加 pointer；判断类规范写进 reviewer checklist；无效指令从 CLAUDE.md/AGENTS.md 删除；信息不足就补日志或只读访问。如果发现是仓库级文档结构、路径或跨文档一致性冲突（不是单次 session 的问题），转用 `health-check`。
 
 ---
 
@@ -347,6 +349,23 @@ teach
 ```
 
 `teach` 把 `docs/teach/` 当作持久化教学工作区，维护 `mission.md`、`resources.md`、`notes.md`、`lessons/*.html`、`reference/*.html`、`learning-records/*.md` 和 `assets/`。每个 lesson 短小、有可交互反馈、带引用；学习记录用来判断最近发展区。适合用户明确说“教我”“我想系统学”的场景。
+
+---
+
+## 12. Agent 环境健康检查
+
+```
+health-check
+```
+
+当需要系统性检查当前项目的 agent 环境时（接入 ai-agent skills、文档约定迁移后、发现 `GLOSSARY.md` 与 `domain.md` 等文档互相矛盾、或定期保持文档精简），用 `health-check`：
+
+- 只读盘点 `CLAUDE.md`/`AGENTS.md`、`docs/`、`docs/agents/`、遗留路径、脚本和配置引用
+- 检查结构/命名、内容一致性/冲突、脚本配置可用性、上下文最小化、遗留 init/setup 约定
+- 在对话中按严重度输出问题清单（Critical / Important / Minor + 证据 + 建议修复），不新建报告文件
+- 用户确认后做最小化整改并复检；不初始化缺失的可选文档，不改代码、tracker label、issue、分支或 PR
+
+边界：单次会话复盘用 `retro`；代码架构问题用 `improve-architecture`/`arch-doc`；issue/tracker 操作用 `triage`；PR、分支、issue 收尾用 `finish-work`。
 
 ---
 
@@ -372,7 +391,8 @@ teach
 | teach | 学习教练 | 用持久化工作区跨会话教授一个主题 |
 | arch-doc | 架构文档工程师 | 第一版架构文档或系统性对齐 |
 | triage | 缺陷分流员 | 管理 GitHub/GitLab issue 和外部 PR |
-| retro | 流程改进顾问 | 复盘 agent 环境，减少下次返工 |
+| retro | 流程改进顾问 | 复盘单次会话，减少下次返工 |
+| health-check | agent 环境审计员 | 检查并整改文档/配置冲突、陈旧路径、上下文膨胀与幻觉风险 |
 | coauthoring | 写作搭档 | 协作撰写保留作者声音的 prose |
 | work-report | 行政助理 | 结构化工作报告 |
 
@@ -396,6 +416,7 @@ teach
 | 工作报告 | work-report |
 | Issue 管理 | triage → decomposing-issues(可选) |
 | 会话复盘 | retro |
+| Agent 环境/文档健康检查 | health-check |
 | 人工配置/迁移步骤 | wizard |
 | 学习新主题 | teach |
 
@@ -409,6 +430,7 @@ teach
 - `prototype`：讨论/读代码无法回答，需要可操作或可看的证据时。
 - `arch-doc`：第一版或需要系统性对齐时；小改直接更新文档。
 - `retro`：出现重复返工/昂贵调用/流程问题时，不是每次会话都做。
+- `health-check`：接入 skills、文档迁移后、怀疑跨文档冲突/陈旧路径/上下文膨胀时；不是每次 session 做（用 retro）。
 - `triage`：issue 队列需要整理时；没有 issue 可跳过。
 - `wizard`：agent 无法自己完成的凭据、第三方后台、CI 或迁移步骤时。
 - `teach`：用户想跨会话系统学习一个主题时；一次问答能解决的不需要。
@@ -419,7 +441,7 @@ teach
 **已废弃/已合并：**
 
 - `tdd`：测试优先、seam、测试质量规则并入 `writing-plans`、`implement`、`diagnose`、`code-review`。
-- `init-agent-environment`：删除；issue/label 逻辑并入 `triage`，GLOSSARY/ADR 约定并入 `grill-me`。
+- `init-agent-environment`：删除；issue/label 逻辑并入 `triage`，GLOSSARY/ADR 约定并入 `grill-me`，配置架构检查思想由 `health-check` 吸收（不初始化）。
 - `finishing-branch`：改名为 `finish-work`，并增加 commit、PR、issue 更新。
 - `writing-prd`：废弃，合并进 `writing-spec`。
 - `caveman`、`zoom-out`：上游删除，本地不再维护。
@@ -442,5 +464,6 @@ teach
 | research | 事实已经在仓库或对话里时 |
 | arch-doc | 日常小文档更新；直接改文档即可 |
 | retro | 每次会话都做；只在出现流程问题时做 |
+| health-check | 每次 session 都做（用 retro）；或用来初始化/创建整套文档配置；或处理应用代码、issue tracker、PR/分支操作 |
 | wizard | agent 自己能执行的步骤；或有固定 CLI 一键完成的操作 |
 | teach | 一次问答就能说清的问题；或用户只要一个简短解释 |

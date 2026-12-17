@@ -60,7 +60,7 @@
 
 ### 删除 `init-agent-environment`
 
-旧 `init-agent-environment` 一次性生成 `docs/agents/` 配置的成本高于收益；多数仓库不需要这套间接层。issue/label 逻辑并入 `triage`，GLOSSARY/ADR 约定并入 `grill-me` 的 `references/domain-model.md`。
+旧 `init-agent-environment` 一次性生成 `docs/agents/` 配置的成本高于收益；多数仓库不需要这套间接层。issue/label 逻辑并入 `triage`，GLOSSARY/ADR 约定并入 `grill-me` 的 `references/domain-model.md`；后续由 `health-check` 以“检查/整改而非初始化”的方式吸收其配置架构思想。
 
 ### 合并 `tdd` 到 `writing-plans` / `implement` / `diagnose` / `code-review`
 
@@ -132,6 +132,13 @@
 - 吸收 `implement-spec` 精华：task graph / blocking edges / frontier 任务排序、context pointers、fresh context subagent、exploration subagent 外部笔记等。
 - 默认保持串行，并行仅作为用户明确选择的模式；不引入默认并行 worktree/merger 编排。PR、ticket 操作、分支/worktree 清理归属 `finish-work`。
 
+### 引入 `health-check`（不初始化）
+
+- 吸收 `init-agent-environment` / `setup-matt-pocock-skills` 的“探索现状 → 检查配置架构 → 确认后修改”思想和 domain/tracker/label 模型，但**抛弃初始化语义**：不假设仓库需要全套文档，不创建空的 `## Agent skills` 配置块或可选文档。
+- 手动触发（user-invoked），只读盘点后按严重度输出问题清单（仅对话输出，不新建报告文件），用户确认后最小化整改并复检。
+- 检查范围：路径/结构、跨文档冲突（如 `GLOSSARY.md` 与 `domain.md`、不同文档的路径/命令/约定记录矛盾）、脚本/配置引用、上下文膨胀与幻觉风险、遗留 init/setup 约定。
+- 与 `retro` **不合并**：`retro` 负责单次 session 复盘及基于会话证据的 steering 优化，`health-check` 负责仓库级静态文档/配置审计；`retro` 的 Next 指向 `health-check`，`health-check` 明确代码问题交 `improve-architecture`/`arch-doc`、tracker/PR 交 `triage`/`finish-work`。
+
 ### 统一目标仓库文档路径与命名
 
 - 根目录只保留 `CLAUDE.md` / `AGENTS.md`，按受众分目录：
@@ -178,4 +185,11 @@ Bug 流程（GitHub/GitLab/问题收集）
 
 ```
 triage（可选：issue 整理和更新）→ diagnose → code-review → finish-work
+```
+
+维护流程（按需，手动触发）
+
+```
+health-check（文档/配置/环境一致性体检与整改；仅对话输出）
+retro（只针对单次会话复盘）
 ```

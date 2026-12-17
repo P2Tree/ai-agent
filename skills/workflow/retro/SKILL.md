@@ -71,4 +71,5 @@ You have access to several files in the repo:
 ## Next
 
 - Update `CLAUDE.md`/`AGENTS.md`, add an automated check, or update the project's reviewer-coding-standards location based on the accepted findings.
+- **health-check** — when findings point to repo-wide document structure, path, or consistency problems beyond this session's steering-file changes.
 - Re-run **retro** after a few sessions to see whether the changes helped.

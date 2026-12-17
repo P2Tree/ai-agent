@@ -25,6 +25,7 @@
     "./skills/workflow/decomposing-issues",
     "./skills/workflow/triage",
     "./skills/workflow/retro",
+    "./skills/workflow/health-check",
     "./skills/misc/create-skill",
     "./skills/misc/manage-skills",
     "./skills/misc/find-skills"

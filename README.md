@@ -40,7 +40,7 @@ Configs files need to transfer to your system or project path and maintain manua
 
 Individual skills are powerful, but the real value comes from combining them into a workflow. A fuzzy idea becomes a shipped feature when *brainstorming* explores it, *grill-me* stress-tests the decisions, *writing-spec* records the spec, then *writing-plans*, *implement*, *code-review*, and *finish-work* take it to a reviewed commit and PR. A bug is triaged with *triage*, investigated with *diagnose*, reviewed, and finished.
 
-Each skill plays a role in your virtual dev team — product manager, architect, debug specialist, reviewer. The [**Skill Playbook**](./docs/skill-playbook.md) maps out 11 common work scenarios (idea → ship, bug fixing, onboarding, refactoring, pre-research, frontend dev, documentation, …), showing exactly which skills to call, in what order, and how they hand off to each other.
+Each skill plays a role in your virtual dev team — product manager, architect, debug specialist, reviewer. The [**Skill Playbook**](./docs/skill-playbook.md) maps out 12 common work scenarios (idea → ship, bug fixing, onboarding, refactoring, pre-research, frontend dev, documentation, …), showing exactly which skills to call, in what order, and how they hand off to each other.
 
 **Read the [Skill Playbook](./docs/skill-playbook.md) →**
 
@@ -103,6 +103,7 @@ Copy these templates to your project root (`CLAUDE.md`) or home directory (`~/.c
 | [decomposing-issues](./skills/workflow/decomposing-issues/SKILL.md) | Split PRDs into vertically-sliced, independently grabbable issues |
 | [triage](./skills/workflow/triage/SKILL.md) | Issue and external-PR triage — redundancy checks, verification, briefs, out-of-scope KB |
 | [retro](./skills/workflow/retro/SKILL.md) | Session retrospective on the agent's environment — navigation, checks, standards, tooling |
+| [health-check](./skills/workflow/health-check/SKILL.md) | Audit and repair agent environment — doc/config conflicts, stale paths, context bloat, hallucination risks |
 
 ### Misc
 
