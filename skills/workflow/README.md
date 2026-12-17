@@ -34,7 +34,7 @@
 
 ## writing-spec `[自动]`
 
-把已收敛的讨论、调研或原型结论整理成 spec/PRD：默认写入本地 `docs/specs/YYYY-MM-DD-<name>.md`；如果用户要求或明确需要外部需求文档，则询问是按统一模板发布新 PRD/issue，还是更新已有 issue。包含判断规模（短 spec / 完整 spec）、确认测试 seam、builder check、self-review，以及批准前不进入实施的 gate；写完后建议 `writing-plans` 或直接开发实施。
+把已收敛的讨论、调研或原型结论整理成 spec/PRD：默认写入本地 `docs/specs/YYYY-MM-DD-<kebab-case-name>.md`；如果用户要求或明确需要外部需求文档，则询问是按统一模板发布新 PRD/issue，还是更新已有 issue。包含判断规模（短 spec / 完整 spec）、确认测试 seam、builder check、self-review，以及批准前不进入实施的 gate；写完后建议 `writing-plans` 或直接开发实施。
 
 **什么时候用：** 决策已收敛，需要把结论落成 spec、PRD 或更新 issue 时；若仍有关键问题未决，先用 `grill-me`。
 

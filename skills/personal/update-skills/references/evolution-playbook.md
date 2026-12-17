@@ -104,7 +104,7 @@ After any non-trivial change, check:
 
 - Specs and plans are historical decision records: add `Status` and `Date`; do not treat old ones as current truth.
 - README, CLAUDE.md/AGENTS.md, architecture docs, and user guides are living docs: update them when the behavior changes.
-- `GLOSSARY.md` and ADRs are optional and lazily created; do not generate them up front.
+- `docs/agents/glossary.md` and ADRs are optional and lazily created; do not generate them up front.
 
 ## Anti-patterns
 

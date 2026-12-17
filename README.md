@@ -137,28 +137,64 @@ Frontend and design:
 
 See [Optional upstream skills](./docs/external-skills.md) for details. The `manage-skills` skill also offers a "recommended upstream skills" install option.
 
-## Auto-generated Paths
+## Agent-managed Paths
 
-Skills write documents into the target repo following a unified convention. Optional domain and issue-tracker files are created lazily when a skill actually needs them.
+Skills write documents into the target repo following a unified convention. `CLAUDE.md`/`AGENTS.md` are the only agent docs at the repo root. Documents the user reviews or browses live under `docs/`; documents only skills and agents consult live under `docs/agents/`. Names are lowercase kebab-case, and files are created lazily. Skills read legacy paths (`GLOSSARY.md`, `GLOSSARY-MAP.md`, `.out-of-scope/`, teach root-level files) with a migration hint.
 
 ```
 <target-repo>/
-├── GLOSSARY.md                             # Domain glossary
-├── docs/
-│   ├── specs/                              # Design specs
-│   │   └── YYYY-MM-DD-<design_name>.md
-│   ├── plans/                              # Implementation plans
-│   │   └── YYYY-MM-DD-<feature_name>.md
-│   └── adr/                                # Architecture decision records
-│       └── <arch_design_topic_name>.md
+├── CLAUDE.md / AGENTS.md                    # Agent instructions (root exception)
+└── docs/
+    ├── architecture.md                      # User-facing architecture doc (arch-doc default)
+    ├── adr/                                 # Architecture decision records
+    │   └── NNNN-<kebab-case-name>.md
+    ├── contexts/<context>/                  # Optional multi-context ADRs
+    │   └── adr/
+    ├── specs/                               # Design specs
+    │   └── YYYY-MM-DD-<kebab-case-name>.md
+    ├── plans/                               # Implementation plans
+    │   └── YYYY-MM-DD-<kebab-case-name>.md
+    ├── research/                            # Cited research notes
+    │   └── YYYY-MM-DD-<kebab-case-topic>.md
+    ├── review/                              # Code review reports
+    │   └── YYYY-MM-DD-<kebab-case-name>.md
+    ├── out-of-scope/                        # Rejected enhancement knowledge base
+    │   └── <kebab-case-name>.md
+    ├── teach/                               # Optional teaching workspace
+    │   ├── mission.md
+    │   ├── resources.md
+    │   ├── notes.md
+    │   ├── lessons/
+    │   ├── reference/
+    │   ├── learning-records/
+    │   └── assets/
+    └── agents/                              # Agent-only reference docs
+        ├── glossary.md                      # Domain glossary
+        ├── glossary-map.md                  # Optional multi-context index
+        ├── contexts/<context>/glossary.md   # Optional per-context glossaries
+        └── ...                              # Module docs split out of CLAUDE.md when it grows too long
 ```
 
 | Path | Purpose |
 |------------------|---------|
-| `GLOSSARY.md` | Domain vocabulary — keeps skill output consistent with project terminology |
+| `CLAUDE.md` / `AGENTS.md` | Root agent instructions — the only agent docs allowed at the repo root |
+| `docs/architecture.md` | User-facing architecture document, default output of `arch-doc` |
+| `docs/adr/` | Architecture decision records |
+| `docs/contexts/<context>/adr/` | Optional per-context ADRs |
 | `docs/specs/` | Validated design specs before implementation |
 | `docs/plans/` | Step-by-step implementation plans |
-| `docs/adr/` | Architecture decision records |
+| `docs/research/` | Cited research notes |
+| `docs/review/` | Code review reports — full findings saved by default; chat reply is a concise report |
+| `docs/out-of-scope/` | Rejected enhancement knowledge base |
+| `docs/teach/` | Optional multi-session teaching workspace |
+| `docs/agents/glossary.md` | Agent-facing domain vocabulary |
+| `docs/agents/glossary-map.md` | Optional multi-context index pointing to per-context glossaries |
+| `docs/agents/contexts/<context>/glossary.md` | Optional per-context glossaries |
+| `docs/agents/` | Other agent-only references, e.g. module descriptions split out of an oversized `CLAUDE.md` |
+
+Coding standards are project-specific — this repo does not mandate a filename such as `CODING_STANDARDS.md`. Point to the project's standard from `CLAUDE.md`/`AGENTS.md`; `code-review` discovers it by exploration and `retro` asks the user where judgement-call rules should live.
+
+Skills read only the sections relevant to the current task, reuse documents already loaded in the conversation, and link upstream documents by path instead of copying their content.
 
 ## One-time Setup Skills
 
@@ -198,7 +234,7 @@ Before adding or changing a skill, ask:
 - When merging or removing an upstream skill, record the reason and destination in `skills/deprecated/README.md`.
 - Add a `参考:` (reference) line to the destination bucket README when content is folded in (for example, `writing-plans` and `implement` reference `tdd`).
 - When the default workflow changes, update `docs/skill-playbook.md` and `docs/system-evolution.md`.
-- When conventions change (e.g. `GLOSSARY.md`, `finish-work`), update the root READMEs, bucket READMEs, and registries together.
+- When conventions change (e.g. `docs/agents/glossary.md`, `finish-work`), update the root READMEs, bucket READMEs, and registries together.
 - Run the `update-skills` skill to apply this process; it encodes the decision tests and the merge/deprecate/recommend procedures.
 
 ## Tradeoff Notes

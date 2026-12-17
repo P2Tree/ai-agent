@@ -46,7 +46,7 @@
 
 - `docs/specs/*`、`docs/plans/*`：某一时刻的决策记录，带 `Status` 和 `Date`；过时后只作历史参考。
 - README、CLAUDE.md/AGENTS.md、架构文档、用户指南：持续更新的 living docs；每次开发结束检查是否受影响。
-- `GLOSSARY.md`、`docs/adr/*`：可选、懒创建；只在术语冲突或重要决策出现时维护。
+- `docs/agents/glossary.md`、`docs/adr/*`：可选、懒创建；只在术语冲突或重要决策出现时维护。
 
 ### 5. 单 agent 负责任务，人负责跨任务并行
 
@@ -60,7 +60,7 @@
 
 ### 删除 `init-agent-environment`
 
-一次性生成 `docs/agents/` 配置的成本高于收益；多数仓库不需要这套间接层。issue/label 逻辑并入 `triage`，GLOSSARY/ADR 约定并入 `grill-me` 的 `references/domain-model.md`。
+旧 `init-agent-environment` 一次性生成 `docs/agents/` 配置的成本高于收益；多数仓库不需要这套间接层。issue/label 逻辑并入 `triage`，GLOSSARY/ADR 约定并入 `grill-me` 的 `references/domain-model.md`。
 
 ### 合并 `tdd` 到 `writing-plans` / `implement` / `diagnose` / `code-review`
 
@@ -121,7 +121,7 @@
 ### 重构 `brainstorming` 与 `writing-spec`，废弃 `writing-prd`
 
 - `brainstorming`：只保留探索和头脑风暴职责（理解意图、开放提问、方案对比、回放确认、调研、spike）；移除写 spec、builder check、HARD-GATE 和 visual companion；结束时建议用户选择 `grill-me` 或 `writing-spec`，由用户自己串联。
-- 新增 `writing-spec`（workflow 桶）：整合 `brainstorming` 的 spec 部分、`writing-prd` 和上游 `to-spec/to-prd`。默认写本地 `docs/specs/YYYY-MM-DD-<name>.md`；用户要求或明确需要外部需求文档时，询问是按统一模板发布 PRD/issue 还是更新已有 issue。包含 size the work、测试 seam 确认、builder check、self-review、批准前不进入实施的 gate；写完后建议 `writing-plans` 或直接开发实施。
+- 新增 `writing-spec`（workflow 桶）：整合 `brainstorming` 的 spec 部分、`writing-prd` 和上游 `to-spec/to-prd`。默认写本地 `docs/specs/YYYY-MM-DD-<kebab-case-name>.md`；用户要求或明确需要外部需求文档时，询问是按统一模板发布 PRD/issue 还是更新已有 issue。包含 size the work、测试 seam 确认、builder check、self-review、批准前不进入实施的 gate；写完后建议 `writing-plans` 或直接开发实施。
 - `writing-prd`：废弃并移入 `skills/deprecated/writing-prd/`，能力由 `writing-spec` 承接。
 - `decomposing-issues` / `triage`：保留条件使用——`decomposing-issues` 在跨会话/多人/并行时需要；`triage` 只管理 GitHub/GitLab issue 和外部 PR，不再支持仓库内私有 issue 文件。
 
@@ -131,6 +131,21 @@
 - 吸收上游 `implement`：ticket 与关联 spec 获取、类型检查/单测/全量测试节奏、完成后先 commit 再对本次 session 全部 commit 做 code-review、修复叠加提交。
 - 吸收 `implement-spec` 精华：task graph / blocking edges / frontier 任务排序、context pointers、fresh context subagent、exploration subagent 外部笔记等。
 - 默认保持串行，并行仅作为用户明确选择的模式；不引入默认并行 worktree/merger 编排。PR、ticket 操作、分支/worktree 清理归属 `finish-work`。
+
+### 统一目标仓库文档路径与命名
+
+- 根目录只保留 `CLAUDE.md` / `AGENTS.md`，按受众分目录：
+  - 用户会审查/浏览的文档放 `docs/`：`architecture.md`、`adr/`、`contexts/<context>/adr/`、`specs/`、`plans/`、`research/`、`review/`、`out-of-scope/`、`teach/`。
+  - 只有 skill 和 agent 执行时参考/管理的文档放 `docs/agents/`：`glossary.md`、`glossary-map.md`、`contexts/<context>/glossary.md`；未来如 `CLAUDE.md`/`AGENTS.md` 过长，agent 可把模块说明拆到 `docs/agents/` 下并由 steering file 保留 pointer。
+- 全部采用小写 kebab-case 命名；日期文件 `YYYY-MM-DD-<kebab-case-name>.md`，ADR `NNNN-<kebab-case-name>.md`。
+- `code-review` 默认将完整审查报告写入 `docs/review/YYYY-MM-DD-<kebab-case-name>.md`，agent 在对话中只输出简明清晰的 review report（结论、各轴摘要、阻塞/重要问题及文件路径）。
+- 给用户看的架构设计说明书默认输出到 `docs/architecture.md`（用户指定路径优先）。
+- 多 bounded context 项目使用 `docs/agents/glossary-map.md` + `docs/agents/contexts/<context>/glossary.md`，per-context ADR 放 `docs/contexts/<context>/adr/`，仅在确有多个 context 时懒创建。
+- 编码规范不设固定文件名：由用户在 `CLAUDE.md`/`AGENTS.md` 中指定，`code-review` 通过探索寻找规范来源，`retro` 不再硬编码 `CODING_STANDARDS.md`。
+- 兼容旧路径：仅对原始旧位置（`GLOSSARY.md`、`GLOSSARY-MAP.md`、`src/<context>/GLOSSARY.md`、`src/<context>/docs/adr/`、`.out-of-scope/`、teach 根级文件）兼容读取并提示迁移；新写入一律走新路径，不擅自移动旧文件。
+- `docs/agents/` 不再是已废弃的 `init-agent-environment` 那种预生成配置层，而是文档按需懒创建的容器；`implement` 执行细节中的历史 `.superpowers/sdd` 路径说明已删除。
+- 文档与 skill 网状关联（P0/P1 已接入）：`brainstorming` 读已有 docs/out-of-scope/architecture/specs 等；`writing-spec`/`writing-plans`/`decomposing-issues`/`implement`/`code-review`/`finish-work`/`triage`/`retro`/`arch-doc`/`research`/`improve-architecture`/`prototype`/`codebase-design`/`project-highlight`/`work-report` 按各自阶段读写对应文档；文档间以路径互链（spec `Sources`、plan `Spec`/`Related docs`、review 记录 spec/plan/standards）。
+- 上下文占用控制：skill 只读相关章节，复用会话中已加载且未变化的文档，下游文档链接上游路径而非复制正文；完整关系表和复用原则见 `docs/skill-playbook.md`。
 
 ### Subagent 使用策略
 

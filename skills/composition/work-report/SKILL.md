@@ -36,6 +36,7 @@ description: Generate structured work reports following Chinese corporate conven
 2. **收集数据** — 分两条路径
    - 有工具接入（飞书/钉钉等）→ 自动拉取
    - 无工具接入（默认）→ 引导用户按清单输入
+   - 本地文档证据（repo 场景）：检查 `docs/specs/`、`docs/plans/`、`docs/review/`、`docs/adr/`、`docs/out-of-scope/` 中与汇报周期相关的内容，作为完成事项、审查结论、决策与风险/延后项的素材；只读相关部分，会话中已加载且未变化的内容直接复用
    - → 详见 [data-source-strategy.md](references/data-source-strategy.md)
 3. **撰写报告** — 按对应类型的模板和风格规则生成
    - 加载对应的 examples/ 模板

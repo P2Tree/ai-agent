@@ -9,6 +9,8 @@ Design **deep modules**: a lot of behaviour behind a small interface, placed at 
 
 This is a **reference**, not a workflow. Do not run it as a separate stage; consult it at the moment an interface or seam decision is made. Do not invoke it for pure implementation tasks with no interface decision.
 
+When designing or changing an interface, consult `docs/architecture.md`, relevant `docs/adr/`, and `docs/agents/glossary.md` if they exist; read only relevant sections and reuse docs already loaded in this conversation.
+
 ## When Other Skills Should Call It
 
 - **writing-plans**: before writing an Interfaces block, when the task defines or changes an interface or seam.

@@ -137,28 +137,64 @@ Claude Code 插件路线：`/plugin marketplace add anthropics/skills`，然后�
 
 详见 [可选上游 skill](./docs/external-skills.md)。`manage-skills` 也提供「安装推荐上游 skill」选项。
 
-## 自动创建的路径
+## agent 管理的路径
 
-各 skill 按统一约定将文档写入目标仓库。可选的领域文档和 issue tracker 文件在真正需要时按需创建。
+各 skill 按统一约定将文档写入目标仓库。`CLAUDE.md`/`AGENTS.md` 是根目录唯一允许的 agent 文档。用户会审查或浏览的文档放在 `docs/` 下；只有 skill 和 agent 执行时参考/管理的文档放在 `docs/agents/` 下。文件名统一小写 kebab-case，按需懒创建。读取时兼容旧路径（`GLOSSARY.md`、`GLOSSARY-MAP.md`、`.out-of-scope/`、teach 根级文件），并提示迁移。
 
 ```
 <目标仓库>/
-├── GLOSSARY.md                             # 领域术语表
-├── docs/
-│   ├── specs/                              # 设计规格
-│   │   └── YYYY-MM-DD-<design_name>.md
-│   ├── plans/                              # 实施计划
-│   │   └── YYYY-MM-DD-<feature_name>.md
-│   └── adr/                                # 架构决策记录
-│       └── <arch_design_topic_name>.md
+├── CLAUDE.md / AGENTS.md                    # agent 指令（根目录唯一例外）
+└── docs/
+    ├── architecture.md                      # 给用户看的架构文档（arch-doc 默认输出）
+    ├── adr/                                 # 架构决策记录
+    │   └── NNNN-<kebab-case-name>.md
+    ├── contexts/<context>/                  # 可选：多 context 的 ADR
+    │   └── adr/
+    ├── specs/                               # 设计规格
+    │   └── YYYY-MM-DD-<kebab-case-name>.md
+    ├── plans/                               # 实施计划
+    │   └── YYYY-MM-DD-<kebab-case-name>.md
+    ├── research/                            # 带引用的调研笔记
+    │   └── YYYY-MM-DD-<kebab-case-topic>.md
+    ├── review/                              # 代码审查报告
+    │   └── YYYY-MM-DD-<kebab-case-name>.md
+    ├── out-of-scope/                        # 被拒绝的 enhancement 知识库
+    │   └── <kebab-case-name>.md
+    ├── teach/                               # 可选：跨会话教学工作区
+    │   ├── mission.md
+    │   ├── resources.md
+    │   ├── notes.md
+    │   ├── lessons/
+    │   ├── reference/
+    │   ├── learning-records/
+    │   └── assets/
+    └── agents/                              # 只给 agent 看的参考文档
+        ├── glossary.md                      # 领域术语表
+        ├── glossary-map.md                  # 可选：多 context 索引
+        ├── contexts/<context>/glossary.md   # 可选：各 context 的术语表
+        └── ...                              # CLAUDE.md 过长时拆出的模块说明等
 ```
 
 | 路径  | 用途 |
 |------------|------|
-| `GLOSSARY.md` | 领域词汇表，保持 skill 输出与项目术语一致 |
+| `CLAUDE.md` / `AGENTS.md` | 根目录 agent 指令 — 根目录唯一允许的 agent 文档 |
+| `docs/architecture.md` | 给用户看的架构文档，`arch-doc` 默认输出 |
+| `docs/adr/` | 架构决策记录 |
+| `docs/contexts/<context>/adr/` | 可选：各 context 的 ADR |
 | `docs/specs/` | 经验证的设计规格，实现前的产物 |
 | `docs/plans/` | 逐步实施计划 |
-| `docs/adr/` | 架构决策记录 |
+| `docs/research/` | 带引用的调研笔记 |
+| `docs/review/` | 代码审查报告 — 完整结果默认写入文件，对话直接输出简明 review report |
+| `docs/out-of-scope/` | 被拒绝的 enhancement 知识库 |
+| `docs/teach/` | 可选：跨会话教学工作区 |
+| `docs/agents/glossary.md` | agent 使用的领域词汇表 |
+| `docs/agents/glossary-map.md` | 可选：多 context 索引，指向各 context 的 glossary |
+| `docs/agents/contexts/<context>/glossary.md` | 可选：各 context 的术语表 |
+| `docs/agents/` | 其他纯 agent 参考文档，例如 `CLAUDE.md` 过长时拆出的模块说明 |
+
+编码规范因项目而异，本仓库不规定 `CODING_STANDARDS.md` 这类固定文件名。项目应在 `CLAUDE.md`/`AGENTS.md` 中指向自己的编码规范；`code-review` 通过探索寻找规范来源，`retro` 在需要记录 judgement-call 规则时询问用户放在哪里。
+
+各 skill 只读取与当前任务相关的章节，复用会话中已加载的文档内容；下游文档通过路径引用上游文档，不复制正文。
 
 ## 一次性设置 Skill
 
@@ -198,7 +234,7 @@ Claude Code 插件路线：`/plugin marketplace add anthropics/skills`，然后�
 - 合并/删除上游 skill 时，在 `skills/deprecated/README.md` 写清原因和融入位置。
 - 在融入位置的桶 README 里补 `参考：`，注明来源（例如 `writing-plans` / `implement` 的 `tdd`）。
 - 每次调整默认流程，同步更新 `docs/skill-playbook.md` 和 `docs/system-evolution.md`。
-- 规范变化（如 `GLOSSARY.md`、`finish-work`）要同时更新根 README、桶 README 和注册表。
+- 规范变化（如 `docs/agents/glossary.md`、`finish-work`）要同时更新根 README、桶 README 和注册表。
 - 用 `update-skills` skill 执行这套流程；它内置决策测试以及合并/废弃/推荐上游的具体做法。
 
 ## 权衡说明

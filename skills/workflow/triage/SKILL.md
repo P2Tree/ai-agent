@@ -25,7 +25,7 @@ Detect the tracker from `git remote -v`:
 
 Commands and default label strings: [tracker commands](references/tracker-commands.md).
 
-Read `GLOSSARY.md` and relevant ADRs if they exist; use the project's terms in notes and briefs. If a decision settles a term or architectural choice, update `GLOSSARY.md`; offer an ADR only when the decision is hard to reverse, surprising without context, and a real trade-off.
+Read `docs/agents/glossary.md` and relevant `docs/adr/` if they exist; use the project's terms in notes and briefs. If a decision settles a term or architectural choice, update `docs/agents/glossary.md`; offer an ADR only when the decision is hard to reverse, surprising without context, and a real trade-off. If only the legacy `GLOSSARY.md` exists, read it and tell the user to migrate to `docs/agents/glossary.md`.
 
 ## Roles and labels
 
@@ -62,19 +62,19 @@ Show counts and a one-line summary per item. Let the maintainer pick.
 ## Triage a Specific Issue or PR
 
 1. **Gather context.** Read the full issue or PR (body, comments, labels, author, dates; for a PR, the diff too). Parse prior triage notes. Explore the codebase using the domain glossary and respecting ADRs. Run two checks:
-   - **Redundancy:** search for an existing implementation by domain concept, not just wording, and report where you looked. If found, it is an already-implemented `wontfix`.
-   - **Prior rejection:** read `.out-of-scope/*.md` if present and surface similar requests.
+   - **Redundancy:** search for an existing implementation by domain concept and check `docs/specs/` for an existing spec, not just wording, and report where you looked. If found, it is an already-implemented `wontfix`. Read only relevant sections of these docs and reuse anything already loaded in this conversation.
+   - **Prior rejection:** read `docs/out-of-scope/*.md` if present (legacy fallback: `.out-of-scope/*.md`; use it and tell the user to migrate) and surface similar requests.
 2. **Recommend.** State category and state with reasoning, plus a brief codebase summary (including whether it already exists). Wait for direction.
 3. **Verify the claim.** For a bug, reproduce it from the reporter's steps. For a PR, check out the diff and run the relevant tests or commands. Report: confirmed (with code path), failed, or insufficient detail (a strong `needs-info` signal).
-4. **Grill if needed.** Use **grill-me** to flesh out the request a round at a time. As decisions land, update `GLOSSARY.md` and ADRs inline.
+4. **Grill if needed.** Use **grill-me** to flesh out the request a round at a time. As decisions land, update `docs/agents/glossary.md` and ADRs inline.
 5. **Apply the outcome:**
    - `ready-for-agent` → post an agent brief ([guide](references/agent-brief.md)).
    - `ready-for-human` → same structure, but note why it cannot be delegated.
    - `needs-info` → post triage notes (template below).
    - `wontfix`:
-     - **Already implemented** — point to where it lives; do not write to `.out-of-scope/`.
+     - **Already implemented** — point to where it lives; do not write to `docs/out-of-scope/`.
      - **Rejected bug** — explain politely, then close.
-     - **Rejected enhancement** — write to `.out-of-scope/`, link it from a comment, then close ([guide](references/out-of-scope.md)).
+     - **Rejected enhancement** — write to `docs/out-of-scope/`, link it from a comment, then close ([guide](references/out-of-scope.md)).
    - `needs-triage` — apply the role; optional comment on partial progress.
 
 ## Quick State Override

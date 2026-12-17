@@ -28,9 +28,11 @@ Spin up a **background agent** with a fresh context window, so you keep working 
 
 ## Output
 
+Before starting, check existing `docs/research/` notes for related work and use `docs/agents/glossary.md` terminology if present; read only relevant sections and reuse anything already loaded in this conversation.
+
 1. Investigate **primary sources** (official docs, source code, specs, first-party APIs), not secondary summaries. Follow every claim back to the source that owns it.
 2. Write findings to a single Markdown file, citing each claim's source.
-3. Prefer the repo's existing notes location; if there is none, use `docs/research/YYYY-MM-DD-<topic>.md` and say where you put it.
+3. Use `docs/research/YYYY-MM-DD-<kebab-case-topic>.md` by default (user preference overrides). Say where you put the file.
 4. Mark anything you could not verify as **unverified**; never invent a source.
 
 ## Next

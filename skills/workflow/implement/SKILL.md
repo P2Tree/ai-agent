@@ -37,7 +37,7 @@ Present the modes with a recommendation; the user decides. State the inputs behi
 
 1. **Respect the branch workspace.** If the user already works in an isolated worktree, stay there; don't create worktrees or branches for them. Never implement on main/master without explicit consent. Branch finalization, PR creation, ticket updates, and worktree cleanup belong to **finish-work**.
 2. **Create a ledger**, not just todos. Conversation memory does not survive compaction; the ledger and `git log` do. Keep it **outside the repository** at `<cache>/ai-agent/sdd/<repo-basename>/<input>/progress.md`, where `<cache>` is `$XDG_CACHE_HOME` or `~/.cache` on Unix, `%LOCALAPPDATA%` on Windows. First line: `# SDD ledger — input: <path/issue/description>`. It is runtime scratch; never commit it.
-3. **Read the resolved input.** The spec/PRD is the binding authority for requirements; a plan is its argument, and an issue/ticket defines scope and acceptance. Note Global Constraints if present. If no spec is reachable, note that in the ledger — rulings are provisional.
+3. **Read the resolved input.** The spec/PRD is the binding authority for requirements; a plan is its argument, and an issue/ticket defines scope and acceptance. Note Global Constraints if present. If no spec is reachable, note that in the ledger — rulings are provisional. Also load `docs/agents/glossary.md`, relevant `docs/adr/`, and `docs/architecture.md` when present for terms, constraints, and module map; read only relevant sections and reuse docs already loaded in this conversation.
 4. **Order tasks as a task graph.** When the input has multiple tickets or tasks, respect blocking edges and work the **frontier** (tasks whose blockers are done) in dependency order. If there is no task breakdown, derive one from the input and record it in the ledger.
 5. **Pre-flight interface scan.** For every task consuming an earlier task's output, add a ledger row: producer, consumer, what was found. Record a ruling for each conflict. If tasks share nothing, write `Pre-flight: no shared interfaces`.
 6. **Check for an existing ledger** and resume at the first task without a `Task <N>: complete` line. Trust the ledger and `git log` over recollection.
@@ -124,7 +124,7 @@ After all tasks, review the whole session range from a file-based package (commi
 5. **Minor → ledger only** under `Deferred minors`. Do not fix minors in the same pass.
 6. Reviewer "Declined to judge" items become your rulings, recorded in the ledger.
 7. Check living docs for drift; update or flag outdated README, CLAUDE.md/AGENTS.md, architecture, or user-guide content.
-8. Delete this run's workspace when clean, then use **finish-work** for PR creation, ticket updates, and branch/worktree cleanup.
+8. Delete this run's workspace when clean, then use **finish-work** for PR creation, ticket updates, and branch/worktree cleanup; pass the latest `docs/review/` report path along.
 
 ## Red Flags
 

@@ -1,6 +1,6 @@
 # Out-of-Scope Knowledge Base
 
-The `.out-of-scope/` directory stores persistent records of rejected feature requests. It provides:
+The `docs/out-of-scope/` directory stores persistent records of rejected feature requests. Legacy fallback: if only `.out-of-scope/` exists, read it and tell the user to migrate. It provides:
 
 1. **Institutional memory** — why a feature was rejected, so the reasoning isn't lost when the issue closes.
 2. **Deduplication** — when a new request matches a prior rejection, surface the previous decision instead of re-litigating it.
@@ -8,7 +8,7 @@ The `.out-of-scope/` directory stores persistent records of rejected feature req
 ## Directory structure
 
 ```
-.out-of-scope/
+docs/out-of-scope/
 ├── dark-mode.md
 ├── plugin-system.md
 └── graphql-api.md
@@ -48,7 +48,7 @@ The reason must be substantive: not "we don't want this", but why. Reference pro
 
 ## When to check
 
-During triage, read all files in `.out-of-scope/`. Match by concept similarity, not keyword: "night theme" matches `dark-mode.md`. Surface a match to the maintainer: "This is similar to `.out-of-scope/dark-mode.md`. We rejected it because [reason]. Do you still feel the same way?"
+During triage, read all files in `docs/out-of-scope/`. Match by concept similarity, not keyword: "night theme" matches `dark-mode.md`. Surface a match to the maintainer: "This is similar to `docs/out-of-scope/dark-mode.md`. We rejected it because [reason]. Do you still feel the same way?"
 
 The maintainer may:
 

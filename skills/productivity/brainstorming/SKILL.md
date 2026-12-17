@@ -35,6 +35,8 @@ Two things are not implementing: a spike they said yes to, and doing what they a
 
 In an existing project, or when they gave you context (a spec, plan, handoff, files, earlier conversation), dig in before your first message. Read what they referred to and the code or material it connects to, until you can explain how the relevant parts work today and what this change would touch. Never ask what the project or their context already answers, or reopen what they already decided.
 
+Also check existing project docs before asking: `docs/architecture.md`, `docs/agents/glossary.md`, relevant `docs/adr/`, `docs/specs/`, `docs/plans/`, `docs/research/`, and `docs/out-of-scope/` (legacy fallback: `GLOSSARY.md`, `.out-of-scope/`; use legacy and tell the user to migrate). Read only the sections relevant to this change, and reuse docs already loaded in this conversation instead of reading them again.
+
 ## Your First Message
 
 - **They already said what they want** (a spec, plan, detailed request): aim for about 200 words. Echo the request in your own words — what they want, who it's for, why, as far as they've said. Add what you found that bears on it. End with one line inviting corrections. If they haven't said why, ask that as one open question, with nothing to pick from. If they have, ask the one open question whose answer would change what gets built most; when its choices can be named, sketch each with its trade-off and your pick. If nothing is open, recommend grill-me or writing-spec as the next step.

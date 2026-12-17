@@ -10,7 +10,8 @@ Break a plan into independently-grabbable issues using vertical slices (tracer b
 ## Pre-flight
 
 - Detect the tracker from `git remote -v`: GitHub (`gh`) or GitLab (`glab`). If neither, ask where to publish the issues.
-- Read `GLOSSARY.md` / `docs/adr/` if they exist; use the project's terms and respect settled decisions.
+- Read `docs/agents/glossary.md` / `docs/adr/` if they exist; use the project's terms and respect settled decisions. If only the legacy `GLOSSARY.md` exists, read it and tell the user to migrate to `docs/agents/glossary.md`.
+- Read the source spec from `docs/specs/` when available and reference its path in each issue so tickets trace back to the spec; read only relevant sections and reuse docs already loaded in this conversation.
 - Apply a `ready-for-agent` / `ready-for-human` label only if the tracker already has one; otherwise ask before creating it.
 
 ## Process

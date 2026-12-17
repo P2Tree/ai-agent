@@ -43,6 +43,7 @@ Run git analyses based on the chosen scenario (commands in [data-collection.md](
 - **Resume / Interview**: additionally extract feature commits, key fixes, quantified impact
 - **Performance review**: additionally extract scope analysis, cross-module contributions, keyword clustering
 - **General intro**: basic commit stats and module overview only
+- **Document evidence**: when present, read relevant sections of `docs/architecture.md`, `docs/specs/`, `docs/adr/`, and `docs/review/` to ground scope, decisions, and review quality; reuse docs already loaded in this conversation and confirm interpretations with the user
 
 After automated collection, present findings and ask user to confirm or supplement:
 

@@ -9,13 +9,13 @@ Write for an engineer who has not seen this codebase or this spec. Assume they w
 
 ## Pre-flight
 
-- Read `GLOSSARY.md` and relevant `docs/adr/` if they exist; use their terms, and flag any task that deliberately contradicts an ADR.
+- Read `docs/agents/glossary.md` and relevant `docs/adr/` if they exist; check `docs/architecture.md` for module boundaries and relevant `docs/research/` when the plan depends on findings (relevant sections only; reuse docs already in context); use their terms, and flag any task that deliberately contradicts an ADR. If only the legacy `GLOSSARY.md` exists, read it and tell the user to migrate to `docs/agents/glossary.md`.
 - Read the source spec, but treat older specs/plans as historical. Only the latest relevant spec is authoritative.
 - If the work was split into issues, record the issue IDs and whether this plan covers one issue or the whole spec.
 - Add `**Status:** draft | approved | implemented | superseded` and `**Date:** YYYY-MM-DD` to the plan header.
 - If the task defines or changes an interface or seam, invoke **codebase-design** before writing the Interfaces block.
 
-**Source spec:** `docs/specs/YYYY-MM-DD-<spec_name>.md` (if produced by brainstorming) · **Save plans to:** `docs/plans/YYYY-MM-DD-<feature-name>.md` · **Language:** if the source spec/PRD is entirely in English, write the plan in English; otherwise, follow the source materials.
+**Source spec:** `docs/specs/YYYY-MM-DD-<kebab-case-name>.md` (if produced by writing-spec) · **Save plans to:** `docs/plans/YYYY-MM-DD-<kebab-case-name>.md` · **Language:** if the source spec/PRD is entirely in English, write the plan in English; otherwise, follow the source materials.
 
 ## Scope Check
 
@@ -53,7 +53,8 @@ Every plan MUST start with this header:
 
 > Use implement to implement this plan task-by-task.
 
-**Spec:** `docs/specs/YYYY-MM-DD-<spec_name>.md`
+**Spec:** `docs/specs/YYYY-MM-DD-<kebab-case-name>.md`
+**Related docs:** [relevant `docs/adr/` / `docs/research/` paths]
 **Goal:** [One sentence]
 **Architecture:** [2-3 sentences]
 **Tech Stack:** [Key technologies]

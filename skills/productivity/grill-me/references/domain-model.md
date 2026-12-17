@@ -1,6 +1,6 @@
 # Domain Model Conventions
 
-Optional, lazily maintained records of the project's language and important decisions. Create them only when there is something real to write.
+Optional, lazily maintained records of the project's language and important decisions. Create them only when there is something real to write. Glossaries live under `docs/agents/` (agent-facing reference); ADRs live under `docs/` (user-facing decision records).
 
 ## Location
 
@@ -8,30 +8,40 @@ Most repos have a single [bounded context](https://martinfowler.com/bliki/Bounde
 
 ```
 /
-├── GLOSSARY.md
-├── docs/adr/
-│   └── 0001-event-sourced-orders.md
-└── src/
+├── CLAUDE.md
+├── AGENTS.md
+└── docs/
+    ├── adr/
+    │   └── 0001-event-sourced-orders.md
+    └── agents/
+        └── glossary.md
 ```
 
-A multi-context repo has a `GLOSSARY-MAP.md` at the root listing each context, where its glossary lives, and how contexts relate:
+A multi-context repo has `docs/agents/glossary-map.md` listing each context, where its glossary lives, and how contexts relate; context glossaries live under `docs/agents/contexts/<context>/`, context ADRs under `docs/contexts/<context>/adr/`:
 
 ```
 /
-├── GLOSSARY-MAP.md
-├── docs/adr/                  ← system-wide decisions
-└── src/
-    ├── ordering/
-    │   ├── GLOSSARY.md
-    │   └── docs/adr/          ← context-specific decisions
-    └── billing/
-        ├── GLOSSARY.md
-        └── docs/adr/
+└── docs/
+    ├── adr/                            ← system-wide decisions
+    ├── contexts/
+    │   ├── ordering/
+    │   │   └── adr/                    ← context-specific decisions
+    │   └── billing/
+    │       └── adr/
+    └── agents/
+        ├── glossary-map.md
+        └── contexts/
+            ├── ordering/
+            │   └── glossary.md
+            └── billing/
+                └── glossary.md
 ```
 
 If any file or directory does not exist, create it when the first term or decision needs it.
 
-## GLOSSARY.md format
+**Legacy paths:** if the new paths do not exist and old locations exist (`GLOSSARY.md`, `GLOSSARY-MAP.md`, or per-context `src/<context>/GLOSSARY.md` / `src/<context>/docs/adr/`), read from the legacy locations, use them for this session, and tell the user to migrate them (`GLOSSARY.md`/`GLOSSARY-MAP.md` → `docs/agents/`, context ADRs → `docs/contexts/<context>/adr/`). Do not silently move them.
+
+## glossary.md format
 
 One line per term:
 
@@ -53,7 +63,7 @@ Rules:
 
 ## ADR format
 
-ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
+ADRs live in `docs/adr/` and use sequential numbering: `0001-<kebab-case-name>.md`, `0002-<kebab-case-name>.md`, etc. Context-specific ADRs live in `docs/contexts/<context>/adr/`.
 
 ```markdown
 # 0007 Use Postgres for the write model
@@ -85,7 +95,7 @@ The code says *what* the app does and stays the source of truth for it. An ADR a
 
 ## Who maintains and uses it
 
-- **grill-me** — primary maintainer: challenges conflicting terms, sharpens fuzzy language, updates `GLOSSARY.md`, offers ADRs.
+- **grill-me** — primary maintainer: challenges conflicting terms, sharpens fuzzy language, updates `docs/agents/glossary.md`, offers ADRs.
 - **improve-architecture** — may add terms or offer ADRs during refactoring.
 - **brainstorming / writing-spec / writing-plans / diagnose / triage / code-review** — read the glossary and ADRs; `code-review` reports drift instead of silently rewriting.
 - **No separate setup skill** — these files are created on demand, not generated up front.

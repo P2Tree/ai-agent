@@ -10,7 +10,7 @@ Turn finished work into a clean commit, an optional PR, and an updated issue. Ev
 ## Pre-flight
 
 - Detect the forge from `git remote -v`: GitHub (`gh`) or GitLab (`glab`). If neither, skip the issue steps and say so.
-- Read `GLOSSARY.md` / `docs/adr/` only if they exist and the change touches those decisions.
+- Read `docs/agents/glossary.md` / `docs/adr/` only if they exist and the change touches those decisions. If only the legacy `GLOSSARY.md` exists, read it and tell the user to migrate to `docs/agents/glossary.md`. Check `docs/architecture.md` for drift and use the latest `docs/review/` report as evidence; read only relevant sections and reuse docs already loaded in this conversation.
 - Find the originating issue from the task brief, branch name, commit messages, or the user. If none, skip issue updates.
 
 ## Step 1: Verify Tests
@@ -28,9 +28,9 @@ Write a PR-body-style summary. Do **not** print the diff. Structure it so a revi
 - **Summary** — what changed and why, plus user-visible behavior. When prose is not enough, show the smallest visual that makes the point (pseudocode, call tree, shallow file tree, compact diff sketch, or Mermaid). Keep prose brief and use the project's domain vocabulary.
 - **Evidence** — concrete before/after proof that it works: screenshots for visual changes, exact failing/passing tests or command output for behavior changes.
 - **Merge danger** — one-way or two-way door, plus the blast radius (layout, consumers, data, rollouts). Add risks, rollout notes, or rollback points here.
-- **Links** — linked issue/PR references.
+- **Links** — linked issue/PR references, plus relevant `docs/specs/`, `docs/plans/`, `docs/adr/`, and `docs/review/` paths.
 
-Show this summary to the user and let them edit it.
+If the change alters architecture, update `docs/architecture.md` or recommend **arch-doc**. Show this summary to the user and let them edit it.
 
 ## Step 3: Commit
 

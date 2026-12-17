@@ -9,9 +9,10 @@ Turn decisions that are already settled into a durable spec: synthesize what is 
 
 ## Pre-flight
 
-- Read `GLOSSARY.md` / `docs/adr/` if they exist; use the project's terms and respect settled decisions.
+- Read `docs/agents/glossary.md` / `docs/adr/` if they exist; use the project's terms and respect settled decisions. If only the legacy `GLOSSARY.md` exists, read it and tell the user to migrate to `docs/agents/glossary.md`.
+- Reuse existing docs: read relevant `docs/architecture.md`, `docs/research/`, and existing `docs/specs/` for context and prior decisions. Read only the sections that bear on this feature, and reuse anything already loaded in this conversation.
 - Choose the destination:
-  - **Default — local spec:** `docs/specs/YYYY-MM-DD-<spec_name>.md` (user preference overrides).
+  - **Default — local spec:** `docs/specs/YYYY-MM-DD-<kebab-case-name>.md` (user preference overrides).
   - **External requirements document:** if the user requests one, or the work clearly needs one for a team/stakeholder/tracker, detect the tracker from `git remote -v` (GitHub `gh` or GitLab `glab`) and ask whether to publish a new PRD/issue from the template or update an existing issue. If neither tracker is detected, ask where to publish.
 - Explore the repo to understand the current state of the codebase if you haven't already.
 
@@ -32,7 +33,7 @@ Check with the user that these seams match their expectations.
 
 ## 3. Write the Spec
 
-Use the unified template below. Add `**Status:** draft | approved | implemented | superseded` and `**Date:** YYYY-MM-DD`; old specs are historical records, not living truth. **Language:** if the conversation and source materials are entirely English, write in English; otherwise follow the source language.
+Use the unified template below. Add `**Status:** draft | approved | implemented | superseded` and `**Date:** YYYY-MM-DD`; old specs are historical records, not living truth. Add `**Sources:**` linking the relevant `docs/research/` files, prototype branch, ADRs, or prior specs this spec builds on. **Language:** if the conversation and source materials are entirely English, write in English; otherwise follow the source language.
 
 <spec-template>
 
@@ -108,7 +109,7 @@ Review the spec for placeholders, contradictions, ambiguity, and scope using [sp
 
 ## 6. Save or Publish
 
-- **Local spec:** save to `docs/specs/YYYY-MM-DD-<spec_name>.md` (user preference overrides) and commit. Report the path.
+- **Local spec:** save to `docs/specs/YYYY-MM-DD-<kebab-case-name>.md` (user preference overrides) and commit. Report the path.
 - **New PRD/issue:** publish to the project issue tracker using the template. Apply the `ready-for-agent` triage label only if the tracker already has one; otherwise ask before creating it unless instructed otherwise.
 - **Update existing issue:** update the issue body with the spec content, preserving useful context/comments, and apply any requested label/status changes.
 

@@ -266,8 +266,8 @@ skill 内容不变，只是注册路径不同。
 
 #### mattpocock/skills
 
-- **特点**：工程实践 + 领域语言驱动。grill 对齐、TDD 垂直切片、深模块架构、GLOSSARY.md 共享术语、ADR 决策记录
-- **吸纳部分**：grill 对话模式、TDD 垂直切片方法论、深模块设计理念、领域语言与 GLOSSARY.md 实践、ADR 判断原则、两轴代码审查与 smell baseline、PR body 结构、人工步骤 wizard、跨会话学习工作区、implement/implement-spec 的输入识别与 task graph/context pointers 精华
+- **特点**：工程实践 + 领域语言驱动。grill 对齐、TDD 垂直切片、深模块架构、glossary 共享术语、ADR 决策记录
+- **吸纳部分**：grill 对话模式、TDD 垂直切片方法论、深模块设计理念、领域语言与 `docs/agents/glossary.md` 实践、ADR 判断原则、两轴代码审查与 smell baseline、PR body 结构、人工步骤 wizard、跨会话学习工作区、implement/implement-spec 的输入识别与 task graph/context pointers 精华
 - **已融合 skill**：grill-me、grill-with-docs、diagnosing-bugs、improve-codebase-architecture、codebase-design、research、retro、to-spec、to-tickets、implement、implement-spec、triage、prototype、wizard、teach、writing-for-agents、setup-matt-pocock-skills（已废弃）
 
 #### andrej-karpathy-skills

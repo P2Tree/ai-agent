@@ -27,8 +27,35 @@ AI 把「写代码」的成本压低了，瓶颈转移到**想清楚、做决策
 | 类型 | 例子 | 定位 |
 |------|------|------|
 | 历史决策记录 | `docs/specs/*`、`docs/plans/*` | 写清 `Status` 和 `Date`；只作历史参考，不是实时真相 |
-| Living docs | README、CLAUDE.md/AGENTS.md、架构文档、用户指南 | 持续更新；每次开发结束检查是否受影响 |
-| 可选领域文档 | `GLOSSARY.md`、`docs/adr/*` | 懒创建；只在术语冲突或重要决策出现时维护 |
+| Living docs | README、CLAUDE.md/AGENTS.md、`docs/architecture.md`、用户指南 | 持续更新；每次开发结束检查是否受影响 |
+| 可选领域文档 | `docs/agents/glossary.md`、`docs/adr/*` | 懒创建；只在术语冲突或重要决策出现时维护 |
+
+根目录只保留 `CLAUDE.md`/`AGENTS.md`。用户会审查或浏览的文档放 `docs/`（`architecture.md`、`adr/`、`contexts/<context>/adr/`、`specs/`、`plans/`、`research/`、`review/`、`out-of-scope/`、`teach/`）；只有 agent 执行时参考/管理的文档放 `docs/agents/`（`glossary.md`、`glossary-map.md`、`contexts/<context>/glossary.md`，以及未来从过长 `CLAUDE.md`/`AGENTS.md` 拆出的模块说明等）。全部小写 kebab-case。读取时兼容旧路径（`GLOSSARY.md`、`GLOSSARY-MAP.md`、`.out-of-scope/`、teach 根级文件）并提示迁移。编码规范不设固定文件名，由用户在 `CLAUDE.md`/`AGENTS.md` 中指定。`code-review` 默认把完整报告写到 `docs/review/YYYY-MM-DD-<kebab-case-name>.md`，对话只输出简明 review report。
+
+### 文档 ↔ skill 关系表
+
+| 文档 | 生产者 / 维护者 | 主要读取 / 使用方 | 关联约定 |
+|------|----------------|------------------|---------|
+| `CLAUDE.md` / `AGENTS.md` | 用户 / 项目维护者 | 所有 skill（steering / pointer） | 根目录唯一 agent 文档；过长时模块说明拆到 `docs/agents/` 并保留 pointer |
+| `docs/architecture.md` | `arch-doc` | `arch-doc`、`brainstorming`、`writing-spec`、`writing-plans`、`implement`、`code-review`、`finish-work`、`improve-architecture`、`codebase-design`、`project-highlight` | 引用相关 ADR 和模块源文件，不复制决策全文 |
+| `docs/adr/`、`docs/contexts/<context>/adr/` | `grill-me`（主要）、`improve-architecture`、`triage` | `brainstorming`、`diagnose`、`improve-architecture`、`writing-spec`、`writing-plans`、`implement`、`code-review`、`decomposing-issues`、`finish-work`、`triage`、`arch-doc`、`codebase-design`、`prototype` | 决策约束；spec/plan 可引用相关 ADR |
+| `docs/specs/` | `writing-spec` | `brainstorming`、`writing-plans`、`implement`、`code-review`、`decomposing-issues`、`triage`、`finish-work`、`arch-doc`、`project-highlight`、`work-report` | spec 的 `Sources` 链接 research/prototype/ADR；plan 头部链接 spec |
+| `docs/plans/` | `writing-plans` | `brainstorming`、`implement`、`code-review`、`finish-work`、`project-highlight`、`work-report` | 头部引用 spec 和 Related docs，不重复 spec 正文 |
+| `docs/research/` | `research` | `brainstorming`、`writing-spec`、`writing-plans`、`arch-doc`、`prototype` | spec/plan/architecture 引用相关 research |
+| `docs/review/` | `code-review` | `implement`（报告路径转交）、`finish-work`、`retro`、`project-highlight`、`work-report` | 完整报告写文件；头部记录 spec/plan/commit/standards 来源；对话只输出简明 report |
+| `docs/out-of-scope/` | `triage` | `triage`、`brainstorming` | 探索前检查，避免重复提出被拒需求 |
+| `docs/teach/` | `teach` | `teach`（用户浏览） | 独立教学工作区 |
+| `docs/agents/glossary.md` | `grill-me`（主要）、`improve-architecture`、`triage` | `brainstorming`、`diagnose`、`improve-architecture`、`writing-spec`、`writing-plans`、`implement`、`code-review`、`decomposing-issues`、`finish-work`、`triage`、`codebase-design`、`prototype`、`research` | agent 共享术语；旧路径 `GLOSSARY.md` 兼容 |
+| `docs/agents/glossary-map.md`、`docs/agents/contexts/<context>/glossary.md` | `grill-me` | 读取 glossary 的 skill（按 context） | 多 context 时懒创建 |
+| `docs/agents/` 其他文档 | `retro` / agent（按需） | 相关 skill（通过 steering file pointer） | 从过长 `CLAUDE.md`/`AGENTS.md` 拆出的模块说明等 |
+
+### 文档读取与上下文复用
+
+- 每个 skill 只读取当前阶段直接相关的文档和章节；不要一次性加载整个 `docs/`。
+- 同一会话中已经读过且未变化的文档直接复用，不重复读取；可在计划、ledger 或 review 报告中记录已引用的路径。
+- 优先用路径/标题级定位（先看目录、标题、grep 相关段落）再读全文；下发给 subagent 时传路径和 pointer，不复制文档内容。
+- 下游文档只链接上游文档路径，不复制正文：plan → spec，spec → research/prototype/ADR，review → spec/plan/standards，architecture → ADR/源码。
+- 当前阶段无文档依赖时跳过读取；不要为了“网状关联”强制加载无关文档。
 
 ### 单 agent 负责任务，人负责跨任务并行
 
@@ -45,7 +72,7 @@ AI 把「写代码」的成本压低了，瓶颈转移到**想清楚、做决策
 
 ### 可选，不等于无用
 
-`GLOSSARY.md`、ADR、`decomposing-issues`、`improve-architecture`、`prototype` 都有明确价值，但只在对应条件出现时使用。条件不成立时跳过，不算欠债。
+`docs/agents/glossary.md`、ADR、`decomposing-issues`、`improve-architecture`、`prototype` 都有明确价值，但只在对应条件出现时使用。条件不成立时跳过，不算欠债。
 
 ---
 
@@ -157,7 +184,7 @@ improve-architecture（可选：还没有明确目标时）
 - 如果你已经知道要重构哪里，跳过 `improve-architecture`，直接走 `brainstorming` 或 `writing-spec`。
 - `improve-architecture` 适合定期做架构健康检查，或接手不熟悉的代码库时找候选；不是每次重构的必经步骤。
 - 深模块的词汇和 seam 判断用 `codebase-design`；命名候选前先调用它，选中候选后用它的 design-it-twice。
-- 进入 grilling loop 前先加载领域模型约定（`GLOSSARY.md` / ADR / `grill-me` 的 domain-model 参考），让术语和决策在讨论中保持一致。
+- 进入 grilling loop 前先加载领域模型约定（`docs/agents/glossary.md` / `docs/adr/` / `grill-me` 的 domain-model 参考），让术语和决策在讨论中保持一致。
 
 **变体：**
 
@@ -206,7 +233,7 @@ research
 **什么时候用：** 结论需要留存/引用；阅读量大，适合交给后台 agent；需要并行调研。
 **什么时候不用：** 一次搜索或读一个文件就能回答；事实已经在仓库/对话里；问题其实是产品决策而不是事实调查。
 
-`research` 的产物是一份带引用的 Markdown，优先放仓库已有 notes 目录；没有就用 `docs/research/YYYY-MM-DD-<topic>.md`。不要把它当 spec，决策仍要经过 `brainstorming` / `grill-me`；收敛后由 `writing-spec` 落成文档。
+`research` 的产物是一份带引用的 Markdown，默认放 `docs/research/YYYY-MM-DD-<kebab-case-topic>.md`。不要把它当 spec，决策仍要经过 `brainstorming` / `grill-me`；收敛后由 `writing-spec` 落成文档。
 
 ---
 
@@ -319,7 +346,7 @@ wizard
 teach
 ```
 
-`teach` 把当前目录当作持久化教学工作区，维护 `MISSION.md`、`RESOURCES.md`、`lessons/*.html`、`reference/*.html`、`learning-records/*.md` 和 `assets/`。每个 lesson 短小、有可交互反馈、带引用；学习记录用来判断最近发展区。适合用户明确说“教我”“我想系统学”的场景。
+`teach` 把 `docs/teach/` 当作持久化教学工作区，维护 `mission.md`、`resources.md`、`notes.md`、`lessons/*.html`、`reference/*.html`、`learning-records/*.md` 和 `assets/`。每个 lesson 短小、有可交互反馈、带引用；学习记录用来判断最近发展区。适合用户明确说“教我”“我想系统学”的场景。
 
 ---
 

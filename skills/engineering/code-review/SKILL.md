@@ -65,10 +65,10 @@ Even without domain expertise, some observations are always valid:
 
 Four-stage review. Details in [review-process](references/review-process.md).
 
-1. **Context** — Read PR description, understand intent, check CI. If the PR is too large to review effectively, say so.
+1. **Context** — Read PR description, understand intent, check CI; find the originating spec under `docs/specs/` when present and load relevant `docs/architecture.md` / `docs/adr/` context (read only relevant sections; reuse docs already in context). If the PR is too large to review effectively, say so.
 2. **High-level** — Architecture & design, file organization, test strategy.
 3. **Line-by-line** — Logic & correctness, security, performance, maintainability. For tests: do they assert behavior rather than mocks or tautologies, and do boundary mocks match the real dependency (no mock drift)? Do they cover the task's edge cases? If the diff changes a public interface or seam, use **codebase-design** vocabulary to judge depth and seam placement. For web UI changes, run the [Web UI review](references/web-ui-review.md) and, if installed, `web-design-guidelines`.
-4. **Summary & verdict** — Synthesize findings, highlight strengths, give explicit decision: Approve / Comment / Request Changes.
+4. **Summary & verdict** — Synthesize findings, highlight strengths, give explicit decision: Approve / Comment / Request Changes. Write the full review report to `docs/review/YYYY-MM-DD-<kebab-case-name>.md` by default (create lazily; user preference overrides) and reply with only a concise review report: verdict, key findings, saved path.
 
 ### Two axes: Standards and Spec
 
@@ -78,7 +78,7 @@ The spec is a vision document, not a contract. Spec silence does not mean permis
 
 ### Read-only review
 
-Do not modify the working tree, index, or HEAD. If you need another version, create a temporary `git worktree` outside the repo. Reviewers do not spawn their own subagents.
+Do not modify the code under review, the index, or HEAD. Writing the review report to `docs/review/` is the only allowed file write. If you need another version, create a temporary `git worktree` outside the repo. Reviewers do not spawn their own subagents.
 
 ### Leave to tools
 
@@ -137,9 +137,9 @@ Before finalizing a code review:
 - [ ] Did you follow the four-stage review process?
 - [ ] Are findings labeled with severity tags (🔴🟡🟢💡📚🎉)?
 - [ ] Does the review include positive observations, not just problems?
-- [ ] Is the verdict explicit (Approve / Comment / Request Changes)?
+- [ ] Is the verdict explicit (Approve / Comment / Request Changes), with the full report saved under `docs/review/` and a concise reply?
 - [ ] Is every deliberately unjudged behavior listed under "Declined to judge"?
-- [ ] Did the review stay read-only (no workspace/index/HEAD changes)?
+- [ ] Did the review stay read-only for code (no code/index/HEAD changes; only the `docs/review/` report write)?
 - [ ] Did the reviewer avoid sharing the implementer's context?
 
 ## Next Steps

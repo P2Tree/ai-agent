@@ -14,7 +14,7 @@ Establish what you are reviewing before reading code:
 
 Review changes on two axes and report them separately:
 
-- **Standards:** does the code follow this repo's documented coding standards? Where the repo documents nothing, use the smell baseline below as labelled judgement calls. A documented repo standard always overrides a smell, smells are always judgement calls, and anything tooling already enforces is skipped.
+- **Standards:** does the code follow this repo's documented coding standards? Discover standards sources by exploring the repo (`CLAUDE.md`/`AGENTS.md` pointers, `README`, `CONTRIBUTING`, style guides, docs) instead of assuming a fixed filename; anything tooling already enforces is skipped. Where the repo documents nothing, use the smell baseline below as labelled judgement calls. A documented repo standard always overrides a smell, and smells are always judgement calls.
 - **Spec:** does the code match the originating issue or spec? Report missing or partial requirements, unrequested scope creep, and requirements that look implemented but wrong; quote the spec line for each finding.
 
 The axes are deliberately independent: code can follow every standard while implementing the wrong thing, or do exactly what the spec asked while breaking repo conventions. Report under `## Standards` and `## Spec` without merging or reranking findings across them. End with one line per axis: finding count and worst issue within that axis.
@@ -40,6 +40,8 @@ A fixed set of Fowler code smells (_Refactoring_, ch. 3) that applies even when 
 
 Before reading any code:
 
+- Read `docs/agents/glossary.md` and relevant `docs/adr/` if they exist (legacy fallback for glossary: `GLOSSARY.md`; use legacy and tell the user to migrate to `docs/agents/glossary.md`).
+- Read relevant `docs/architecture.md` sections and the originating spec under `docs/specs/` (or linked plan) when present; read only what is relevant and reuse anything already loaded in this conversation.
 - Read the PR description. What problem does it solve? What approach does it take?
 - Check the PR size. If it touches more than ~400 lines of meaningful logic, consider requesting a split. Large PRs get shallow reviews — that's a fact, not a preference.
 - Check CI status. Are tests passing? Do you need to understand failures before reviewing?
@@ -82,3 +84,10 @@ Synthesize and decide:
   - **Comment** — No blocking issues, but there are suggestions worth considering.
   - **Request Changes** — There are blocking issues that must be addressed before merge.
 - **If Requesting Changes:** Be specific about what needs to change and why. Don't leave the author guessing.
+
+## Review Output
+
+- **Default file:** write the full review report to `docs/review/YYYY-MM-DD-<kebab-case-name>.md` (create the directory lazily; derive `<kebab-case-name>` from the PR, branch, or change topic; user preference overrides the path).
+- **Full report contents:** verdict, `## Standards` and `## Spec` sections, findings with severity and `file:line` evidence, strengths, `Declined to judge` items with reasons, the reviewed diff/commit range, and links to the spec/plan/standards sources.
+- **Direct reply:** only a concise, clear review report — verdict, one-line summary per axis, blocking/important findings with `file:line`, and the saved report path. Do not dump the diff, long evidence, or process narration in the chat reply.
+- If the review is read-only, saving this report under `docs/review/` is the only file write; do not modify the code under review.

@@ -15,7 +15,7 @@ You will show commands, outputs, and captured artifacts. **Redact every credenti
 
 ## Pre-flight
 
-- Read `GLOSSARY.md` and relevant `docs/adr/` if they exist; use the project's terms and let ADRs constrain what the code is *supposed* to do.
+- Read `docs/agents/glossary.md` and relevant `docs/adr/` if they exist; use the project's terms and let ADRs constrain what the code is *supposed* to do. If only the legacy `GLOSSARY.md` exists, read it and tell the user to migrate to `docs/agents/glossary.md`.
 - If a GitHub/GitLab remote exists and the bug has an issue, read it (`gh issue view` / `glab issue view`); it may contain reproduction hints or prior investigation.
 - If the agent cannot run commands in the bug's environment, use the HITL loop: prepare exact commands and expected output, ask the user to run them and paste the output.
 

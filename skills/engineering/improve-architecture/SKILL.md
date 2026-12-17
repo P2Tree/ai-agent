@@ -15,7 +15,7 @@ This skill is _informed_ by the project's domain model. The domain language give
 
 ## Pre-flight
 
-- Read `GLOSSARY.md` and relevant `docs/adr/` if they exist; use the project's terms and don't re-litigate settled decisions.
+- Read `docs/agents/glossary.md` and relevant `docs/adr/` if they exist; use the project's terms and don't re-litigate settled decisions. If only the legacy `GLOSSARY.md` exists, read it and tell the user to migrate to `docs/agents/glossary.md`. Read `docs/architecture.md` if it exists to reuse the current module map; read only relevant sections and reuse docs already loaded in this conversation.
 - If a GitHub/GitLab remote exists and a candidate should be recorded, create an issue with `gh`/`glab`.
 - Use this skill when you don't already know where to refactor. If you have a specific target, go straight to brainstorming, writing-spec, or writing-plans.
 
@@ -52,7 +52,7 @@ Present a numbered list of deepening opportunities. For each candidate:
 
 End with a **Top recommendation**: which candidate to tackle first and why. If the user wants a visual report, write a self-contained HTML file to the OS temp directory and open it.
 
-**Use `GLOSSARY.md`'s vocabulary for the domain, and the codebase-design vocabulary for the architecture.** If the glossary defines "Order," talk about "the Order intake module" — not "the FooBarHandler," and not "the Order service."
+**Use `docs/agents/glossary.md`'s vocabulary for the domain, and the codebase-design vocabulary for the architecture.** If the glossary defines "Order," talk about "the Order intake module" — not "the FooBarHandler," and not "the Order service."
 
 **ADR conflicts**: if a candidate contradicts an existing ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Mark it clearly (e.g. _"contradicts ADR-0007 — but worth reopening because…"_). Don't list every theoretical refactor an ADR forbids.
 
@@ -60,9 +60,9 @@ Do NOT propose interfaces yet. Ask the user: "Which of these would you like to e
 
 ### 3. Grilling loop
 
-Once the user picks a candidate, load the domain-model conventions used by **grill-me** (GLOSSARY.md + ADRs, plus the term and ADR rules in its domain-model reference when installed) before grilling, then walk the design tree with the user — constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
+Once the user picks a candidate, load the domain-model conventions used by **grill-me** (`docs/agents/glossary.md` + `docs/adr/`, plus the term and ADR rules in its domain-model reference when installed) before grilling, then walk the design tree with the user — constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
 
-Side effects happen inline as decisions crystallize: challenge conflicting terms, sharpen fuzzy terms, update `GLOSSARY.md` inline, and offer ADRs only when the decision is hard to reverse, surprising without context, and a real trade-off.
+Side effects happen inline as decisions crystallize: challenge conflicting terms, sharpen fuzzy terms, update `docs/agents/glossary.md` inline, and offer ADRs only when the decision is hard to reverse, surprising without context, and a real trade-off.
 
 - **Naming a deepened module after a concept not in the domain glossary?** Add the term to the glossary file, one line per term. Create the file lazily if needed.
 - **Sharpening a fuzzy term during the conversation?** Update the glossary file right there.

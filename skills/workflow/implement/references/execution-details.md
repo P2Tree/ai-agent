@@ -5,7 +5,7 @@ Supporting detail for `implement`. Read the relevant section when the SKILL poin
 ## Input resolution
 
 - Prefer explicit input from the user over inference. If a ticket/issue reference is given, fetch the issue body, comments, and any linked spec; state its title before starting. If the reference matches more than one issue, ask.
-- If the input is a plan, read its referenced spec too. If it is a spec/PRD or issue, use its acceptance criteria to derive tasks when no plan exists.
+- If the input is a plan, read its referenced spec too. If it is a spec/PRD or issue, use its acceptance criteria to derive tasks when no plan exists. Default docs live under `docs/plans/` and `docs/specs/`.
 - Record the resolved input in the ledger's first line (`# SDD ledger — input: <path/issue/description>`) and state it to the user in one line.
 - When the input is a bare conversation description with unclear scope or missing acceptance criteria, recommend **brainstorming**, **grill-me**, or **writing-plans** instead of inventing requirements.
 
@@ -24,7 +24,6 @@ Each run owns a runtime workspace **outside the repository**:
   - `Task <N>: Ruling: <finding> — <decision and why>`
 - After compaction, trust the ledger and `git log` over recollection.
 - If the cache is cleared, recover from `git log`; deleting the workspace after final review is fine.
-- Older runs stored this at `<repo>/.superpowers/sdd/`. That is runtime scratch too: delete it, or add `.superpowers/` to `.gitignore` if it may reappear.
 
 ## Context pointers and exploration
 
