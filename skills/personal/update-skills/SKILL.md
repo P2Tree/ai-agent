@@ -1,122 +1,66 @@
 ---
 name: update-skills
-description: Check third-party upstream skills for changes and decide whether to sync, adapt, merge, deprecate, introduce, or recommend upstream. Use when maintaining skill freshness, auditing drift against upstream sources, or evolving the skill system after upstream releases.
+description: Check third-party upstream skills and decide whether to sync, adapt, merge, deprecate, introduce, or recommend upstream. Use when maintaining skill freshness or evolving the skill system.
 disable-model-invocation: true
 ---
 
 # Update Skills
 
-Compare local skills against upstream, then decide what the system should look like. Never copy blindly: an upstream change is an input to a decision, not an instruction.
+Compare local skills against upstream, then decide what the system should look like. Never copy blindly: upstream change is an input to a decision, not an instruction. Full framework, procedures, and examples: [evolution playbook](references/evolution-playbook.md).
 
-See [evolution playbook](references/evolution-playbook.md) for the full decision framework, procedures, and examples.
+## Philosophy
 
-## Maintenance Philosophy
-
-- A skill earns its place only if it carries a **decision**, a distinct capability, or a reusable discipline.
-- Keep the smallest decision-carrying set. Merge one-paragraph rules into existing skills; recommend heavy upstream skills instead of bundling them.
+- A skill earns its place only with a **decision**, distinct capability, or reusable discipline.
+- Keep the smallest decision-carrying set: merge one-paragraph rules into existing skills; recommend heavy upstream skills rather than bundling.
 - Adapt to repo conventions: platform-agnostic, ≤150 lines, `Use when` description, references for depth, no `license` frontmatter.
-- Record every removal/merge in `skills/deprecated/README.md`; add `参考：` to the destination bucket README.
-- Update the whole system, not just `SKILL.md`: root/bucket READMEs, registries, playbook, architecture doc, evolution record.
+- Record removals/merges in `skills/deprecated/README.md`; add `参考：` to the destination bucket README.
+- Update the whole system, not just `SKILL.md`: READMEs, registries, playbook, architecture doc, evolution record.
 - Verify with `validate-skill.sh`, `ci-validate-skills.sh`, link checks, and registry consistency.
 
 ## Decision Tests
 
-Before keeping, adding, merging, or removing a skill:
-
+For keeping, adding, merging, or removing a skill:
 1. What decision does it carry?
-2. Does it have a distinct trigger?
-3. Is it a rule or a multi-step process?
-4. Does it need an independent context?
-5. Does it work in single-agent, cross-environment, multi-session reality?
-6. What is the lifecycle of its artifacts?
-7. Does it duplicate upstream?
+2. Distinct trigger?
+3. Rule or multi-step process?
+4. Needs independent context?
+5. Works in single-agent, cross-environment, multi-session reality?
+6. Artifact lifecycle?
+7. Duplicates upstream?
 8. Would removing it lose decision capability?
 
-## Classify Before You Copy
+## Classification
 
 | Situation | Action |
 |---|---|
 | Existing skill has upstream content updates | **Sync / adapt** |
-| New upstream skill overlaps an existing local skill | **Merge** into the local skill; move the upstream-only copy to `deprecated/` |
-| New upstream skill has a distinct trigger and capability | **Introduce** via `skills/draft/` |
+| New upstream skill overlaps a local skill | **Merge** into local; move upstream-only copy to `deprecated/` |
+| New upstream skill has distinct trigger/capability | **Introduce** via `skills/draft/` |
 | Local skill no longer earns its place | **Deprecate / remove** |
-| Large, fast-changing official skill | **Recommend upstream**, do not bundle |
+| Large, fast-changing official skill | **Recommend upstream** |
 | Pure wording/format drift | **Skip** |
 
 ## Process
 
-### 1. Locate Upstream Sources
-
-Read the `## References` section in `README.md` and `README.zh.md`; build `source-key → repo-url`. Also include sources named in bucket READMEs even if absent from the root list.
-
-### 2. Prepare Upstream Repos
-
-Use `/tmp/ai-agent-upstream/<owner-repo>/`. Pull if present, clone if not; use `--depth 1`. Mark a source unavailable on failure and continue.
-
-### 3. Build the Local → Upstream Map
-
-Scan bucket READMEs for `参考：` lines. Map `local-skill → source(s) → upstream path`. Include `draft/` skills. Merged sources map to multiple upstreams. If a source is missing or renamed, record it as a finding.
-
-### 4. Compare
-
-For each pair, read both `SKILL.md` files in full and compare:
-
-- line counts and heading differences;
-- substantial content changes (new/removed steps, rules, gotchas, verification);
-- references/scripts/License changes;
-- trigger/description changes.
-
-Ignore whitespace and pure wording. Classify **MAJOR / MINOR / NONE**. Also note upstream skills not represented locally and local skills whose upstream disappeared.
-
-### 5. Report
-
-Use the compact format in [drift detection](references/drift-detection.md) or inline. Show only MAJOR/MINOR. Include:
-
-- drift level and key changes;
-- upstream additions worth considering;
-- merge/removal candidates, with the decision-test reason;
-- unavailable sources.
-
-### 6. Confirm and Apply
-
-Ask which changes to apply: all MAJOR, MAJOR+MINOR, choose individually, or none. Then apply the matching action:
-
-- **Sync/adapt** — rewrite to repo conventions; update references.
-- **Merge** — move the upstream-only skill to `skills/deprecated/<name>/`; document reason and destination in the deprecated README; add `参考` to the destination bucket README; add explicit call points in the destination skill.
-- **Introduce** — create in `skills/draft/`, validate, move to a bucket.
-- **Deprecate/remove** — move to `deprecated/` (or delete if no content value); document why.
-- **Recommend upstream** — add to `docs/external-skills.md`, `manage-skills/references/recommended-upstream.md`, and the root README; do not add to registries.
-
-### 7. Update the System
-
-Check every affected surface:
-
-- `README.md` / `README.zh.md`
-- destination bucket README
-- `.claude-plugin/plugin.json`
-- `.agents/skills.json`
-- `docs/skill-playbook.md`
-- `docs/architecture_design.md` if the inventory changed
-- `docs/system-evolution.md`
-- `skills/deprecated/README.md` for removals/merges
-- `docs/external-skills.md` for upstream recommendations
-
-### 8. Verify
-
-- `scripts/validate-skill.sh <skill>` for each modified skill
-- `bash scripts/ci-validate-skills.sh all`
-- SKILL.md ≤150 lines; description has `Use when`; no `license` frontmatter
-- No platform-specific tool names; no cross-skill file paths
-- Relative links resolve; registry matches actual formal skills
-- If a description changed, test 3–5 trigger prompts and adjust wording
+1. **Locate sources** — read `## References` in root READMEs for `source-key → repo-url`; include sources in bucket READMEs.
+2. **Prepare repos** — `/tmp/ai-agent-upstream/<owner-repo>/`: pull if present, else clone `--depth 1`; mark unavailable on failure.
+3. **Map local → upstream** — scan bucket READMEs for `参考：`; include `draft/`; merged skills map to multiple upstreams; missing/renamed sources are findings.
+4. **Compare** both `SKILL.md` files in full: line counts/headings; substantive changes (steps, rules, gotchas, verification); references/scripts/license; trigger changes. Ignore wording/whitespace. Classify **MAJOR / MINOR / NONE**; note unrepresented upstream skills and disappeared local upstreams.
+5. **Report** using [drift-detection.md](references/drift-detection.md) or inline: only MAJOR/MINOR; drift and key changes; additions worth considering; merge/removal candidates with decision-test reason; unavailable sources.
+6. **Confirm and apply** (all MAJOR, MAJOR+MINOR, individually, or none):
+   - **Sync/adapt** — rewrite to repo conventions; update references.
+   - **Merge** — move upstream-only skill to `skills/deprecated/<name>/`, document reason/destination there, add `参考` to destination bucket README, add explicit call points in destination skill.
+   - **Introduce** — create in `skills/draft/`, validate, move to a bucket.
+   - **Deprecate/remove** — move to `deprecated/` (or delete if no value); document why.
+   - **Recommend upstream** — add to `docs/external-skills.md`, `manage-skills/references/recommended-upstream.md`, root README; don't register.
+7. **Update system** — `README.md`/`README.zh.md`, destination bucket README, `.claude-plugin/plugin.json`, `.agents/skills.json`, `docs/skill-playbook.md`, `docs/architecture_design.md` (inventory changed), `docs/system-evolution.md`, `skills/deprecated/README.md` (removals/merges), `docs/external-skills.md` (recommendations).
+8. **Verify** — `scripts/validate-skill.sh <skill>`, `bash scripts/ci-validate-skills.sh all`, ≤150 lines, `Use when` description, no `license` frontmatter, no platform tool names/cross-skill file paths, links resolve, registry matches formal skills, test 3–5 trigger prompts if description changed.
 
 ## Notes
 
-- This skill never auto-updates; user confirmation is required.
-- Merged skills are compared against all upstreams.
-- Upstream repos are cached in `/tmp/ai-agent-upstream/`.
-- Do not push or commit unless the user asks.
-- Compatible with bash and zsh.
+- Never auto-update; user confirmation required.
+- Compare merged skills against all upstreams; upstream cache in `/tmp/ai-agent-upstream/`.
+- Do not push or commit unless asked; compatible with bash and zsh.
 
 ## References
 

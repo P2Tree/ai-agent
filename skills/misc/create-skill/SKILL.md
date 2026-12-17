@@ -1,141 +1,77 @@
 ---
 name: create-skill
-description: Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.
+description: Create, improve, and evaluate skills. Use when the user wants to create a skill, edit or optimize an existing skill, run evals/benchmarks, or improve trigger accuracy.
 ---
 
 # Skill Creator
 
-A skill for creating new skills and iteratively improving them.
+**Core loop:** Decide intent → Draft skill → Run test prompts → Evaluate → Improve → Repeat. Figure out where the user is and jump in; if they say "just vibe with me", do that. After creating/improving a skill, offer description optimization.
 
-**Core loop:** Decide intent → Draft skill → Run test prompts → Evaluate (qualitative + quantitative) → Improve → Repeat. Figure out where the user is in this process and jump in. Be flexible — if the user says "just vibe with me", do that instead.
+Match the user's vocabulary ("evaluation"/"benchmark" are usually safe; explain "JSON"/"assertion" if new to them).
 
-After the skill is done, offer to run the description optimizer for better triggering accuracy.
+Writing references: [writing-for-agents](references/writing-for-agents.md) for context pointers, the two loads, information hierarchy, completion criteria, leading words, pruning; [skill-mechanics](references/skill-mechanics.md) for invocation, splitting, routers.
 
-## Communicating with the user
+## Creating a Skill
 
-Users range from experienced developers to people opening a terminal for the first time. Read context cues and match their vocabulary. "Evaluation" and "benchmark" are usually safe; use "JSON" and "assertion" only when the user shows they know those terms, otherwise explain briefly.
-
-For the writing reference behind any document an agent consumes — context pointers, the two loads, information hierarchy, completion criteria, leading words, pruning — see [writing for agents](references/writing-for-agents.md). For skill-specific mechanics (model- vs user-invoked, splitting, routers), see [skill mechanics](references/skill-mechanics.md).
-
-## Creating a skill
-
-### Capture Intent
-
-Start by understanding the user's intent. Extract answers from conversation history first, then ask the user to fill gaps. Key questions:
-
-1. What should this skill enable Claude to do?
-2. When should this skill trigger? (what user phrases/contexts)
-3. What's the expected output format?
-4. Should we set up test cases? Skills with objectively verifiable outputs benefit from them; subjective skills often don't. Suggest the default, but let the user decide.
-
-### Interview and Research
-
-Proactively ask about edge cases, I/O formats, example files, success criteria, and dependencies. Check available MCPs for research. Come prepared with context.
-
-### Write the SKILL.md
-
-Fill in: **name**, **description** (when to trigger + what it does; make it a bit "pushy" — e.g., "Use this skill whenever the user mentions dashboards, data visualization, or wants to display company data, even if they don't explicitly ask for a 'dashboard.'"), **compatibility** (optional), and the skill body.
+1. **Capture intent** from conversation and gaps: what should the skill do; when should it trigger (user phrases/contexts); expected output format; whether to set up test cases (objectively verifiable outputs benefit; subjective ones usually not—suggest a default, let the user decide).
+2. **Interview/research** edge cases, I/O formats, examples, success criteria, dependencies; use available tools/MCPs; arrive with context.
+3. **Write `SKILL.md`** with `name`, `description` (what + when to trigger; be slightly "pushy" on trigger phrasing), optional `compatibility`, and the body.
 
 Writing decisions that matter most:
 
-- **Two loads.** Context load is always-loaded material (descriptions, steering lines) spending tokens and attention every turn; cognitive load is what the human must remember. Pay context load only when the agent must reach the skill autonomously or another skill must invoke it; otherwise make it user-invoked and pay no context load.
-- **Description as a context pointer.** Its wording, not its target, decides when the skill fires. Front-load the leading word, give one trigger per genuinely distinct branch, and cut identity the body already carries.
-- **Information hierarchy.** Keep steps in-file; push reference that only some branches need behind a pointer. Inline what every branch needs, and disclose by branch rather than by total length. Keep a concept's definition, rules, and caveats together (co-location); split sprawling documents by branch or sequence.
-- **Completion criteria.** Every step needs a checkable, exhaustive "done" condition. Sharpen the bound before hiding later steps.
-- **Leading words and positive phrasing.** Anchor behaviour with a compact pretrained concept; state the target behaviour instead of prohibitions (negation drags the unwanted behaviour into context). Explain why so the agent can generalize.
-- **Prune.** One source of truth; don't cache what the environment already answers (scripts, config, directory layout); delete no-op sentences whole; remove stale sediment rather than layering more prose.
+- **Two loads.** Context load = always-loaded material (descriptions, steering lines) costing tokens/attention every turn; cognitive load = what the human must remember. Pay context load only when the agent must reach the skill autonomously or another skill must invoke it; otherwise make it user-invoked.
+- **Description is a context pointer.** Its wording decides firing. Front-load the leading word, one trigger per distinct branch, cut identity the body carries.
+- **Information hierarchy.** Steps in-file; reference only some branches need behind a pointer. Inline what every branch needs; disclose by branch. Keep related rules/caveats co-located; split sprawling docs by branch/sequence.
+- **Completion criteria.** Every step needs a checkable, exhaustive "done". Sharpen the bound before hiding later steps.
+- **Leading words and positive phrasing.** Anchor behavior with a pretrained concept; state the target behavior instead of prohibitions; explain why so the agent generalizes.
+- **Prune.** One source of truth; don't cache what the environment answers; delete no-op sentences whole; remove stale sediment.
 
-For the skill writing guide (anatomy, progressive disclosure, writing patterns, style), see [Detailed Workflow](references/detailed-workflow.md#skill-writing-guide).
+Guide: [Detailed Workflow](references/detailed-workflow.md#skill-writing-guide).
 
-### Test Cases
+4. **Test cases:** draft 2–3 realistic prompts, share with the user, save to `evals/evals.json`; draft assertions while runs run (schema in [schemas.md](references/schemas.md)).
 
-Come up with 2-3 realistic test prompts, share with the user, save to `evals/evals.json`. Don't write assertions yet — draft those while runs are in progress. See `references/schemas.md` for the full schema.
+## Running and Evaluating
 
----
+One continuous sequence; do not stop partway. Do NOT use `/skill-test` or another testing skill. Put results in `<skill-name>-workspace/iteration-<N>/eval-<ID>/` (with `with_skill/` and baseline `without_skill/` or old-skill snapshot), plus `eval_metadata.json`.
 
-## Running and evaluating test cases
+1. Spawn all runs (with-skill AND baseline) in the same turn. While they run, draft assertions (objectively verifiable, descriptive names) in `evals/evals.json` and `eval_metadata.json`.
+2. As runs finish, capture `total_tokens`/`duration_ms` to `timing.json` immediately.
+3. Grade using `agents/grader.md` → `grading.json` (`text`/`passed`/`evidence`); aggregate with `python -m scripts.aggregate_benchmark <workspace>/iteration-N --skill-name <name>`; run analyst pass ([analyzer.md](agents/analyzer.md)); launch viewer: `python <create-skill-path>/eval-viewer/generate_review.py <workspace>/iteration-N --skill-name "my-skill" --benchmark <workspace>/iteration-N/benchmark.json` (Cowork/headless: add `--static <output_path>`).
+4. Read user feedback from `feedback.json` after review; kill viewer when done.
 
-One continuous sequence — don't stop partway. Do NOT use `/skill-test` or any other testing skill.
+Full details: [Detailed Workflow](references/detailed-workflow.md#running-and-evaluating-test-cases--full-details).
 
-Put results in `<skill-name>-workspace/` (sibling to skill directory). Organize by iteration (`iteration-1/`, etc.) and test case (`eval-0/`, etc.).
+## Improving
 
-1. **Spawn all runs** (with-skill AND baseline) in the same turn. Baseline = no skill (new) or old skill snapshot (improving). Write `eval_metadata.json` per test case.
-2. **While runs run, draft assertions** — objectively verifiable, descriptive names. Update `evals/evals.json` and `eval_metadata.json`.
-3. **Capture timing data** as runs complete — save `total_tokens`/`duration_ms` to `timing.json` immediately (only available from task notification).
-4. **Grade, aggregate, launch viewer:**
-   - Grade using `agents/grader.md`; save `grading.json` (fields: `text`/`passed`/`evidence`)
-   - Aggregate: `python -m scripts.aggregate_benchmark <workspace>/iteration-N --skill-name <name>`
-   - Analyst pass: see `agents/analyzer.md`
-   - Launch viewer: `python <create-skill-path>/eval-viewer/generate_review.py <workspace>/iteration-N --skill-name "my-skill" --benchmark <workspace>/iteration-N/benchmark.json`
-   - Cowork/headless: add `--static <output_path>`
-5. **Read feedback** from `feedback.json` after user review. Kill viewer when done.
-
-Full details: [Detailed Workflow](references/detailed-workflow.md#running-and-evaluating-test-cases--full-details)
-
----
-
-## Improving the skill
-
-Key principles:
-
-- **Generalize from feedback** — don't overfit to test examples
-- **Keep the prompt lean** — remove what isn't pulling its weight
-- **Explain the why** — prefer reasoning over rigid MUSTs/NEVERs
-- **Bundle repeated work** — if subagents all write the same helper script, put it in `scripts/`
-
-### Iteration loop
-
-1. Apply improvements → 2. Rerun tests into `iteration-<N+1>/` with baselines → 3. Launch reviewer with `--previous-workspace` → 4. Wait for user → 5. Read feedback, repeat. Stop when: user is happy, feedback is all empty, or no meaningful progress.
-
-Full guidance: [Detailed Workflow](references/detailed-workflow.md#improving-the-skill--detailed-guidance)
-
----
-
-## Advanced: Blind comparison
-
-For rigorous A/B comparison between skill versions, read `agents/comparator.md` and `agents/analyzer.md`. Optional, requires subagents.
-
----
+- Generalize from feedback; keep the skill lean; explain why instead of rigid MUSTs/NEVERs; bundle repeated subagent work into `scripts/`.
+- Iterate: apply improvements → rerun into `iteration-<N+1>/` with baselines → reviewer with `--previous-workspace` → read feedback → repeat. Stop when the user is happy, feedback is empty, or progress stalls.
+- **Blind comparison:** for rigorous A/B comparison of skill versions, read [comparator.md](agents/comparator.md) and [analyzer.md](agents/analyzer.md); optional, requires subagents.
 
 ## Description Optimization
 
-After creating or improving a skill, offer to optimize the description:
+1. Generate 20 trigger eval queries — 8–10 should-trigger, 8–10 near-miss should-not-trigger; realistic and specific.
+2. Review with the user using `assets/eval_review.html`.
+3. Run `python -m scripts.run_loop --eval-set <path> --skill-path <path> --model <model-id> --max-iterations 5 --verbose`.
+4. Apply `best_description` to `SKILL.md` frontmatter.
 
-1. **Generate 20 trigger eval queries** — 8-10 should-trigger, 8-10 near-miss should-not-trigger. Must be realistic and specific.
-2. **Review with user** using `assets/eval_review.html` template.
-3. **Run optimization**: `python -m scripts.run_loop --eval-set <path> --skill-path <path> --model <model-id> --max-iterations 5 --verbose`
-4. **Apply result** — update SKILL.md frontmatter with `best_description`.
+Details: [Detailed Workflow](references/detailed-workflow.md#description-optimization--full-details).
 
-Full details: [Detailed Workflow](references/detailed-workflow.md#description-optimization--full-details)
+## Platform Differences
 
----
+- **Claude.ai:** no subagents—run tests inline, skip baselines/benchmarking/description optimization, present conversationally.
+- **Cowork:** subagents work; use `--static` for viewer; generate viewer BEFORE self-evaluating; feedback downloads as `feedback.json`.
+- **Updating existing skills:** preserve original name; copy to `/tmp/` first if the installed path is read-only.
 
-## Platform differences
+Details: [Detailed Workflow](references/detailed-workflow.md#platform-specific-instructions).
 
-- **Claude.ai**: No subagents — run tests inline, skip baselines and benchmarking, skip description optimization, present results in conversation.
-- **Cowork**: Subagents work. Use `--static` for viewer. Always generate viewer BEFORE self-evaluating. Feedback downloads as `feedback.json`.
-- **Updating existing skills**: Preserve original name. Copy to `/tmp/` before editing if installed path is read-only.
+## Reference Files
 
-Full details: [Detailed Workflow](references/detailed-workflow.md#platform-specific-instructions)
+- `agents/grader.md`, `agents/comparator.md`, `agents/analyzer.md` — subagent instructions
+- `references/schemas.md` — JSON schemas (evals, grading, benchmark)
+- `references/detailed-workflow.md` — expanded stage instructions
+- `references/writing-for-agents.md` — writing documents agents consume
+- `references/skill-mechanics.md` — invocation choice, splitting, routers
 
----
+**Package and present** (only if `present_files` tool available): `python -m scripts.package_skill <path/to/skill-folder>`.
 
-## Reference files
-
-- `agents/grader.md` / `agents/comparator.md` / `agents/analyzer.md` — Subagent instructions
-- `references/schemas.md` — JSON schemas (evals, grading, benchmark, etc.)
-- `references/detailed-workflow.md` — Expanded instructions for each stage
-- `references/writing-for-agents.md` — Writing documents agents consume
-- `references/skill-mechanics.md` — Invocation choice, splitting, router skills
-
-### Package and Present (only if `present_files` tool available)
-
-```bash
-python -m scripts.package_skill <path/to/skill-folder>
-```
-
----
-
-Remember: Create evals JSON and run `eval-viewer/generate_review.py` so the human can review test cases — don't skip this step.
-
-Good luck!
+Remember: create evals JSON and run `eval-viewer/generate_review.py` so the human can review test cases—don't skip this step.

@@ -65,7 +65,7 @@ Outdated (1):
   coauthoring    — remote version differs (installed 2026/04/01)
 
 Up to date (4):
-  diagnose, code-review, tdd, improve-architecture
+  diagnose, code-review, health-check, improve-architecture
 
 Untracked (1):
   prototype      — name match, inferred source (no lock/symlink)

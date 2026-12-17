@@ -1,44 +1,42 @@
 ---
 name: wizard
-description: Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI values, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Only invoke when the agent cannot perform the step itself.
+description: Generate an interactive bash wizard for human-only steps—provisioning, credentials, CI values, third-party dashboards, or a one-off migration/cutover. Use when the agent cannot perform the step itself.
 ---
 
 # Wizard
 
-A **wizard** is a bash script that walks a human, step by step, through a manual procedure that's tedious to do by hand and tedious to re-explain to an AI every time. It opens each URL, says exactly what to click and copy, captures the values, writes them where they belong (`.env`, CI values), confirms at every stage, and shows how many stages are left. It might configure third-party services, run a one-off migration, or move the project from one state to another.
+A **wizard** is a bash script that walks a human through a manual procedure: opens each URL, says exactly what to click/copy, captures values, writes them to `.env` or CI values, confirms at each stage, and shows progress. Use only for steps the human genuinely must perform.
 
-The delightful UX is already solved by [template.sh](template.sh): stage-by-stage progress, confirmation gates, cross-platform URL opening (including WSL), hidden input entry, idempotent `.env` upserts, CI value writes (`set_ci_credential`/`set_ci_variable`), and a closing summary. **Your job is only to scope the procedure and author its stages.** The library above the `STAGES` marker is identical in every wizard; that consistency is the point: never hand-edit it.
+The UX is solved by [template.sh](template.sh): stage progress, confirmation gates, cross-platform URL opening (WSL included), hidden input, idempotent `.env` upserts, CI value helpers (`set_ci_credential`/`set_ci_variable`), and a closing summary. **Your job is only to scope the procedure and author its stages.** Never hand-edit the library above the `STAGES` marker.
 
-A wizard is ephemeral by default: built for one run, saved to a scratch or `scripts/` path, deleted when the job's done. Commit it only when the user wants a repeatable setup path that should live in the repo.
+A wizard is ephemeral by default: saved to a scratch or `scripts/` path and deleted after use. Commit it only when the user wants a repeatable setup path in the repo.
 
 ## Process
 
-### 1. Scope the procedure
+### 1. Scope the Procedure
 
-Work out every manual step the human must take and every value that gets captured along the way. Read the repo first, don't ask cold:
+Work out every manual step and captured value. Read the repo first, don't ask cold:
+- Setup: `.env`, `.env.example`, `.env.*`, `README`, `docker-compose*`, framework config, `.github/workflows/*` (every external CI value the wizard must produce).
+- Migration/transition: current state, target state, irreversible actions between.
 
-- For setup: `.env`, `.env.example`, `.env.*`, `README`, `docker-compose*`, framework config, and `.github/workflows/*` (every external value reference in CI is a value the wizard must produce).
-- For a migration or transition: the current state, the target state, and the irreversible actions between them.
+Show the ordered stages and values each produces; let the user add, drop, or reorder.
 
-Then show the user the ordered list of stages and the values each produces, and confirm: they may add, drop, or reorder.
+**Done when:** every stage is ordered and each captured value has (a) where the human gets it, (b) where it is written (`.env`, CI value, both, or nowhere—some stages are pure actions), and (c) whether it is sensitive (hidden entry) or public.
 
-**Done when:** every stage is named in order, and for each captured value you know (a) where the human gets it, (b) where it's written (`.env`, a CI value, both, or nowhere; some stages are pure actions), and (c) whether it's sensitive (hidden entry) or public.
+### 2. Map Each Stage's Journey
 
-### 2. Map each stage's journey
-
-For each stage, write the precise path a human follows: which URL to open, what to do there, where a value is shown, which variable it fills: e.g. "Dashboard → Developers → credentials page → Reveal test value → copy". Where you don't actually know the current UI or the exact command, say so and ask the user or check the docs: never invent steps that may not exist.
+Write the precise human path: URL to open, what to do, where the value shows, which variable it fills (e.g. "Dashboard → Developers → credentials page → Reveal test value → copy"). If you don't know the current UI or exact command, say so and ask the user or check docs; never invent steps.
 
 **Done when:** every stage traces to concrete instructions a stranger could follow.
 
-### 3. Author the wizard
+### 3. Author the Wizard
 
-Copy `template.sh` to the target path. Replace the example stage with one `stage` per step, in dependency order. Use the library helpers: `stage`, `say`/`step`, `open_url`, `ask`/`ask_hidden`, `write_env`, `set_ci_credential`/`set_ci_variable`, `pause`/`confirm`. Set `TOTAL_STAGES` to the number of stages you wrote.
+Copy `template.sh` to the target path; replace the example with one `stage` per step in dependency order. Use helpers `stage`, `say`/`step`, `open_url`, `ask`/`ask_hidden`, `write_env`, `set_ci_credential`/`set_ci_variable`, `pause`/`confirm`; set `TOTAL_STAGES` to the stage count.
 
-Hold the bar the template sets: open the URL before asking for its value, use `ask_hidden` for anything sensitive, `write_env` every persisted value, `set_ci_credential` only for values CI actually needs, and `confirm` before any irreversible action. Each `stage` clears the screen so only the current step is visible: keep a stage to one focused task so nothing the human needs scrolls away. Don't touch the library above the marker.
+Hold the template bar: open the URL before asking for its value; use `ask_hidden` for sensitive values; `write_env` every persisted value; `set_ci_credential` only values CI needs; `confirm` before irreversible actions. Keep each stage to one focused task (screens clear between stages); don't touch the library.
 
-### 4. Verify and hand off
+### 4. Verify and Hand Off
 
-- `bash -n <script>`; run `shellcheck` if available.
-- `chmod +x <script>`.
-- Don't run it end-to-end yourself: it opens browsers and blocks on human input. Trace it statically instead: every value from step 1 is captured and lands where step 1 said, and every `set_ci_credential` name exactly matches a CI value reference.
-- Tell the user how to run it. If it's a repeatable setup path, commit it and link it from the README so the next person runs the script instead of asking an AI.
+- `bash -n <script>`; `shellcheck` if available; `chmod +x <script>`.
+- Don't run it end-to-end (opens browsers, blocks on human input). Trace statically: every value from step 1 is captured and lands where stated; every `set_ci_credential` name matches a CI value reference.
+- Tell the user how to run it; if repeatable, commit and link from README so people run the script instead of asking an AI.
