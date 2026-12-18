@@ -36,11 +36,13 @@ Task tool (general-purpose):
 ## Full Workflow Chain
 
 ```
-brainstorming → writing-plans → executing-plans → finish-work
+brainstorming → grill-me → writing-spec → writing-plans → implement → finish-work
 ```
 
-1. **Brainstorming** produces a spec
-2. **Writing Plans** turns spec into bite-sized tasks
-3. **Executing Plans** implements the tasks
-4. **Finishing Branch** integrates the work
+1. **Brainstorming** explores the idea and lays out approaches
+2. **Grill Me** resolves open decisions in frontier rounds
+3. **Writing Spec** turns settled decisions into a spec/PRD
+4. **Writing Plans** turns spec into bite-sized tasks
+5. **Implement** executes the tasks
+6. **Finishing Branch** integrates the work
 ```

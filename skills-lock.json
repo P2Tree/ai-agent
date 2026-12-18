@@ -24,12 +24,6 @@
       "sourceType": "github",
       "skillPath": "skills/misc/find-skills/SKILL.md",
       "computedHash": "4ddb7a1de9f542190026ae85466474d6b98a659201ce7f468d7134fc962c1c93"
-    },
-    "writing-prd": {
-      "source": "p2tree/ai-agent",
-      "sourceType": "github",
-      "skillPath": "skills/workflow/writing-prd/SKILL.md",
-      "computedHash": "229af837b76616c50d671faa37f434a59080aa73c37fc9db591a8d29e4a9da9e"
     }
   }
 }

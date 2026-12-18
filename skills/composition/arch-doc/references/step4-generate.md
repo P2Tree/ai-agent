@@ -1,6 +1,6 @@
 # Step 4: Generate the architecture design document
 
-严格按照 template.md 的章节顺序和格式生成文档。
+严格按照 [step3-template.md](step3-template.md) 的章节顺序和格式生成文档。
 
 ## 必选章节
 
@@ -39,7 +39,7 @@
 - **表格优先**：设计目标、寄存器、内存层次、依赖项、CLI 参数、环境变量、错误码等，一律用 Markdown 表格。同类系统对比用对比表格，不要只用文字描述。
 - **标注源文件路径**：在模块标题后标注关键源文件，如 `### 4.1 BirenSimulator（simulator.h/cpp）`。
 - **数据流用流程图**：ASCII 流程图展示输入→处理→输出的完整路径，分支用缩进或平行箭头。
-- **痛点用三段式**：Observation / Root Cause / Mitigation，参考 template.md 1.3 节格式。
+- **痛点用三段式**：Observation / Root Cause / Mitigation，参考 [step3-template.md](step3-template.md) 1.3 节格式。
 - **不写空话**：每个章节必须有实质内容。如果某个章节暂时无法填充，写"待补充"而不是用空话填充。性能/精度目标填实际数值，不得留空占位符。
 - **中文撰写**：技术术语保留英文原文，说明文字用中文。
 - **修订历史**：文档开头包含 Revision History 表格，记录每次变更。

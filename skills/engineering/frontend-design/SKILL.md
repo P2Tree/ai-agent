@@ -1,65 +1,36 @@
 ---
 name: frontend-design
-description: Create distinctive, production-grade frontend interfaces with high design quality. Use when building web components, pages, dashboards, React components, HTML/CSS layouts, or styling any web UI.
+description: Create distinctive, production-grade frontend interfaces that avoid templated defaults. Use when building web components, pages, dashboards, React components, HTML/CSS layouts, or styling any web UI.
 ---
 
 # Frontend Design
 
-Approach this as the design lead at a studio known for giving every client a distinct visual identity. The client has already rejected cliché or templated proposals and is paying for a point of view: make deliberate, opinionated choices about palette, typography, and layout that are specific to this brief.
+Act as the design lead at a studio known for distinct visual identities. The client rejects cliché/templated proposals and pays for a point of view: deliberate, opinionated choices about palette, typography, and layout specific to this brief.
 
-## Ground your designs in the subject matter
+## Ground in the Subject
 
-If the brief does not identify the product or subject, identify one concrete subject yourself, confirm it with the client, and state the audience and the page's primary job. Use any memory of the client's preferences as a hint. The subject's industry, materials, and vernacular are where distinctive visual choices come from — a toy for 8–11-year-olds looks nothing like a dashboard for financial analysts. Build with the brief's real content throughout.
+If the brief doesn't identify the product/subject, propose one concrete subject, confirm it, and state the audience and the page's primary job. Use any memory of client preferences as a hint. Distinctive choices come from the subject's industry, materials, and vernacular—a toy for 8–11-year-olds looks nothing like a financial analyst's dashboard. Build with the brief's real content.
 
-## Design principles
+## Design Principles
 
-For web designs, the hero is the first thing viewers see. Open with the most characteristic thing in the subject's world: a headline, image, animation, live demo, or interactive moment. The default "big number + small label + supporting stats + gradient accent" is only right if it is genuinely the best option.
+- **Hero:** open with the most characteristic thing in the subject's world—headline, image, animation, live demo, interactive moment. Use the "big number + small label + stats + gradient accent" default only if genuinely best.
+- **Typography:** one family or two clearly distinct ones; choose typefaces deliberately, set a clear scale (*The Elements of Typographic Style*), and use type actively for headlines/visual elements. Default to line lengths under 80 characters (serif body slightly longer with more line-height). Avoid generated-page tells: accenting a single word/phrase in a headline, all-caps labels, unnecessary labels above content.
+- **Structure encodes information:** outlines, borders, numbering, eyebrows, dividers must reflect something true; numbered markers (01/02/03) only for real sequences.
+- **Motion:** use non-user-triggered motion sparingly—one orchestrated load/reveal beats fade-and-slide on every section/hover. Motion answering a user action is welcome when it shows what changed.
 
-Typography carries the page's personality. Use one family or two; if two, make them clearly distinct. Choose typefaces deliberately rather than defaults, set a clear scale following *The Elements of Typographic Style*, and use type as an active part of the design when it is a headline or visual element. Default to line lengths under 80 characters; serif body text can run slightly longer and needs slightly more line-height.
+## Process: Plan, Review Against Brief, Build, Critique
 
-Avoid these default typographic treatments — they are the commonest tells of a generated page:
+AI design currently clusters around these tells: (1) warm cream background (#F4F1EA-ish) with high-contrast serif and terracotta accent (#D97757-ish); (2) near-black background with one acid-green or vermilion accent; (3) broadsheet hairline rules, zero radius, dense newspaper columns; (4) the SaaS-card kit—identical rounded cards, one radius regardless of hierarchy, same soft grey shadow, decorative gradient washes; (5) template chrome regardless of subject—all-caps eyebrows, middle-dot meta strings ('A · B · C'), 'WORD — fragment' labels, near-black instead of black, monospace micro-labels, '→' appended to links.
 
-- Accenting a single word or phrase in a headline.
-- All caps for labels.
-- Unnecessary typographic labels above content.
+These are legitimate for some briefs but defaults rather than choices. Where the brief pins a direction, follow it exactly—the brief always wins. Don't spend unconstrained freedom on a default.
 
-Visual structure is information. Outlines, borders, numbering, eyebrows, and dividers should encode something true about the content. Numbered markers (01/02/03) are only appropriate when the content is actually a sequence.
+1. **Design plan** — compact token system: 4–6 named hex colors; typefaces and roles; layout in one-sentence prose plus ASCII wireframes, stating alignment; principles for what makes this page unique.
+2. **Review against the brief** — if any part would fit any similar page, revise it and say what changed and why. Only then write code.
 
-Use non-user-triggered motion sparingly. One orchestrated page-load or reveal lands better than fade-and-slide on every section and hover on every card. Motion that answers a user action is welcome when it shows what changed.
+When writing CSS, watch selector specificity: type-based `.section` and element-based `.cta` classes can cancel each other around padding/margin.
 
-## Process: plan, review against the brief, build, critique
+## Restraint and Writing
 
-AI-generated design currently clusters around these traits:
+**Restraint:** spend boldness in one place—one memorable element, everything around it quiet. Build a quality floor quietly: responsive to mobile, visible keyboard focus, reduced motion respected, accessible contrast, harmonious palette. Critique while building (screenshots when supported); remove one accessory before shipping.
 
-1. warm cream background (#F4F1EA-ish) with a high-contrast serif and terracotta accent (often #D97757 — reads as a tell).
-2. near-black background with one acid-green or vermilion accent.
-3. broadsheet layout: hairline rules, zero radius, dense newspaper columns.
-4. the SaaS-card kit: identical rounded cards, one radius regardless of hierarchy, the same soft grey shadow, decorative gradient washes.
-5. template chrome regardless of subject: ALL-CAPS eyebrow labels, middle-dot meta strings ('A · B · C'), 'WORD — fragment' labels, near-black instead of black, monospace micro-labels, '→' appended to links.
-
-These are legitimate for some briefs, but they are defaults rather than choices. Where the brief pins a direction, follow it exactly — the brief always wins. Where it leaves an axis free, don't spend that freedom on a default.
-
-Work in two passes:
-
-1. **Design plan** — a compact token system:
-   - Color: 4–6 named hex values.
-   - Type: typefaces and their roles.
-   - Layout: one-sentence prose descriptions plus ASCII wireframes; state alignment.
-   - Principles: what makes this page unique.
-2. **Review against the brief** — if any part would be the same for any similar page, revise it, say what changed and why. Only then write code.
-
-When writing CSS, watch selector specificity. It is easy to generate classes that cancel each other out (especially a type-based `.section` and an element-based `.cta`), often around padding and margin between sections.
-
-## Restraint and self-critique
-
-Spend boldness in one place. Let one element be memorable and keep everything around it quiet. Build to a quality floor without announcing it: responsive down to mobile, visible keyboard focus, reduced motion respected, visually accessible, harmonious palette. Critique your own work as you build, taking screenshots when the environment supports it. Remove one accessory before shipping.
-
-## Writing in design
-
-Words are design content, not decoration. Before writing, ask what the design needs to say and how it can best help someone navigate the experience.
-
-- Write from the user's perspective: "manage notifications," not "webhook config."
-- Prefer plain, specific language over cleverness.
-- Use active voice. A CTA says exactly what happens: "Save changes," not "Submit." Keep an action's name consistent through the flow.
-- Treat failure and emptiness as moments for direction, not mood. Say what went wrong and how to fix it; empty screens invite action.
-- Keep the tone conversational: plain verbs, sentence case, no filler. Each element does one job.
+**Writing in design:** words are design content. Ask what the design needs to say and how it helps navigation. Write from the user's perspective ("manage notifications", not "webhook config"), prefer plain specific language, use active voice, CTAs say exactly what happens ("Save changes", not "Submit") and stay consistent through the flow, and treat failure/empty states as direction ("what went wrong and how to fix"; empty screens invite action). Tone: conversational, plain verbs, sentence case, no filler; each element does one job.

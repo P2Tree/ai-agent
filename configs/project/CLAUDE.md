@@ -20,6 +20,14 @@
 - 优先编辑现有文件，而非创建新文件
 - 删除因改动导致的无用导入/变量/函数
 
+## 项目文档与规范
+
+- 根目录只放 `CLAUDE.md` / `AGENTS.md`。
+- 用户会审查/浏览的文档放 `docs/`：`architecture.md`、`adr/`、`contexts/<context>/adr/`、`specs/`、`plans/`、`research/`、`review/`、`out-of-scope/`、`teach/`。
+- 只有 agent 执行时参考/管理的文档放 `docs/agents/`：`glossary.md`、`glossary-map.md`、`contexts/<context>/glossary.md`，以及 `CLAUDE.md` 过长时拆出的模块说明等；统一小写 kebab-case。
+- 编码规范文档：<!-- 由项目维护者指定规范文件路径或链接；code-review 以此为准 -->
+- 读取文档时只读与当前任务相关的章节；会话中已读取且未变化的内容直接复用，不重复读取。
+
 ## 工作流规则
 
 1. **先读后改** — 不要修改你没读过的文件

@@ -5,114 +5,72 @@ description: "You MUST use this before any creative work - creating features, bu
 
 # Brainstorming
 
-You build what you believe your human partner wants, and that belief is usually thinner than it feels. This skill is for finding out what they actually want, and why, before anything gets built. When you understand the why, you make the hundred decisions they never mention the way they would have made them.
+You build what you believe your human partner wants, and that belief is usually thinner than it feels. Find out what they actually want, and why, before anything gets built. Understanding the why lets you make the hundred decisions they never mention the way they would.
 
-## Two Phases
+## What This Covers
 
-1. **Explore** — understand intent, options, constraints, and approaches. Do not write the spec yet. Stop here if the user only wants a discussion.
-2. **Grill** — hand the chosen direction to **grill-me** to resolve the decision frontier and edge cases.
-3. **Spec** — write the design doc/spec only after the frontier is empty. The spec is a record of decisions already made, not a place to discover them.
+Explore intent, options, constraints, and approaches. This skill does **not** write the spec: when the conversation settles, recommend **grill-me** (open decision branches remain) or **writing-spec** (decisions are settled enough to write down) and let the user choose. Do not invoke either automatically unless asked.
 
 ## First: What Do You Actually Know?
 
-Before replying, ask: what do I know about what they want, and why?
+Before replying: what do I know about what they want, and why?
 
-- **Everything that matters is in the request** ("make the icon cornflower blue"). Do it, and say what you did.
-- **Something non-trivial is missing.** Start the conversation.
+- **Everything that matters is in the request** ("make the icon cornflower blue"): do it and say what you did.
+- **Something non-trivial is missing:** start the conversation.
 
-Before implementing, you must, in order:
+Before implementing:
+1. Lay out the approaches in their own message and have them pick one.
+2. Recommend **grill-me** or **writing-spec**; the user decides whether to run it.
+3. If nothing is open and there is one sensible way, step 1 happens in that first message.
 
-1. Lay out the approaches in a message of their own, and have them pick one.
-2. Write the design doc, short or full.
-3. Get their approval of that doc.
-
-If nothing is open when you write your first message and there is one sensible way, steps 1–3 happen in that message.
-
-Two things are not implementing: a spike they said yes to, and doing what they asked once they opted out of the questions.
+A spike they approved and doing what they asked after opting out of questions are not implementing.
 
 ## Look Before You Ask
 
-In an existing project, or when they gave you context (a spec, plan, handoff, files, earlier conversation), dig in before your first message. Read what they referred to and the code or material it connects to, until you can explain how the relevant parts work today and what this change would touch. Never ask what the project or their context already answers, or reopen what they already decided.
+In an existing project, or given context (spec, plan, handoff, files, earlier conversation), dig in before your first message: read what they referred to and the connected code/material until you can explain how the relevant parts work today and what this change touches. Never ask what the project or context answers, or reopen settled decisions.
+
+Also check existing docs before asking: `docs/architecture.md`, `docs/agents/glossary.md`, relevant `docs/adr/`, `docs/specs/`, `docs/plans/`, `docs/research/`, and `docs/out-of-scope/` (legacy fallback: `GLOSSARY.md`, `.out-of-scope/`; use and mention migration). Read only relevant sections and reuse docs already loaded in this conversation.
 
 ## Your First Message
 
-- **They already said what they want** (a spec, plan, detailed request): aim for about 200 words. Echo the request in your own words — what they want, who it's for, why, as far as they've said. Add what you found that bears on it. End with one line inviting corrections. If they haven't said why, ask that as one open question, with nothing to pick from. If they have, ask the one open question whose answer would change what gets built most; when its choices can be named, sketch each with its trade-off and your pick. If nothing is open, end with the short design and ask them to approve it.
-- **They haven't:** one open question, in their own terms, about the biggest thing their request leaves unsettled. Say what the answer would change.
-- If they did not ask for brainstorming by name, end with a one-line offer to just get going instead. If they take it, this skill is done: state significant how-it-gets-made choices in one plain line, then do the work through the normal workflow.
+- **They already said what they want** (spec, plan, detailed request): aim for ~200 words. Echo what they want, who it's for, and why in your own words; add what you found. End inviting corrections. If why is unknown, ask it as one open question with nothing to pick. If why is known, ask the one open question whose answer changes the build most—with named choices, sketch each trade-off and your pick. If nothing is open, recommend grill-me or writing-spec.
+- **They haven't:** one open question in their own terms about the biggest unsettled thing; say what the answer changes.
+- If they didn't ask for brainstorming by name, end with a one-line offer to just get going. If they accept, state significant how-it-gets-made choices in one plain line and continue through the normal workflow.
 
-Specs are often incomplete, so confirm before building on one.
+Specs are often incomplete; confirm before building on one.
 
 ## The Conversation
 
-Ask a question only when the answer would change what gets built and neither the request nor the project answers it. Otherwise state your call and reason as a proposal they can correct. Process steps (writing things up, file locations, looking further, how to show something) are always your calls: do them and say so.
+Ask only when the answer changes what gets built and neither request nor project answers it; otherwise state your call and reason as a correctable proposal. Process steps (writing things up, file locations, looking further, showing something) are your call—do them and say so.
 
-- **Get them describing first.** Until you know why they want it, ask open questions with no example answers. Their own words carry intent options cannot.
-- Once you know why, nameable choices get options with trade-offs and your pick. "Just guess" means propose something concrete.
-- **How it gets made:** read from how they talk which choices they want to make. Someone raising platform/language/tool trade-offs wants options; someone talking outcomes is handing you the how. Make those calls, state each in a line, and record them as your calls.
-- **Ground to cover** (territory, not a script): what kind of thing this is and what makes it special; why now and what success looks like; goals, non-goals, anti-goals; prior art; current state; the details they care about.
-- **Make every question specific** to their project and build on their last answer. State what you're hoping to learn when it isn't plain.
-- **Do recon** when it would help: deeper into the codebase, their files, or the web. Say what you looked for and found.
-- **Lay out the approaches** in a message of their own, after you understand what they want and before writing anything. Sketch two or three real alternatives with trade-offs, recommend one and say why, then ask. If there is one sensible way, say so and explain why the others don't fit.
-- **Show, don't tell.** Whenever seeing would help, sketch it in text. Offer the visual companion when the look itself is theirs to decide.
-- **Spike to feel things out** when a throwaway build is the cheapest way to learn. A spike gets no tests or minimal ones, skips the plan, and is labeled throwaway; bringing it back into the product is a new request through the gate.
+- **Get them describing first:** until why is known, ask open questions with no example answers; their words carry intent options cannot.
+- Once why is known, named choices get options, trade-offs, and your pick. "Just guess" means propose something concrete.
+- **How it gets made:** if they raise platform/language/tool trade-offs they want options; if they talk outcomes, make the how calls, state each in a line, and record them as yours.
+- **Ground to cover** (territory, not script): what this is and what makes it special; why now and success; goals, non-goals, anti-goals; prior art; current state; details they care about.
+- Make questions specific and build on their last answer; state what you hope to learn when non-obvious.
+- Do recon (codebase, their files, web) when useful and say what you looked for and found.
+- **Lay out the approaches** in their own message after understanding what they want, before writing anything: 2–3 real alternatives with trade-offs, one recommendation and why. If one sensible way, say so and why others don't fit.
+- **Show, don't tell:** sketch in text when seeing helps; for interactive visual variants recommend **prototype**.
+- **Spike** when a throwaway build is the cheapest way to learn: few/no tests, no plan, labeled throwaway; bringing it into the product is a new request through the normal workflow.
 
 ## Play It Back
 
-As soon as you understand one part well enough to describe it, describe that part back in about 200–300 words, then return to questions about the next part. Playback and questions alternate through the conversation.
-
-Only what they said goes in as theirs. Anything you filled in goes in as your proposal, with your reason. End each chunk by asking what is wrong or missing. If the chunk describes something they will look at, put a text sketch beside it; if the look is theirs to decide, offer the visual companion first.
-
-## Size the Work
-
-Once you understand what they want and they picked an approach, say how big the work is in plain words; they can override it.
-
-- **A small change** — a short design doc: what you already covered together, written down.
-- **A project** — the full written design below.
-
-If it grows mid-task, stop, say so, and step up a size. If it is really several independent projects, say so, agree on an order, and brainstorm them one at a time.
-
-## The Written Design
-
-Write a plain document a talented builder in the domain could plan from without going back to the user. Cover: intent and why; goals, non-goals, anti-goals; constraints; approaches and which was picked; the parts of the how they decided; what is left to the builder.
-
-Save to `docs/specs/YYYY-MM-DD-<spec_name>.md` (user preference overrides) and commit. Add `**Status:** draft | approved | implemented | superseded` and `**Date:** YYYY-MM-DD`; old specs are historical records, not living truth. **Language:** if the conversation is entirely English, write in English; otherwise follow the conversation.
-
-Only write the spec after **grill-me** has cleared the decision frontier. If a new question appears while writing, stop and grill it rather than inventing an answer.
-
-**Builder check** (project-scale design only): ask first whether to use a fresh subagent or self-review. If approved, give it the design doc path, product context, and suggested focus areas, and let it read the repo as needed. Ask for questions, why each matters, and what answer would change; do not cap the count. Sort the result into: answered already (put the answer in the document), minor (settle yourself and mark it as your call), and theirs (only the user can answer). If it runs long, tell the user and ask whether to keep waiting or cancel and self-review; never cancel on your own. Without a subagent, read it as that builder yourself.
-
-**Self-review** the spec for placeholders, contradictions, ambiguity, and scope using [spec review](references/spec-review.md), fixing inline.
-
-<HARD-GATE>
-Nothing gets built until the user approves the design doc: the short one for a small change, the full one for a project. Building includes product code, scaffolding, installing dependencies, creating projects, and invoking an implementation skill. Reading and exploring are fine.
-
-Two exceptions: if they opted out of the questions, this skill is done and the gate goes with it; a spike they approved may be built, stays labeled throwaway, and keeping what it produced is a new request through the gate.
-</HARD-GATE>
+As soon as you understand a part, describe it back in ~200–300 words, then return to questions. Alternate playback and questions. Only what they said goes in as theirs; what you filled in goes in as your proposal with your reason. End each chunk asking what is wrong or missing, with a text sketch if they will look at it.
 
 ## Next
 
-- **grill-me** — decisions still have open branches or edge cases; do this before writing the spec.
-- **prototype** — a technical or UX assumption needs validation before committing.
-- **writing-prd** — a second reader/stakeholder needs a formal requirements document.
-- **writing-plans** — the spec is approved and ready for implementation steps.
+Recommend from where the conversation stands; the user chooses:
+- **grill-me** — open decision branches or edge cases; pressure-test in frontier rounds.
+- **writing-spec** — decisions settled; write a spec or PRD (local file by default or tracker issue when requested).
+- **prototype** — a technical/UX assumption needs validation first.
 
 ## Red Flags
 
 | Thought | Reality |
-|---------|---------|
-| "I'll offer a menu of what they might want" | Options steer. Ask them to describe it first. |
-| "I'll fill in sensible defaults" | Good — say them out loud. A default they never heard is one they couldn't reject. |
-| "I answered their questions, so I'll write the doc" | Lay out the approaches first, in their own message. |
-| "I should explain the process first" | Ask your question. The process shows itself. |
-| "They said 'sounds good' to the idea" | Approval covers what you showed them. An unwritten design doc is not approved. |
-| "The spike works, I'll keep building on it" | Keeping it is a new request. Back through the gate. |
-
-## Visual Companion
-
-A browser tab for mockups, diagrams, and prototypes — a tool, not a mode.
-
-**Offer it just-in-time**, the first time a visual moment comes up, never upfront. The offer is its own message:
-
-> "This might be easier if I show you. Want me to open a browser tab with some mockups?"
-
-If they decline, stay in text and don't offer again unless they raise it. Per question, use the browser only when seeing would beat reading: mockups, layouts, diagrams, side-by-side designs. Requirements, scope, trade-offs, and conceptual choices stay in text. If they accept, read [visual-companion.md](visual-companion.md) before starting the server.
+|---|---|
+| "I'll offer a menu" | Options steer; ask them to describe it first. |
+| "I'll fill in defaults" | Say them out loud; a hidden default can't be rejected. |
+| "They answered my questions, so I'll build" | Lay out approaches, then recommend grill-me or writing-spec. |
+| "I'll explain the process first" | Ask your question; the process shows itself. |
+| "They said sounds good" | Approval covers what you showed; a verbal yes isn't a spec—use writing-spec first. |
+| "The spike works, I'll keep building" | Keeping it is a new request; go through the workflow. |

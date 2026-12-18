@@ -34,11 +34,11 @@ Before adding, keeping, merging, or removing a skill, ask:
 
 ## Examples from this repo
 
-- `tdd` overlapped `diagnose` on bug fixes and `writing-plans`/`executing-plans` on test-first. Its rules were merged into those skills, then it moved to `deprecated/tdd/`.
+- `tdd` overlapped `diagnose` on bug fixes and `writing-plans`/`implement` on test-first. Its rules were merged into those skills, then it moved to `deprecated/tdd/`.
 - `init-agent-environment` generated config files nobody maintained. It was deleted; issue/label logic moved into `triage`, GLOSSARY/ADR conventions into `grill-me`.
 - `pdf`/`docx`/`pptx`/`xlsx` are large, fast-changing official skills. They are no longer bundled; users install them from `anthropics/skills`.
 - `ui-ux-pro-max`, `impeccable`, and `web-design-guidelines` are recommended upstream, not bundled, for the same size/churn reasons.
-- `verification-before-completion` was a rule, not a process. It was folded into `configs/project/CLAUDE.md`, `executing-plans`, and `finish-work`.
+- `verification-before-completion` was a rule, not a process. It was folded into `configs/project/CLAUDE.md`, `implement`, and `finish-work`.
 - `domain-modeling` was a short discipline. It was folded into `grill-me/references/domain-model.md`.
 
 ## Merge procedure
@@ -104,7 +104,7 @@ After any non-trivial change, check:
 
 - Specs and plans are historical decision records: add `Status` and `Date`; do not treat old ones as current truth.
 - README, CLAUDE.md/AGENTS.md, architecture docs, and user guides are living docs: update them when the behavior changes.
-- `GLOSSARY.md` and ADRs are optional and lazily created; do not generate them up front.
+- `docs/agents/glossary.md` and ADRs are optional and lazily created; do not generate them up front.
 
 ## Anti-patterns
 

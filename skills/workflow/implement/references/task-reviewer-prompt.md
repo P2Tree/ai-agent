@@ -63,7 +63,8 @@ Dispatch a subagent:
 
     - Clean separation of concerns; proper error handling; DRY without
       premature abstraction; edge cases handled.
-    - Tests verify real behavior, not mocks; task edge cases covered.
+    - Tests verify real behavior, not mocks; boundary mocks match the real
+      dependency (no mock drift); task edge cases covered.
     - Each file has one clear responsibility; units are independently
       testable; the change did not create or grow files beyond the plan.
 

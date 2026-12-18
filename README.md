@@ -38,9 +38,9 @@ Configs files need to transfer to your system or project path and maintain manua
 
 ## From Skills to Squad
 
-Individual skills are powerful, but the real value comes from combining them into a workflow. A fuzzy idea becomes a shipped feature when *brainstorming* explores it, *grill-me* stress-tests the decisions, *brainstorming* records the spec, then *writing-plans*, *executing-plans*, *code-review*, and *finish-work* take it to a reviewed commit and PR. A bug is triaged with *triage*, investigated with *diagnose*, reviewed, and finished.
+Individual skills are powerful, but the real value comes from combining them into a workflow. A fuzzy idea becomes a shipped feature when *brainstorming* explores it, *grill-me* stress-tests the decisions, *writing-spec* records the spec, then *writing-plans*, *implement*, *code-review*, and *finish-work* take it to a reviewed commit and PR. A bug is triaged with *triage*, investigated with *diagnose*, reviewed, and finished.
 
-Each skill plays a role in your virtual dev team — product manager, architect, debug specialist, reviewer. The [**Skill Playbook**](./docs/skill-playbook.md) maps out 11 common work scenarios (idea → ship, bug fixing, onboarding, refactoring, pre-research, frontend dev, documentation, …), showing exactly which skills to call, in what order, and how they hand off to each other.
+Each skill plays a role in your virtual dev team — product manager, architect, debug specialist, reviewer. The [**Skill Playbook**](./docs/skill-playbook.md) maps out 12 common work scenarios (idea → ship, bug fixing, onboarding, refactoring, pre-research, frontend dev, documentation, …), showing exactly which skills to call, in what order, and how they hand off to each other.
 
 **Read the [Skill Playbook](./docs/skill-playbook.md) →**
 
@@ -61,18 +61,20 @@ Copy these templates to your project root (`CLAUDE.md`) or home directory (`~/.c
 |-------|-------------|
 | [codebase-design](./skills/engineering/codebase-design/SKILL.md) | Shared deep-module reference — interface, depth, seam, adapter, leverage, locality |
 | [diagnose](./skills/engineering/diagnose/SKILL.md) | Debugging cycle: red-capable feedback loop → reproduce + minimise → hypothesize → instrument → fix → clean |
-| [code-review](./skills/engineering/code-review/SKILL.md) | Code review discipline — calibrated confidence, read-only review, spec-as-vision, receiving feedback |
+| [code-review](./skills/engineering/code-review/SKILL.md) | Code review discipline — calibrated confidence, Standards/Spec two-axis review, smell baseline, read-only review, receiving feedback |
 | [improve-architecture](./skills/engineering/improve-architecture/SKILL.md) | Scope-first scan for architectural friction, ranked deep-module candidates |
 | [frontend-design](./skills/engineering/frontend-design/SKILL.md) | Subject-grounded, distinctive frontend design that avoids generated-page defaults |
+| [wizard](./skills/engineering/wizard/SKILL.md) | Interactive bash wizard for human-only setup, credential, dashboard, or migration steps |
 
 ### Productivity
 
 | Skill | Description |
 |-------|-------------|
-| [brainstorming](./skills/productivity/brainstorming/SKILL.md) | Context-first design dialogue — playback, approaches, scaled design doc, builder check |
+| [brainstorming](./skills/productivity/brainstorming/SKILL.md) | Context-first exploration and brainstorming — open questions, approaches, playback; points to grill-me or writing-spec |
 | [prototype](./skills/productivity/prototype/SKILL.md) | Throwaway prototypes that answer a question, kept on a throwaway branch as primary source |
 | [grill-me](./skills/productivity/grill-me/SKILL.md) | Frontier-based rounds of questions to pressure-test your plan or design |
 | [research](./skills/productivity/research/SKILL.md) | Delegate reading to a background agent; capture cited findings in a Markdown file |
+| [teach](./skills/productivity/teach/SKILL.md) | Stateful multi-session teaching workspace — lessons, mission, resources, learning records |
 
 ### Composition
 
@@ -95,12 +97,13 @@ Copy these templates to your project root (`CLAUDE.md`) or home directory (`~/.c
 | Skill | Description |
 |-------|-------------|
 | [writing-plans](./skills/workflow/writing-plans/SKILL.md) | Right-sized tasks with Global Constraints, Review Focus, Interfaces, and execution handoff |
-| [executing-plans](./skills/workflow/executing-plans/SKILL.md) | Ledger-backed execution with rulings, completion contracts, and a final review pass |
+| [implement](./skills/workflow/implement/SKILL.md) | Implement a plan/spec/PRD/issue or stated requirement — auto-infers input, ledger-backed execution, rulings, completion contracts, final review |
 | [finish-work](./skills/workflow/finish-work/SKILL.md) | Verify tests → summarize → commit → optional PR → update the issue |
-| [writing-prd](./skills/workflow/writing-prd/SKILL.md) | Synthesize conversation context into a PRD, choosing test seams first |
+| [writing-spec](./skills/workflow/writing-spec/SKILL.md) | Turn settled decisions into a spec/PRD — local file by default, or tracker PRD/issue when requested |
 | [decomposing-issues](./skills/workflow/decomposing-issues/SKILL.md) | Split PRDs into vertically-sliced, independently grabbable issues |
 | [triage](./skills/workflow/triage/SKILL.md) | Issue and external-PR triage — redundancy checks, verification, briefs, out-of-scope KB |
 | [retro](./skills/workflow/retro/SKILL.md) | Session retrospective on the agent's environment — navigation, checks, standards, tooling |
+| [health-check](./skills/workflow/health-check/SKILL.md) | Audit and repair agent environment — doc/config conflicts, stale paths, context bloat, hallucination risks |
 
 ### Misc
 
@@ -135,28 +138,64 @@ Frontend and design:
 
 See [Optional upstream skills](./docs/external-skills.md) for details. The `manage-skills` skill also offers a "recommended upstream skills" install option.
 
-## Auto-generated Paths
+## Agent-managed Paths
 
-Skills write documents into the target repo following a unified convention. Optional domain and issue-tracker files are created lazily when a skill actually needs them.
+Skills write documents into the target repo following a unified convention. `CLAUDE.md`/`AGENTS.md` are the only agent docs at the repo root. Documents the user reviews or browses live under `docs/`; documents only skills and agents consult live under `docs/agents/`. Names are lowercase kebab-case, and files are created lazily. Skills read legacy paths (`GLOSSARY.md`, `GLOSSARY-MAP.md`, `.out-of-scope/`, teach root-level files) with a migration hint.
 
 ```
 <target-repo>/
-├── GLOSSARY.md                             # Domain glossary
-├── docs/
-│   ├── specs/                              # Design specs
-│   │   └── YYYY-MM-DD-<design_name>.md
-│   ├── plans/                              # Implementation plans
-│   │   └── YYYY-MM-DD-<feature_name>.md
-│   └── adr/                                # Architecture decision records
-│       └── <arch_design_topic_name>.md
+├── CLAUDE.md / AGENTS.md                    # Agent instructions (root exception)
+└── docs/
+    ├── architecture.md                      # User-facing architecture doc (arch-doc default)
+    ├── adr/                                 # Architecture decision records
+    │   └── NNNN-<kebab-case-name>.md
+    ├── contexts/<context>/                  # Optional multi-context ADRs
+    │   └── adr/
+    ├── specs/                               # Design specs
+    │   └── YYYY-MM-DD-<kebab-case-name>.md
+    ├── plans/                               # Implementation plans
+    │   └── YYYY-MM-DD-<kebab-case-name>.md
+    ├── research/                            # Cited research notes
+    │   └── YYYY-MM-DD-<kebab-case-topic>.md
+    ├── review/                              # Code review reports
+    │   └── YYYY-MM-DD-<kebab-case-name>.md
+    ├── out-of-scope/                        # Rejected enhancement knowledge base
+    │   └── <kebab-case-name>.md
+    ├── teach/                               # Optional teaching workspace
+    │   ├── mission.md
+    │   ├── resources.md
+    │   ├── notes.md
+    │   ├── lessons/
+    │   ├── reference/
+    │   ├── learning-records/
+    │   └── assets/
+    └── agents/                              # Agent-only reference docs
+        ├── glossary.md                      # Domain glossary
+        ├── glossary-map.md                  # Optional multi-context index
+        ├── contexts/<context>/glossary.md   # Optional per-context glossaries
+        └── ...                              # Module docs split out of CLAUDE.md when it grows too long
 ```
 
 | Path | Purpose |
 |------------------|---------|
-| `GLOSSARY.md` | Domain vocabulary — keeps skill output consistent with project terminology |
+| `CLAUDE.md` / `AGENTS.md` | Root agent instructions — the only agent docs allowed at the repo root |
+| `docs/architecture.md` | User-facing architecture document, default output of `arch-doc` |
+| `docs/adr/` | Architecture decision records |
+| `docs/contexts/<context>/adr/` | Optional per-context ADRs |
 | `docs/specs/` | Validated design specs before implementation |
 | `docs/plans/` | Step-by-step implementation plans |
-| `docs/adr/` | Architecture decision records |
+| `docs/research/` | Cited research notes |
+| `docs/review/` | Code review reports — full findings saved by default; chat reply is a concise report |
+| `docs/out-of-scope/` | Rejected enhancement knowledge base |
+| `docs/teach/` | Optional multi-session teaching workspace |
+| `docs/agents/glossary.md` | Agent-facing domain vocabulary |
+| `docs/agents/glossary-map.md` | Optional multi-context index pointing to per-context glossaries |
+| `docs/agents/contexts/<context>/glossary.md` | Optional per-context glossaries |
+| `docs/agents/` | Other agent-only references, e.g. module descriptions split out of an oversized `CLAUDE.md` |
+
+Coding standards are project-specific — this repo does not mandate a filename such as `CODING_STANDARDS.md`. Point to the project's standard from `CLAUDE.md`/`AGENTS.md`; `code-review` discovers it by exploration and `retro` asks the user where judgement-call rules should live.
+
+Skills read only the sections relevant to the current task, reuse documents already loaded in the conversation, and link upstream documents by path instead of copying their content.
 
 ## One-time Setup Skills
 
@@ -194,9 +233,9 @@ Before adding or changing a skill, ask:
 ## Maintenance Conventions
 
 - When merging or removing an upstream skill, record the reason and destination in `skills/deprecated/README.md`.
-- Add a `参考:` (reference) line to the destination bucket README when content is folded in (for example, `writing-plans` and `executing-plans` reference `tdd`).
+- Add a `参考:` (reference) line to the destination bucket README when content is folded in (for example, `writing-plans` and `implement` reference `tdd`).
 - When the default workflow changes, update `docs/skill-playbook.md` and `docs/system-evolution.md`.
-- When conventions change (e.g. `GLOSSARY.md`, `finish-work`), update the root READMEs, bucket READMEs, and registries together.
+- When conventions change (e.g. `docs/agents/glossary.md`, `finish-work`), update the root READMEs, bucket READMEs, and registries together.
 - Run the `update-skills` skill to apply this process; it encodes the decision tests and the merge/deprecate/recommend procedures.
 
 ## Tradeoff Notes

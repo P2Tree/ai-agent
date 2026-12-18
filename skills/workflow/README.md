@@ -12,35 +12,35 @@
 
 **参考：** superpowers:writing-plans + mattpocock:tdd + superpowers:test-driven-development
 
-## executing-plans `[自动]`
+## implement `[自动]`
 
-三种模式：内联逐步执行、subagent 驱动（逐任务派发+审查）、并行派发（独立问题同时处理）。用 ledger 跨压缩恢复进度，冲突和歧义自行裁决并记录 ruling；只有不可逆操作、安全敏感操作、当前分支/项目外副作用和计划彻底坏掉时才停。完成契约和最终审查不能跳过。
+执行已确定的工作：输入可以是 plan、spec、PRD、issue 描述，或对话中的需求说明；未指定时从上下文推断并说明来源。默认 inline 或 subagent-driven 串行执行（可选并行仅当用户明确选择），支持 task graph/frontier 排序、ledger 跨压缩恢复、ruling 处理歧义、测试优先、完成契约和最终 review。PR、ticket 操作、分支/worktree 清理交给 `finish-work`。
 
-**什么时候用：** 有实施计划要执行、需要 subagent 逐任务审查、或多个独立问题想并行处理时。
+**什么时候用：** 需要实现一个功能/修复/任务，且已有 plan、spec、PRD、issue 或足够清楚的上下文说明时；需求仍模糊时先走 brainstorming/grill-me/writing-plans。
 
-**触发方式：** 当前会话中存在实施计划，或面临多个独立任务时，agent 自动激活。
+**触发方式：** 你说“实现……”“执行这个计划”“按 spec/PRD/issue 实现”等时，agent 自动激活。
 
-**参考：** superpowers:executing-plans + superpowers:subagent-driven-development + superpowers:dispatching-parallel-agents + mattpocock:tdd + superpowers:test-driven-development
+**参考：** superpowers:executing-plans + superpowers:subagent-driven-development + superpowers:dispatching-parallel-agents + mattpocock:implement + mattpocock:implement-spec（task graph/context pointers 等精华；默认并行编排不引入）+ mattpocock:tdd + superpowers:test-driven-development
 
 ## finish-work `[自动]`
 
-开发完成后的一站式收尾：在干净状态运行项目测试、生成 PR body 风格的摘要、按仓库风格生成 commit message 并等你批准后提交、按需创建 PR（先建 PR 再更新 issue，便于关联）、更新 issue 的评论/标签/关闭状态。普通 repo 跳过 worktree 步骤；每一步都可以由你接手。
+开发完成后的一站式收尾：在干净状态运行项目测试、生成 PR body 风格的摘要（Summary 最小视图、Evidence 前后对比、Merge danger 单向/双向门与影响范围）、按仓库风格生成 commit message 并等你批准后提交、按需创建 PR（先建 PR 再更新 issue，便于关联）、更新 issue 的评论/标签/关闭状态。普通 repo 跳过 worktree 步骤；每一步都可以由你接手。
 
 **什么时候用：** 实现和审查完成，需要提交、开 PR、关闭 issue 时。
 
 **触发方式：** 实现完成、测试通过后，agent 自动激活。
 
-**参考：** superpowers:finishing-a-development-branch（已扩展 commit、PR、issue 更新）
+**参考：** superpowers:finishing-a-development-branch（已扩展 commit、PR、issue 更新）+ mattpocock:pr（PR body 的 Summary / Evidence / Merge danger 结构）
 
-## writing-prd `[自动]`
+## writing-spec `[自动]`
 
-把当前对话里讨论的内容整理成正式的 PRD 文档——问题陈述、方案、用户故事、实现决策、测试决策，写好后发布到 issue tracker。写测试决策前先确定测试 seam：优先复用已有 seam，尽量少、尽量高。
+把已收敛的讨论、调研或原型结论整理成 spec/PRD：默认写入本地 `docs/specs/YYYY-MM-DD-<kebab-case-name>.md`；如果用户要求或明确需要外部需求文档，则询问是按统一模板发布新 PRD/issue，还是更新已有 issue。包含判断规模（短 spec / 完整 spec）、确认测试 seam、builder check、self-review，以及批准前不进入实施的 gate；写完后建议 `writing-plans` 或直接开发实施。
 
-**什么时候用：** 需求对齐了，需要输出正式 PRD 时。
+**什么时候用：** 决策已收敛，需要把结论落成 spec、PRD 或更新 issue 时；若仍有关键问题未决，先用 `grill-me`。
 
-**触发方式：** 当你明确说要创建 PRD、或输入 `/writing-prd` 时会激活。
+**触发方式：** 你提到写 spec、整理成 spec、写/更新 PRD 或按需求更新 issue 时，agent 自动激活。
 
-**参考：** mattpocock:to-prd
+**参考：** mattpocock:to-spec/to-prd + superpowers:brainstorming（spec 部分）
 
 ## decomposing-issues `[自动]`
 
@@ -50,7 +50,7 @@
 
 **触发方式：** 当你明确说要把计划拆成 issue、或输入 `/decomposing-issues` 时会激活。
 
-**参考：** mattpocock:to-issues
+**参考：** mattpocock:to-tickets
 
 ## triage `[自动]`
 
@@ -71,4 +71,14 @@
 **触发方式：** 需要你明确说要复盘（如 `/retro`）才会激活。
 
 **参考：** mattpocock:retro
+
+## health-check `[手动]`
+
+对当前项目的 agent 环境做系统性体检与整改：只读盘点文档、配置、脚本和遗留约定，检查路径/命名、内容冲突（如 `GLOSSARY.md` 与 `domain.md` 不一致）、脚本配置可用性、上下文膨胀和幻觉风险；在对话中输出按严重度排序的问题清单，用户确认后做最小化整改并复检。不是初始化 skill，不因缺少可选文档而创建文件。
+
+**什么时候用：** 接入 ai-agent skills、文档约定迁移后、怀疑文档互相矛盾或陈旧、需要定期保持 agent 文档精简时；不是每次 session 复盘（用 `retro`），也不是代码架构审查（用 `improve-architecture`）。
+
+**触发方式：** 需要你明确要求做 agent 环境健康检查、文档一致性检查或 agent 文档整理时（如 `/health-check`）才会激活。
+
+**参考：** ai-agent:init-agent-environment + mattpocock:setup-matt-pocock-skills（吸收其配置架构与 domain/tracker 模型思想，抛弃初始化语义）
 
